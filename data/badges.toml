@@ -1,9 +1,25 @@
 [[items]]
+  name = 'Google Certified Educator Level 2'
+  issuer = 'Google for Education'
+  issued = '2026-11-28'
+  url = 'https://www.credential.net/7b7fa7e1-b08e-46a2-aee4-e5070b062cef'
+  image = '/images/google-g-logo.webp'
+  provider = 'Accredible'
+
+[[items]]
   name = 'Build with Gemini Seoul - App Builder'
   issuer = 'Google Cloud Asia Pacific'
   issued = '2026-10-14'
   url = 'https://www.credential.net/a4ddd06e-0fa4-4d4d-8f51-8ba853b02d9f'
   image = 'https://api.accredible.com/v1/credentials/084b45te/artifact/badge'
+  provider = 'Accredible'
+
+[[items]]
+  name = 'Gemini를 활용한 바이브 코딩 입문'
+  issuer = 'Google for Education'
+  issued = '2026-11-28'
+  url = 'https://www.credential.net/51be9575-364f-4385-a3c2-067853f696f4'
+  image = 'https://api.accredible.com/v1/credentials/zx4iogyk/artifact/badge'
   provider = 'Accredible'
 
 [[items]]
