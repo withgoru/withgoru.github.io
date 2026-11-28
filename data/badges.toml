@@ -1,4 +1,12 @@
 [[items]]
+  name = 'Google Certified Educator Level 2'
+  issuer = 'Google for Education'
+  issued = '2026-11-28'
+  url = 'https://www.credential.net/7b7fa7e1-b08e-46a2-aee4-e5070b062cef'
+  image = '/images/google-g-logo.webp'
+  provider = 'Accredible'
+
+[[items]]
   name = 'Build with Gemini Seoul - App Builder'
   issuer = 'Google Cloud Asia Pacific'
   issued = '2026-10-14'
