@@ -15,6 +15,14 @@
   provider = 'Accredible'
 
 [[items]]
+  name = 'Gemini를 활용한 바이브 코딩 입문'
+  issuer = 'Google for Education'
+  issued = '2026-11-28'
+  url = 'https://www.credential.net/51be9575-364f-4385-a3c2-067853f696f4'
+  image = 'https://api.accredible.com/v1/credentials/zx4iogyk/artifact/badge'
+  provider = 'Accredible'
+
+[[items]]
   name = 'From Likes to Leads: Interact with Customers Online'
   issuer = 'Google'
   issued = '2023-09'
