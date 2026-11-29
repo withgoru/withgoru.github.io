@@ -1,9 +1,9 @@
 [[items]]
-  name = 'Google Certified Educator Level 2'
+  name = 'Gemini Certified Faculty'
   issuer = 'Google for Education'
-  issued = '2026-11-28'
-  url = 'https://www.credential.net/7b7fa7e1-b08e-46a2-aee4-e5070b062cef'
-  image = '/images/google-g-logo.webp'
+  issued = '2026-11-29'
+  url = 'https://www.credential.net/1c402d8b-e48e-4062-85e4-b89ed2bff6d5?key=bf9b61c1819220bcf33e68c32edf04265b6537173d0fc3a398e81e5e7db45aa7'
+  image = 'https://api.accredible.com/v1/credentials/2vybsi5p/artifact/badge?key=bf9b61c1819220bcf33e68c32edf04265b6537173d0fc3a398e81e5e7db45aa7'
   provider = 'Accredible'
 
 [[items]]
@@ -12,6 +12,14 @@
   issued = '2026-10-14'
   url = 'https://www.credential.net/a4ddd06e-0fa4-4d4d-8f51-8ba853b02d9f'
   image = 'https://api.accredible.com/v1/credentials/084b45te/artifact/badge'
+  provider = 'Accredible'
+
+[[items]]
+  name = 'Google Certified Educator Level 2'
+  issuer = 'Google for Education'
+  issued = '2026-11-28'
+  url = 'https://www.credential.net/7b7fa7e1-b08e-46a2-aee4-e5070b062cef'
+  image = '/images/google-g-logo.webp'
   provider = 'Accredible'
 
 [[items]]
