@@ -9,6 +9,9 @@ buildDrafts = false
 buildFuture = false
 buildExpired = false
 
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
 [markup.goldmark.renderer]
   unsafe = true
 
@@ -23,6 +26,11 @@ buildExpired = false
     name = 'About'
     url = '/about/'
     weight = 20
+  [[menu.main]]
+    identifier = 'search'
+    name = 'Search'
+    url = '/search/'
+    weight = 30
 
 [params]
   env = 'production'
@@ -70,3 +78,14 @@ buildExpired = false
 
   [params.analytics.google]
     SiteVerificationTag = 'BGnV0pp7Q2694gFfFBJyrGV-pv5nHm9ig5ocUDl5tQA'
+
+  [params.fuseOpts]
+    isCaseSensitive = false
+    shouldSort = true
+    location = 0
+    distance = 1000
+    threshold = 0.35
+    minMatchCharLength = 1
+    limit = 15
+    ignoreLocation = true
+    keys = ['title', 'permalink', 'summary', 'content']
