@@ -59,7 +59,7 @@
   ]
 }
 </script>
-{{- if and .IsPage (ne .Layout "search") (ne .Params.robotsNoIndex true) }}
+{{- if and .IsPage (ne .Layout "search") (ne .Layout "archives") (ne .Params.robotsNoIndex true) }}
 {{- if eq .Layout "profile" }}
 <script type="application/ld+json">
 {
