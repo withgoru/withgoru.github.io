@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560" width="820" height="560" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">인공지능 기술 포함 관계 지도와 2022~2026 생성형 AI 패러다임 진화 서사</title>
+  <desc id="diagram-desc">상단은 AI, 머신러닝, 딥러닝, 생성형 AI, LLM과 멀티모달 모델, 그리고 이를 도구로 활용하는 에이전트의 포함 관계를 보여주고, 하단은 2022년부터 2026년까지 챗봇에서 에이전트와 검증 리터러시 시대로 진화한 4막 서사를 정리한다.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.5; }
+      .panel-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; rx: 8; }
+      .section-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+
+      .ring-ai { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.4; rx: 10; }
+      .ring-ml { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.4; rx: 10; }
+      .ring-dl { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.4; rx: 10; }
+      .ring-genai { fill: #fffbeb; stroke: #d97706; stroke-width: 1.4; rx: 10; }
+      .ring-llm { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.4; rx: 8; }
+
+      .pill-green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.2; rx: 6; }
+      .pill-blue { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.2; rx: 6; }
+      .pill-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.2; rx: 6; }
+      .pill-indigo { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.2; rx: 6; }
+      .pill-red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.2; rx: 6; }
+      .pill-slate { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.1; rx: 6; }
+
+      .flow-slate { stroke: #475569; stroke-width: 1.8; fill: none; }
+      .flow-green { stroke: #16a34a; stroke-width: 1.8; fill: none; }
+
+      .label-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; font-weight: 700; }
+      .mono-sm { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; text-anchor: middle; }
+      .sub-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9.5px; text-anchor: middle; }
+      .sub-left { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; text-anchor: start; }
+
+      .txt-green { fill: #15803d; }
+      .txt-blue { fill: #0369a1; }
+      .txt-amber { fill: #b45309; }
+      .txt-indigo { fill: #4338ca; }
+      .txt-red { fill: #b91c1c; }
+      .txt-slate { fill: #334155; }
+      .txt-muted { fill: #64748b; }
+    </style>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="818" height="558" rx="12" class="bg" />
+
+  <!-- SECTION 1: AI TAXONOMY LANDSCAPE -->
+  <text x="26" y="30" class="section-title">1. 인공지능 개념 지도: 규칙 기반 AI부터 LLM · 멀티모달 · 에이전트까지</text>
+  <rect x="24" y="42" width="772" height="252" class="panel-card" />
+
+  <!-- Nested taxonomy boxes on the left -->
+  <rect x="38" y="56" width="526" height="224" class="ring-ai" />
+  <text x="52" y="76" class="label-bold txt-slate">AI (인공지능) — 인간의 지능적 작업을 모방하는 모든 기술 (규칙 기반 전문가 시스템 포함)</text>
+
+  <rect x="52" y="88" width="498" height="180" class="ring-ml" />
+  <text x="66" y="107" class="label-bold txt-blue">머신러닝 (ML) — 규칙을 일일이 짜지 않고 데이터에서 스스로 패턴을 학습</text>
+
+  <rect x="66" y="118" width="470" height="138" class="ring-dl" />
+  <text x="80" y="137" class="label-bold txt-indigo">딥러닝 (DL) — 다층 인공신경망으로 이미지 · 음성 · 텍스트를 정교하게 학습</text>
+
+  <rect x="80" y="148" width="442" height="96" class="ring-genai" />
+  <text x="94" y="167" class="label-bold txt-amber">생성형 AI (GenAI) — 분류 · 예측을 넘어 새로운 글 · 그림 · 코드 · 영상을 생성</text>
+
+  <rect x="94" y="178" width="204" height="54" class="ring-llm" />
+  <text x="196" y="199" class="mono-sm txt-green">LLM (대규모 언어 모델)</text>
+  <text x="196" y="217" class="sub-txt txt-slate">텍스트 중심 언어 이해 및 생성</text>
+
+  <rect x="308" y="178" width="200" height="54" class="ring-llm" />
+  <text x="408" y="199" class="mono-sm txt-green">LMM (멀티모달 모델)</text>
+  <text x="408" y="217" class="sub-txt txt-slate">텍스트 · 이미지 · 음성 · 영상 통합</text>
+
+  <!-- Right side: Agent orchestration box -->
+  <line x1="564" y1="205" x2="594" y2="205" class="flow-green" marker-end="url(#arr-green)" />
+  <rect x="596" y="76" width="186" height="196" class="pill-red" />
+  <text x="689" y="100" class="label-bold txt-red" style="text-anchor:middle;">AI 에이전트 (Agent)</text>
+  <text x="689" y="120" class="sub-txt txt-slate">단순 두뇌(LLM/LMM)에</text>
+  <text x="689" y="136" class="sub-txt txt-slate">손발(도구)과 기억을 붙여</text>
+  <text x="689" y="152" class="sub-txt txt-slate">스스로 계획하고 실행하는 시스템</text>
+  <rect x="610" y="170" width="158" height="24" class="pill-slate" />
+  <text x="689" y="186" class="mono-sm txt-slate">계획 (Plan)</text>
+  <rect x="610" y="202" width="158" height="24" class="pill-slate" />
+  <text x="689" y="218" class="mono-sm txt-slate">도구 호출 (MCP · Tool)</text>
+  <rect x="610" y="234" width="158" height="24" class="pill-slate" />
+  <text x="689" y="250" class="mono-sm txt-slate">검증 및 반복 (Verify)</text>
+
+  <!-- SECTION 2: 2022-2026 PARADIGM EVOLUTION -->
+  <text x="26" y="322" class="section-title">2. 2022~2026 생성형 AI 패러다임 4막 서사: 무엇이 핵심 역량이었는가</text>
+  <rect x="24" y="334" width="772" height="210" class="panel-card" />
+
+  <!-- Act 1 -->
+  <rect x="38" y="352" width="170" height="174" class="pill-slate" />
+  <text x="123" y="373" class="mono-sm txt-slate">1막 (2022 ~ 2023)</text>
+  <text x="123" y="393" class="label-bold txt-slate" style="text-anchor:middle;">챗봇과 프롬프트 한 줄</text>
+  <text x="123" y="418" class="sub-txt txt-slate">ChatGPT 대중화 시작</text>
+  <text x="123" y="436" class="sub-txt txt-slate">"어떻게 질문하면 잘 답할까"</text>
+  <text x="123" y="458" class="sub-txt txt-muted">한계: 지식 단절 · 환각</text>
+  <text x="123" y="476" class="sub-txt txt-muted">채팅창 안 복사·붙여넣기</text>
+  <rect x="48" y="492" width="150" height="22" class="pill-blue" />
+  <text x="123" y="507" class="mono-sm txt-blue">프롬프트 요령 중심</text>
+
+  <line x1="208" y1="439" x2="226" y2="439" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <!-- Act 2 -->
+  <rect x="228" y="352" width="172" height="174" class="pill-blue" />
+  <text x="314" y="373" class="mono-sm txt-blue">2막 (2024)</text>
+  <text x="314" y="393" class="label-bold txt-blue" style="text-anchor:middle;">멀티모달과 RAG</text>
+  <text x="314" y="418" class="sub-txt txt-slate">글·이미지·음성 동시 처리</text>
+  <text x="314" y="436" class="sub-txt txt-slate">내 문서 찾아 답하는 RAG</text>
+  <text x="314" y="458" class="sub-txt txt-muted">사내 PDF·위키 연결 시작</text>
+  <text x="314" y="476" class="sub-txt txt-muted">긴 컨텍스트 윈도우 경쟁</text>
+  <rect x="238" y="492" width="152" height="22" class="pill-indigo" />
+  <text x="314" y="507" class="mono-sm txt-indigo">근거 기반 응답(Grounding)</text>
+
+  <line x1="400" y1="439" x2="418" y2="439" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <!-- Act 3 -->
+  <rect x="420" y="352" width="172" height="174" class="pill-indigo" />
+  <text x="506" y="373" class="mono-sm txt-indigo">3막 (2025)</text>
+  <text x="506" y="393" class="label-bold txt-indigo" style="text-anchor:middle;">추론 모델과 맥락 설계</text>
+  <text x="506" y="418" class="sub-txt txt-slate">답하기 전 스스로 생각하는</text>
+  <text x="506" y="436" class="sub-txt txt-slate">Test-Time Compute 도약</text>
+  <text x="506" y="458" class="sub-txt txt-muted">수학·코딩·복합 설계 돌파</text>
+  <text x="506" y="476" class="sub-txt txt-muted">프롬프트에서 맥락 구조화로</text>
+  <rect x="430" y="492" width="152" height="22" class="pill-amber" />
+  <text x="506" y="507" class="mono-sm txt-amber">컨텍스트 엔지니어링</text>
+
+  <line x1="592" y1="439" x2="610" y2="439" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <!-- Act 4 -->
+  <rect x="612" y="352" width="170" height="174" class="pill-green" />
+  <text x="697" y="373" class="mono-sm txt-green">4막 (2026 현재)</text>
+  <text x="697" y="393" class="label-bold txt-green" style="text-anchor:middle;">에이전트 · MCP · 검증</text>
+  <text x="697" y="418" class="sub-txt txt-slate">MCP로 사내 도구 직접 실행</text>
+  <text x="697" y="436" class="sub-txt txt-slate">바이브 코딩과 멀티 에이전트</text>
+  <text x="697" y="458" class="sub-txt txt-red">부작용: AI Slop 범람 위기</text>
+  <text x="697" y="476" class="sub-txt txt-slate">결과 품질 · 보안 통제 핵심화</text>
+  <rect x="622" y="492" width="150" height="22" class="pill-red" />
+  <text x="697" y="507" class="mono-sm txt-red">검증 · 책임 리터러시</text>
+</svg>
