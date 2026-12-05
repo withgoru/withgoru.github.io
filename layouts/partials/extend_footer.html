@@ -22,7 +22,7 @@
     }
 
     // 2. 장식용 아이콘 SVG 스크린 리더 숨김 처리 (WCAG 1.1.1)
-    document.querySelectorAll("a svg, button svg, .breadcrumbs svg, .entry-hint svg").forEach(function (svg) {
+    document.querySelectorAll("a svg, button svg, .breadcrumbs svg, .entry-hint svg, .page-header svg").forEach(function (svg) {
       if (!svg.hasAttribute("aria-hidden") && !svg.hasAttribute("aria-label")) {
         svg.setAttribute("aria-hidden", "true");
         svg.setAttribute("focusable", "false");
@@ -162,6 +162,25 @@
         if (label) btn.textContent = label;
       });
     });
+
+    // 6. 검색 결과 상태 스크린 리더 안내 (WCAG 4.1.3)
+    var searchResults = document.getElementById("searchResults");
+    var searchStatus = document.getElementById("searchStatus");
+    var searchInput = document.getElementById("searchInput");
+    if (searchResults && searchStatus && searchInput && typeof MutationObserver !== "undefined") {
+      var updateSearchStatus = function () {
+        var query = (searchInput.value || "").trim();
+        if (!query) {
+          searchStatus.textContent = "";
+          return;
+        }
+        var count = searchResults.querySelectorAll("li").length;
+        searchStatus.textContent = count > 0 ? count + "개의 검색 결과가 있습니다." : "검색 결과가 없습니다.";
+      };
+      var observer = new MutationObserver(updateSearchStatus);
+      observer.observe(searchResults, { childList: true });
+      searchInput.addEventListener("input", updateSearchStatus);
+    }
   })();
 </script>
 
