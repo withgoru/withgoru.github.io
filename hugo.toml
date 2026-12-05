@@ -35,7 +35,9 @@ buildExpired = false
 [params]
   env = 'production'
   title = 'withgoru'
-  description = 'Welcome to my blog'
+  author = '최우영 (withgoru)'
+  description = '웹 개발, Git 내부 원리, AI 리터러시와 엔지니어링 실무를 정리하는 최우영(withgoru)의 기술 블로그입니다.'
+  images = ['images/og-default.png']
   defaultTheme = 'auto' # dark, light, auto
   ShowReadingTime = true
   ShowShareButtons = false
@@ -79,6 +81,9 @@ buildExpired = false
   [[params.socialIcons]]
     name = 'rss'
     url = '/index.xml'
+
+  [params.schema]
+    sameAs = ['https://github.com/withgoru']
 
   [params.analytics.google]
     SiteVerificationTag = 'BGnV0pp7Q2694gFfFBJyrGV-pv5nHm9ig5ocUDl5tQA'

@@ -43,11 +43,78 @@
 /* 키보드 탐색 시 포커스 링 명확화 (WCAG 2.4.7) */
 a:focus-visible,
 button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
 summary:focus-visible,
 [tabindex]:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
     border-radius: 4px;
+}
+
+/* 스크린 리더 전용 숨김 텍스트 */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* 404 페이지 스타일 */
+.not-found-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 45vh;
+    padding: 2rem 1rem;
+    gap: 0.75rem;
+}
+
+.not-found-code {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0;
+    color: var(--primary);
+}
+
+.not-found-desc {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--secondary);
+}
+
+.not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.not-found-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 1.15rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--entry);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+}
+
+.not-found-btn:hover {
+    border-color: var(--secondary);
 }
 
 /* 1. Profile 랜딩 화면 여백 조정 (아래 본문과 자연스럽게 이어지도록) */
@@ -418,6 +485,28 @@ details.toc a.active {
         font-weight: 700;
         color: var(--primary);
         background: rgba(128, 128, 128, 0.1);
+    }
+}
+
+/* 동작 축소 선호 사용자 배려 (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    .post-content a.digital-badge-link:hover,
+    .md-content a.digital-badge-link:hover,
+    .searchResults li:hover,
+    .searchResults li:focus-within {
+        transform: none !important;
     }
 }
 

@@ -3,39 +3,42 @@ date = '2026-11-03T09:00:00+09:00'
 title = 'About'
 url = '/about/'
 layout = 'profile'
+description = '웹 개발자·NCS 확인강사·Kickcode Plus 대표 최우영(withgoru)의 경력, 기술 스택, 디지털 자격 배지 및 기업·대학 강의 이력을 소개합니다.'
 summary = 'About me'
 +++
 
 ## 최우영 / Wooyoung Choi
 
 <div class="badge-group">
-  <a href="mailto:collab@withgoru.com"><img src="https://shieldcn.dev/badge/Email-collab@withgoru.com-blue.svg?logo=lu:Mail" alt="Email" /></a>
-  <a href="https://github.com/withgoru" target="_blank" rel="noopener noreferrer"><img src="https://shieldcn.dev/badge/GitHub-withgoru-black.svg?logo=github" alt="GitHub" /></a>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/flag/kr.svg?theme=blue&amp;mode=dark"><img alt="Built in South Korea" src="https://shieldcn.dev/flag/kr.svg?theme=blue&amp;mode=light"></picture>
+  <a href="mailto:collab@withgoru.com" aria-label="이메일 보내기 (collab@withgoru.com)"><img src="https://shieldcn.dev/badge/Email-collab@withgoru.com-blue.svg?logo=lu:Mail" alt="Email" height="20" loading="lazy" decoding="async" /></a>
+  <a href="https://github.com/withgoru" target="_blank" rel="noopener noreferrer" aria-label="GitHub 프로필 (새 창에서 열림)"><img src="https://shieldcn.dev/badge/GitHub-withgoru-black.svg?logo=github" alt="GitHub" height="20" loading="lazy" decoding="async" /></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/flag/kr.svg?theme=blue&amp;mode=dark"><img alt="Built in South Korea" src="https://shieldcn.dev/flag/kr.svg?theme=blue&amp;mode=light" height="20" loading="lazy" decoding="async"></picture>
 </div>
 
 <div class="badge-group">
-  <img src="https://shieldcn.dev/badge/Python-3776AB.svg?logo=python" alt="Python" />
-  <img src="https://shieldcn.dev/badge/Go-00ADD8.svg?logo=go" alt="Go" />
-  <img src="https://shieldcn.dev/badge/FastAPI-009688.svg?logo=fastapi" alt="FastAPI" />
-  <img src="https://shieldcn.dev/badge/uv-DE5FE9.svg?logo=astral" alt="uv" />
-  <img src="https://shieldcn.dev/badge/Svelte-FF3E00.svg?logo=svelte" alt="Svelte" />
-  <img src="https://shieldcn.dev/badge/Tailwind%20CSS-06B6D4.svg?logo=tailwindcss" alt="Tailwind CSS" />
-  <img src="https://shieldcn.dev/badge/OpenAI-22c55e.svg?variant=branded&brand=openai" alt="OpenAI">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Claude-Code-D97757.svg?logo=anthropic&amp;variant=outline&amp;mode=dark"><img alt="Claude Code" src="https://shieldcn.dev/badge/Claude-Code-D97757.svg?logo=anthropic&amp;variant=outline&amp;mode=light"></picture>
-  <img src="https://shieldcn.dev/badge/Google%20Gemini-8E75B2.svg?logo=googlegemini" alt="Google Gemini" />
-  <img src="https://shieldcn.dev/badge/Cloudflare-F38020.svg?logo=cloudflare" alt="Cloudflare" />
-  <img src="https://shieldcn.dev/badge/GCP-4285F4.svg?logo=googlecloud" alt="GCP" />
-  <img src="https://shieldcn.dev/badge/AWS-232F3E.svg?logo=amazonwebservices" alt="AWS" />
-  <img src="https://shieldcn.dev/badge/GitHub%20Pages-222222.svg?logo=githubpages" alt="GitHub Pages" />
-  <img src="https://shieldcn.dev/badge/PostgreSQL-4169E1.svg?logo=postgresql" alt="PostgreSQL" />
-  <img src="https://shieldcn.dev/badge/MongoDB-47A248.svg?logo=mongodb" alt="MongoDB" />
-  <img src="https://shieldcn.dev/badge/Redis-DC382D.svg?logo=redis" alt="Redis" />
+  <img src="https://shieldcn.dev/badge/Python-3776AB.svg?logo=python" alt="Python" height="20" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/Go-00ADD8.svg?logo=go" alt="Go" height="20" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/FastAPI-009688.svg?logo=fastapi" alt="FastAPI" height="20" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/uv-DE5FE9.svg?logo=astral" alt="uv" height="20" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/Svelte-FF3E00.svg?logo=svelte" alt="Svelte" height="20" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/Tailwind%20CSS-06B6D4.svg?logo=tailwindcss" alt="Tailwind CSS" height="20" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/OpenAI-22c55e.svg?variant=branded&brand=openai" alt="OpenAI" height="20" loading="lazy" decoding="async">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Claude-Code-D97757.svg?logo=anthropic&amp;variant=outline&amp;mode=dark"><img alt="Claude Code" src="https://shieldcn.dev/badge/Claude-Code-D97757.svg?logo=anthropic&amp;variant=outline&amp;mode=light" height="20" loading="lazy" decoding="async"></picture>
+  <img src="https://shieldcn.dev/badge/Google%20Gemini-8E75B2.svg?logo=googlegemini" alt="Google Gemini" height="20" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/Cloudflare-F38020.svg?logo=cloudflare" alt="Cloudflare" height="20" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/GCP-4285F4.svg?logo=googlecloud" alt="GCP" height="20" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/AWS-232F3E.svg?logo=amazonwebservices" alt="AWS" height="20" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/GitHub%20Pages-222222.svg?logo=githubpages" alt="GitHub Pages" height="20" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/PostgreSQL-4169E1.svg?logo=postgresql" alt="PostgreSQL" height="20" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/MongoDB-47A248.svg?logo=mongodb" alt="MongoDB" height="20" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/Redis-DC382D.svg?logo=redis" alt="Redis" height="20" loading="lazy" decoding="async" />
 </div>
 
 ### Digital Badges & Certificates
 
 {{< digital-badges >}}
+
+<div lang="en">
 
 ### Professional Summary
 
@@ -94,6 +97,8 @@ Versatile software engineer, NCS-certified IT educator, and owner of Kickcode Pl
   - Design and deliver intensive programming, AI, and data courses for major bootcamps and corporate clients.
 - **Fast Campus** _(Mar. 2016 – Aug. 2016)_
   - Executed performance marketing and business planning for educational programs.
+
+</div>
 
 #### Teaching History
 
