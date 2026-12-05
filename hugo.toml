@@ -46,8 +46,8 @@ buildExpired = false
 [params]
   env = 'production'
   title = 'withgoru'
-  author = '최우영 (withgoru)'
-  description = '웹 개발, Git 내부 원리, AI 리터러시와 엔지니어링 실무를 정리하는 최우영(withgoru)의 기술 블로그입니다.'
+  author = 'withgoru'
+  description = '웹 개발, Git 내부 원리, AI 리터러시와 엔지니어링 실무를 정리하는 withgoru의 기술 블로그입니다.'
   images = ['images/og-default.png']
   defaultTheme = 'auto' # dark, light, auto
   ShowReadingTime = true
@@ -75,12 +75,12 @@ buildExpired = false
   # /about/ 페이지에서 사용할 Profile Mode 설정 (enabled = false로 두어 홈 화면은 글 목록 유지)
   [params.profileMode]
     enabled = false
-    title = 'Wooyoung Choi'
+    title = 'withgoru'
     subtitle = 'Owner of Kickcode Plus | Web Developer | Lecturer | Contents Creator'
     imageUrl = 'https://github.com/withgoru.png'
     imageWidth = 150
     imageHeight = 150
-    imageTitle = '최우영 (Wooyoung Choi) 프로필 사진'
+    imageTitle = 'withgoru 프로필 사진'
 
     [[params.profileMode.buttons]]
       name = 'Posts'
