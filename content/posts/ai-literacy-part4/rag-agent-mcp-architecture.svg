@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 580" width="820" height="580" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">RAG 검색 증강 생성 파이프라인과 MCP 기반 AI 에이전트 실행 루프</title>
+  <desc id="diagram-desc">상단은 사내 문서를 청킹, 임베딩, 벡터 검색, 리랭킹을 거쳐 근거 기반 답변으로 생성하는 RAG 흐름을 보여주고, 하단은 LLM 두뇌가 MCP 표준 인터페이스를 통해 외부 도구와 데이터를 연결하며 Plan, Act, Observe, Reflect 루프를 수행하는 에이전트 구조를 설명한다.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.5; }
+      .panel-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; rx: 8; }
+      .section-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+
+      .pill-green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.2; rx: 6; }
+      .pill-blue { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.2; rx: 6; }
+      .pill-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.2; rx: 6; }
+      .pill-indigo { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.2; rx: 6; }
+      .pill-red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.2; rx: 6; }
+      .pill-slate { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.1; rx: 6; }
+
+      .flow-slate { stroke: #475569; stroke-width: 1.7; fill: none; }
+      .flow-green { stroke: #16a34a; stroke-width: 1.7; fill: none; }
+      .flow-indigo { stroke: #4f46e5; stroke-width: 1.7; fill: none; }
+      .flow-amber { stroke: #d97706; stroke-width: 1.7; fill: none; }
+
+      .label-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 700; text-anchor: middle; }
+      .mono-sm { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 700; text-anchor: middle; }
+      .sub-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9.5px; text-anchor: middle; }
+
+      .txt-green { fill: #15803d; }
+      .txt-blue { fill: #0369a1; }
+      .txt-amber { fill: #b45309; }
+      .txt-indigo { fill: #4338ca; }
+      .txt-red { fill: #b91c1c; }
+      .txt-slate { fill: #334155; }
+      .txt-muted { fill: #64748b; }
+    </style>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="818" height="578" rx="12" class="bg" />
+
+  <!-- SECTION 1: RAG PIPELINE -->
+  <text x="26" y="30" class="section-title">1. RAG(검색 증강 생성) 내부 흐름: 내 문서에서 근거를 찾아 답하기</text>
+  <rect x="24" y="42" width="772" height="196" class="panel-card" />
+
+  <rect x="38" y="58" width="134" height="106" class="pill-slate" />
+  <text x="105" y="79" class="label-bold txt-slate">1. 문서 수집 · 청킹</text>
+  <text x="105" y="100" class="sub-txt txt-slate">PDF · 위키 · 규정집을</text>
+  <text x="105" y="116" class="sub-txt txt-slate">의미 단위 문단(Chunk)으로</text>
+  <text x="105" y="132" class="sub-txt txt-slate">잘게 쪼개기</text>
+  <text x="105" y="152" class="mono-sm txt-muted">Chunking</text>
+
+  <line x1="172" y1="111" x2="188" y2="111" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="190" y="58" width="134" height="106" class="pill-blue" />
+  <text x="257" y="79" class="label-bold txt-blue">2. 임베딩 · 저장</text>
+  <text x="257" y="100" class="sub-txt txt-slate">각 문단을 의미 좌표</text>
+  <text x="257" y="116" class="sub-txt txt-slate">(벡터)로 변환해</text>
+  <text x="257" y="132" class="sub-txt txt-slate">벡터 DB에 색인화</text>
+  <text x="257" y="152" class="mono-sm txt-blue">Vector DB</text>
+
+  <line x1="324" y1="111" x2="340" y2="111" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="342" y="58" width="138" height="106" class="pill-indigo" />
+  <text x="411" y="79" class="label-bold txt-indigo">3. 질문 의미 검색</text>
+  <text x="411" y="100" class="sub-txt txt-slate">질문과 의미 거리가</text>
+  <text x="411" y="116" class="sub-txt txt-slate">가장 가까운 문서 조각</text>
+  <text x="411" y="132" class="sub-txt txt-slate">후보군 추출</text>
+  <text x="411" y="152" class="mono-sm txt-indigo">Semantic + Keyword</text>
+
+  <line x1="480" y1="111" x2="496" y2="111" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="498" y="58" width="134" height="106" class="pill-amber" />
+  <text x="565" y="79" class="label-bold txt-amber">4. 리랭킹 선별</text>
+  <text x="565" y="100" class="sub-txt txt-slate">후보 문서 중 질문에</text>
+  <text x="565" y="116" class="sub-txt txt-slate">가장 딱 맞는 핵심 Top K</text>
+  <text x="565" y="132" class="sub-txt txt-slate">정밀 재정렬</text>
+  <text x="565" y="152" class="mono-sm txt-amber">Reranking</text>
+
+  <line x1="632" y1="111" x2="648" y2="111" class="flow-green" marker-end="url(#arr-green)" />
+
+  <rect x="650" y="58" width="132" height="106" class="pill-green" />
+  <text x="716" y="79" class="label-bold txt-green">5. 근거 기반 생성</text>
+  <text x="716" y="100" class="sub-txt txt-slate">선별된 문서 + 질문을</text>
+  <text x="716" y="116" class="sub-txt txt-slate">LLM에 함께 전달해</text>
+  <text x="716" y="132" class="sub-txt txt-green" font-weight="700">출처 인용 답변 출력</text>
+  <text x="716" y="152" class="mono-sm txt-green">Grounding</text>
+
+  <rect x="38" y="178" width="744" height="44" class="pill-slate" />
+  <text x="410" y="198" class="sub-txt txt-slate" font-weight="700">비유: 모델 머릿속 기억(파인튜닝)만 믿지 않고, 시험 칠 때마다 가장 관련 높은 교과서 페이지만 딱 펴 놓고 답하는 "고성능 오픈북 시험" 방식이다.</text>
+  <text x="410" y="213" class="sub-txt txt-muted">문서 내용이 어제 바뀌어도 모델 재학습 없이 DB 문서만 교체하면 즉시 최신 정보로 답할 수 있다.</text>
+
+  <!-- SECTION 2: AGENT LOOP + MCP -->
+  <text x="26" y="266" class="section-title">2. 채팅창에서 행동으로: AI 에이전트 루프와 MCP(Model Context Protocol)</text>
+  <rect x="24" y="278" width="772" height="286" class="panel-card" />
+
+  <!-- Left: Agent Loop -->
+  <rect x="38" y="294" width="380" height="252" class="pill-indigo" />
+  <text x="228" y="316" class="label-bold txt-indigo">자율 실행 루프 (Agentic Loop)</text>
+
+  <rect x="58" y="334" width="150" height="72" class="pill-blue" />
+  <text x="133" y="357" class="label-bold txt-blue">1. 계획 (Plan)</text>
+  <text x="133" y="376" class="sub-txt txt-slate">목표를 작은 작업으로</text>
+  <text x="133" y="392" class="sub-txt txt-slate">분해 · 필요한 도구 결정</text>
+
+  <line x1="208" y1="370" x2="246" y2="370" class="flow-indigo" marker-end="url(#arr-indigo)" />
+
+  <rect x="248" y="334" width="150" height="72" class="pill-green" />
+  <text x="323" y="357" class="label-bold txt-green">2. 실행 (Act)</text>
+  <text x="323" y="376" class="sub-txt txt-slate">Function Calling으로</text>
+  <text x="323" y="392" class="sub-txt txt-slate">실제 도구·명령 호출</text>
+
+  <line x1="323" y1="406" x2="323" y2="438" class="flow-indigo" marker-end="url(#arr-indigo)" />
+
+  <rect x="248" y="440" width="150" height="72" class="pill-amber" />
+  <text x="323" y="463" class="label-bold txt-amber">3. 관찰 (Observe)</text>
+  <text x="323" y="482" class="sub-txt txt-slate">API · 에러 · 테스트</text>
+  <text x="323" y="498" class="sub-txt txt-slate">실행 결과 수집</text>
+
+  <line x1="248" y1="476" x2="210" y2="476" class="flow-indigo" marker-end="url(#arr-indigo)" />
+
+  <rect x="58" y="440" width="150" height="72" class="pill-red" />
+  <text x="133" y="463" class="label-bold txt-red">4. 성찰 · 수정 (Reflect)</text>
+  <text x="133" y="482" class="sub-txt txt-slate">목표 달성 여부 판정 후</text>
+  <text x="133" y="498" class="sub-txt txt-slate">실패 시 전략 수정 재실행</text>
+
+  <line x1="133" y1="440" x2="133" y2="408" class="flow-indigo" marker-end="url(#arr-indigo)" />
+
+  <text x="228" y="534" class="sub-txt txt-indigo" font-weight="700">질의응답(1회 응답)과 달리, 목표 완료까지 스스로 루프를 돈다</text>
+
+  <!-- Center Bridge: MCP -->
+  <line x1="418" y1="420" x2="444" y2="420" class="flow-amber" marker-end="url(#arr-amber)" />
+  <rect x="446" y="330" width="114" height="180" class="pill-amber" />
+  <text x="503" y="362" class="label-bold txt-amber">MCP 표준</text>
+  <text x="503" y="382" class="mono-sm txt-slate">(Model Context</text>
+  <text x="503" y="396" class="mono-sm txt-slate">Protocol)</text>
+  <rect x="456" y="414" width="94" height="32" class="pill-slate" />
+  <text x="503" y="434" class="mono-sm txt-amber">AI 시대의 USB-C</text>
+  <text x="503" y="468" class="sub-txt txt-slate">앱마다 제각각이던</text>
+  <text x="503" y="484" class="sub-txt txt-slate">연결 규격을 하나로 통합</text>
+  <line x1="560" y1="420" x2="586" y2="420" class="flow-amber" marker-end="url(#arr-amber)" />
+
+  <!-- Right: External Tools -->
+  <rect x="588" y="294" width="194" height="252" class="pill-slate" />
+  <text x="685" y="316" class="label-bold txt-slate">외부 도구 · 데이터 생태계</text>
+
+  <rect x="604" y="334" width="162" height="44" class="pill-blue" />
+  <text x="685" y="353" class="mono-sm txt-blue">문서 · 협업툴</text>
+  <text x="685" y="368" class="sub-txt txt-muted">Google Workspace · Notion · Slack</text>
+
+  <rect x="604" y="388" width="162" height="44" class="pill-green" />
+  <text x="685" y="407" class="mono-sm txt-green">개발 · 버전 관리</text>
+  <text x="685" y="422" class="sub-txt txt-muted">GitHub · Git · 터미널 · IDE</text>
+
+  <rect x="604" y="442" width="162" height="44" class="pill-indigo" />
+  <text x="685" y="461" class="mono-sm txt-indigo">웹 · 데이터베이스</text>
+  <text x="685" y="476" class="sub-txt txt-muted">브라우저 · PostgreSQL · 검색 API</text>
+
+  <rect x="604" y="496" width="162" height="36" class="pill-red" />
+  <text x="685" y="518" class="mono-sm txt-red">핵심: 최소 권한 · 승인 제어</text>
+</svg>
