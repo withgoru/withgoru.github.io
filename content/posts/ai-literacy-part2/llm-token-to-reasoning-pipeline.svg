@@ -53,8 +53,8 @@
 
   <rect x="36" y="58" width="128" height="96" class="pill-slate" />
   <text x="100" y="79" class="label-bold txt-slate">1. 입력 문장</text>
-  <text x="100" y="102" class="sub-txt txt-blue" font-weight="700">"서울의 수도는"</text>
-  <text x="100" y="122" class="sub-txt txt-muted">(실제: "한국의 수도는")</text>
+  <text x="100" y="102" class="sub-txt txt-blue" font-weight="700">"한국의 수도는"</text>
+  <text x="100" y="122" class="sub-txt txt-muted">자연어 입력 텍스트</text>
   <text x="100" y="139" class="sub-txt txt-muted">문맥 그대로 모델 투입</text>
 
   <line x1="164" y1="106" x2="178" y2="106" class="flow-slate" marker-end="url(#arr-slate)" />
