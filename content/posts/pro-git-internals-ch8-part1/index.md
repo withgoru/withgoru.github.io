@@ -28,7 +28,7 @@ Git 설정은 적용 범위에 따라 3단계 파일로 나뉘며, **아래 계�
 ```bash
 $ git config --list --show-origin
 file:/opt/homebrew/etc/gitconfig  credential.helper=osxkeychain
-file:/Users/me/.gitconfig         user.name=Wooyoung Choi
+file:/Users/me/.gitconfig         user.name=withgoru
 file:.git/config                  remote.origin.url=https://...
 ```
 
@@ -41,7 +41,7 @@ file:.git/config                  remote.origin.url=https://...
 ```ini
 # ~/.gitconfig (기본 개인 계정)
 [user]
-    name = Wooyoung Choi
+    name = withgoru
     email = dev.personal@gmail.com
 
 # ~/work/ 폴더 하위의 모든 저장소에만 사내 프로필 자동 덮어쓰기
@@ -52,8 +52,8 @@ file:.git/config                  remote.origin.url=https://...
 ```ini
 # ~/.gitconfig-work (사내 계정 전용)
 [user]
-    name = Wooyoung Choi
-    email = wy.choi@company.com
+    name = withgoru
+    email = dev.work@company.com
     signingkey = ~/.ssh/id_ed25519_work.pub
 ```
 

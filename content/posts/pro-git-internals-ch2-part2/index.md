@@ -224,12 +224,12 @@ git config --global alias.lg "log --color --graph --pretty=format:'%Cred%h%Crese
 실제 저장소에서 `git lg`를 실행하면 아래와 같이 브랜치 분기, 태그, 최신 커밋, 작성자, 작성 시점이 한 줄씩 압축되어 한눈에 들어온다.
 
 ```text
-* 4c3c1ae - (HEAD -> main, origin/main) fix(post): remove #center fragment (20 hours ago) <Wooyoung Choi>
-* 576d72e - Merge pull request #6 from withgoru/docs/post-pro-git-ch1 (4 days ago) <Wooyoung Choi>
+* 4c3c1ae - (HEAD -> main, origin/main) fix(post): remove #center fragment (20 hours ago) <withgoru>
+* 576d72e - Merge pull request #6 from withgoru/docs/post-pro-git-ch1 (4 days ago) <withgoru>
 |\
-| * 2e44c76 - (tag: v1.0) docs(post): add Pro Git Chapter 1 internals deep-dive post (4 days ago) <Wooyoung Choi>
+| * 2e44c76 - (tag: v1.0) docs(post): add Pro Git Chapter 1 internals deep-dive post (4 days ago) <withgoru>
 |/
-* 41860fc - Merge pull request #5 from withgoru/docs/post-no-ai-slop-manifesto (4 days ago) <Wooyoung Choi>
+* 41860fc - Merge pull request #5 from withgoru/docs/post-no-ai-slop-manifesto (4 days ago) <withgoru>
 ```
 
 ---

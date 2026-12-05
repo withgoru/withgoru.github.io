@@ -3,11 +3,11 @@ date = '2026-11-03T09:00:00+09:00'
 title = 'About'
 url = '/about/'
 layout = 'profile'
-description = '웹 개발자·NCS 확인강사·Kickcode Plus 대표 최우영(withgoru)의 경력, 기술 스택, 디지털 자격 배지 및 기업·대학 강의 이력을 소개합니다.'
+description = '웹 개발자·NCS 확인강사·Kickcode Plus 대표 withgoru의 경력, 기술 스택, 디지털 자격 배지 및 기업·대학 강의 이력을 소개합니다.'
 summary = 'About me'
 +++
 
-## 최우영 / Wooyoung Choi
+## withgoru
 
 <div class="badge-group">
   <a href="mailto:collab@withgoru.com" aria-label="이메일 보내기 (collab@withgoru.com)"><img src="https://shieldcn.dev/badge/Email-collab@withgoru.com-blue.svg?logo=lu:Mail" alt="Email" height="20" loading="lazy" decoding="async" /></a>
