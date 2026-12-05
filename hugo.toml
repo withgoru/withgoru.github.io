@@ -9,8 +9,14 @@ buildDrafts = false
 buildFuture = false
 buildExpired = false
 
+[outputFormats.LLMS]
+  mediaType = 'text/plain'
+  baseName = 'llms'
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
-  home = ['HTML', 'RSS', 'JSON']
+  home = ['HTML', 'RSS', 'JSON', 'LLMS']
 
 [markup.goldmark.renderer]
   unsafe = true
@@ -22,15 +28,20 @@ buildExpired = false
     url = '/posts/'
     weight = 10
   [[menu.main]]
+    identifier = 'archives'
+    name = 'Archives'
+    url = '/archives/'
+    weight = 20
+  [[menu.main]]
     identifier = 'about'
     name = 'About'
     url = '/about/'
-    weight = 20
+    weight = 30
   [[menu.main]]
     identifier = 'search'
     name = 'Search'
     url = '/search/'
-    weight = 30
+    weight = 40
 
 [params]
   env = 'production'
@@ -40,13 +51,21 @@ buildExpired = false
   images = ['images/og-default.png']
   defaultTheme = 'auto' # dark, light, auto
   ShowReadingTime = true
-  ShowShareButtons = false
+  ShowShareButtons = true
+  ShareButtons = ['linkedin', 'x', 'reddit']
   ShowPostNavLinks = true
   ShowBreadCrumbs = true
   ShowCodeCopyButtons = true
   ShowWordCount = true
   ShowRssButtonInSectionTermList = true
+  ShowPageNums = true
+  ShowFullTextinRSS = true
   UseHugoToc = true
+
+  [params.label]
+    text = 'withgoru'
+    icon = '/favicon-32x32.png'
+    iconHeight = 28
 
   # 홈 화면 상단 소개 카드 (Home-Info Mode)
   [params.homeInfoParams]
