@@ -26,12 +26,12 @@ TocOpen = true
 | **실수 대응** | 답변이 이상하면 당황하거나 그대로 믿고 제출 | 환각·아첨 원인을 짚어 맥락을 고치고 1차 출처를 대조 |
 | **책임 태도** | "AI가 써 줬다"며 결과에 거리를 둠 | AI의 산출물을 인간의 판단으로 검증해 최종 책임을 짐 |
 
-유네스코(UNESCO)와 OECD가 정의하는 AI 역량 프레임워크 역시 공통적으로 다음 **네 가지 기둥**을 AI 리터러시의 핵심으로 꼽는다.
+유네스코(UNESCO, 2024)의 「학생용 AI 역량 프레임워크」(인간 중심 사고 · AI 윤리 · AI 기술과 활용 · AI 시스템 설계의 4개 영역, 이해·적용·창출 3단계)와 OECD · 유럽연합 집행위원회가 2026년 6월 최종 발표한 공동 「AI 리터러시 프레임워크(AILit, PISA 2029 반영 예정)」의 4개 영역(`Engage with AI` · `Create with AI` · `Manage AI` · `Shape AI`)을 종합하면, 오늘날 AI 리터러시는 다음 **네 가지 기둥**으로 요약된다. 여기에 EU AI Act 제4조(2025년 2월 발효)가 기업과 기관의 조직 차원 AI 리터러시 확보를 의무화하면서, AI 리터러시는 개인 소양을 넘어 조직과 사회의 기본 역량으로 자리 잡았다.
 
 1. **이해(Understand)**: AI가 어떤 원리로 답을 만들고, 어디까지가 기술적 한계인지 안다.
-2. **활용(Apply / Engage)**: 일과 학습의 맥락에 맞춰 적절한 도구와 맥락을 설계한다.
-3. **비판적 검증(Evaluate / Critique)**: AI가 내놓은 그럴듯한 문장 뒤에 숨은 오류·편향·근거 부족을 가려낸다.
-4. **윤리와 책임(Ethics & Responsibility)**: 개인정보·기밀·저작권·의사결정 책임을 인간이 쥔다.
+2. **활용(Apply / Engage & Create)**: 일과 학습의 맥락에 맞춰 적절한 도구와 맥락을 설계한다.
+3. **비판적 검증(Evaluate / Manage)**: AI가 내놓은 그럴듯한 문장 뒤에 숨은 오류·편향·근거 부족을 가려낸다.
+4. **윤리와 책임(Ethics & Shape)**: 개인정보·기밀·저작권·의사결정 책임을 인간이 쥔다.
 
 ---
 
@@ -92,6 +92,7 @@ AI 리터러시에서 가장 먼저 교정해야 할 오해는 AI를 **"모든 �
 ## 참고 자료
 
 - [UNESCO - AI Competency Framework for Students & Teachers](https://www.unesco.org/en/digital-education/ai-future-learning/competency-frameworks)
-- [OECD - AI Literacy Framework & Principles](https://oecd.ai/en/ai-principles)
+- [OECD & European Commission - AI Literacy Framework (AILit)](https://ailiteracyframework.org/)
+- [OECD - AI Principles](https://oecd.ai/en/ai-principles)
 - [Andrej Karpathy - Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g)
 - [Anthropic - Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
