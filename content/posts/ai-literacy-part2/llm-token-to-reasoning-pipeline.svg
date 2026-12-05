@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 580" width="820" height="580" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">LLM의 다음 토큰 예측 파이프라인과 학습 3단계 및 추론 모델 비교</title>
+  <desc id="diagram-desc">상단은 입력 문장이 토크나이징, 임베딩, 트랜스포머 어텐션, 확률 분포 및 Temperature 샘플링을 거쳐 다음 토큰을 생성하는 과정을 보여주고, 하단은 사전학습, SFT, RLHF의 학습 3단계와 일반 즉답형(System 1) 대비 추론 모델(System 2)의 차이를 비교한다.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.5; }
+      .panel-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; rx: 8; }
+      .section-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+
+      .pill-green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.2; rx: 6; }
+      .pill-blue { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.2; rx: 6; }
+      .pill-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.2; rx: 6; }
+      .pill-indigo { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.2; rx: 6; }
+      .pill-red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.2; rx: 6; }
+      .pill-slate { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.1; rx: 6; }
+
+      .code-box { fill: #0f172a; rx: 5; }
+      .code-accent { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; fill: #38bdf8; text-anchor: middle; }
+      .code-green { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; fill: #4ade80; text-anchor: middle; }
+      .code-amber { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; fill: #fbbf24; text-anchor: middle; }
+
+      .flow-slate { stroke: #475569; stroke-width: 1.7; fill: none; }
+      .flow-green { stroke: #16a34a; stroke-width: 1.7; fill: none; }
+
+      .label-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 700; text-anchor: middle; }
+      .mono-sm { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 700; text-anchor: middle; }
+      .sub-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9.5px; text-anchor: middle; }
+      .sub-left { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; text-anchor: start; }
+
+      .txt-green { fill: #15803d; }
+      .txt-blue { fill: #0369a1; }
+      .txt-amber { fill: #b45309; }
+      .txt-indigo { fill: #4338ca; }
+      .txt-red { fill: #b91c1c; }
+      .txt-slate { fill: #334155; }
+      .txt-muted { fill: #64748b; }
+    </style>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="818" height="578" rx="12" class="bg" />
+
+  <!-- SECTION 1: TOKEN PIPELINE -->
+  <text x="26" y="30" class="section-title">1. 다음 토큰 예측 파이프라인: 텍스트가 숫자로 바뀌어 답을 짓기까지</text>
+  <rect x="24" y="42" width="772" height="178" class="panel-card" />
+
+  <rect x="36" y="58" width="128" height="96" class="pill-slate" />
+  <text x="100" y="79" class="label-bold txt-slate">1. 입력 문장</text>
+  <text x="100" y="102" class="sub-txt txt-blue" font-weight="700">"한국의 수도는"</text>
+  <text x="100" y="122" class="sub-txt txt-muted">자연어 입력 텍스트</text>
+  <text x="100" y="139" class="sub-txt txt-muted">문맥 그대로 모델 투입</text>
+
+  <line x1="164" y1="106" x2="178" y2="106" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="180" y="58" width="136" height="96" class="pill-blue" />
+  <text x="248" y="79" class="label-bold txt-blue">2. 토크나이징</text>
+  <rect x="188" y="88" width="120" height="24" class="code-box" />
+  <text x="248" y="104" class="code-accent">[한국] [의] [수도] [는]</text>
+  <text x="248" y="128" class="sub-txt txt-slate">서브워드 조각(ID) 분할</text>
+  <text x="248" y="143" class="sub-txt txt-muted">한국어는 토큰 소모 더 큼</text>
+
+  <line x1="316" y1="106" x2="330" y2="106" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="332" y="58" width="144" height="96" class="pill-indigo" />
+  <text x="404" y="79" class="label-bold txt-indigo">3. 임베딩 · 어텐션</text>
+  <text x="404" y="102" class="sub-txt txt-slate">의미 좌표(벡터) 변환 후</text>
+  <text x="404" y="118" class="sub-txt txt-slate">문맥 단어 간 관계 가중치</text>
+  <text x="404" y="135" class="mono-sm txt-indigo">한국 ↔ 수도 (고유 연결)</text>
+
+  <line x1="476" y1="106" x2="490" y2="106" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="492" y="58" width="144" height="96" class="pill-amber" />
+  <text x="564" y="79" class="label-bold txt-amber">4. 후보 확률 분포</text>
+  <text x="564" y="100" class="mono-sm txt-green">서울 (92%)</text>
+  <text x="564" y="117" class="mono-sm txt-slate">바로 (5%) · 바로 그 (2%)</text>
+  <text x="564" y="137" class="sub-txt txt-amber">Temperature로 변동폭 조절</text>
+
+  <line x1="636" y1="106" x2="650" y2="106" class="flow-green" marker-end="url(#arr-green)" />
+
+  <rect x="652" y="58" width="130" height="96" class="pill-green" />
+  <text x="717" y="79" class="label-bold txt-green">5. 다음 토큰 출력</text>
+  <rect x="662" y="88" width="110" height="24" class="code-box" />
+  <text x="717" y="104" class="code-green">"서울" 선택!</text>
+  <text x="717" y="128" class="sub-txt txt-slate">출력을 다시 입력 뒤에</text>
+  <text x="717" y="143" class="sub-txt txt-muted">붙여 한 토큰씩 반복 생성</text>
+
+  <rect x="36" y="168" width="746" height="38" class="pill-slate" />
+  <text x="409" y="191" class="sub-txt txt-slate" font-weight="700">핵심: LLM은 답 전체를 미리 머릿속에 완성해 두고 말하는 것이 아니라, 매 순간 직전 문맥에 가장 잘 어울리는 다음 한 조각을 이어 붙인다.</text>
+
+  <!-- SECTION 2: TRAINING 3 STAGES -->
+  <text x="26" y="246" class="section-title">2. AI가 도서관 독서가에서 친절한 전문가로 자라는 학습 3단계</text>
+  <rect x="24" y="258" width="772" height="142" class="panel-card" />
+
+  <rect x="38" y="274" width="228" height="110" class="pill-blue" />
+  <text x="152" y="295" class="label-bold txt-blue">1단계: 사전학습 (Pre-training)</text>
+  <text x="152" y="316" class="sub-txt txt-slate">웹·책·코드 수조 개 토큰 독파</text>
+  <text x="152" y="334" class="sub-txt txt-slate">언어·상식·세계 지식 축적</text>
+  <text x="152" y="354" class="sub-txt txt-muted">한계: 질문에 답할 줄 모르고</text>
+  <text x="152" y="370" class="sub-txt txt-muted">문장 뒤만 무작정 이어 쓰려 함</text>
+
+  <line x1="266" y1="329" x2="294" y2="329" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="296" y="274" width="228" height="110" class="pill-indigo" />
+  <text x="410" y="295" class="label-bold txt-indigo">2단계: 지도 미세조정 (SFT)</text>
+  <text x="410" y="316" class="sub-txt txt-slate">고품질 질문-모범답안 쌍 학습</text>
+  <text x="410" y="334" class="sub-txt txt-slate">"질문에 대답하는 대화 형식" 체득</text>
+  <text x="410" y="354" class="sub-txt txt-muted">지시 따르기(Instruction) 가능</text>
+  <text x="410" y="370" class="sub-txt txt-muted">비유: 도제식 질문응답 훈련</text>
+
+  <line x1="524" y1="329" x2="552" y2="329" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="554" y="274" width="228" height="110" class="pill-green" />
+  <text x="668" y="295" class="label-bold txt-green">3단계: 선호도 정렬 (RLHF · DPO)</text>
+  <text x="668" y="316" class="sub-txt txt-slate">여러 답변 중 더 안전·정확하고</text>
+  <text x="668" y="334" class="sub-txt txt-slate">유용한 답변을 고르는 보상 학습</text>
+  <text x="668" y="354" class="sub-txt txt-green">유해 요청 거절 · 톤 정교화</text>
+  <text x="668" y="370" class="sub-txt txt-red">부작용: 과도하면 아첨(Sycophancy)</text>
+
+  <!-- SECTION 3: SYSTEM 1 VS SYSTEM 2 -->
+  <text x="26" y="426" class="section-title">3. 일반 즉답 모델(System 1) vs 추론 모델(System 2 · Test-Time Compute)</text>
+  <rect x="24" y="438" width="772" height="126" class="panel-card" />
+
+  <rect x="38" y="452" width="362" height="98" class="pill-slate" />
+  <text x="219" y="473" class="label-bold txt-slate">일반 모델 (System 1 — 직관적 즉답)</text>
+  <text x="219" y="495" class="sub-txt txt-slate">질문 직후 곧바로 첫 답변 토큰 출력 시작</text>
+  <text x="219" y="513" class="sub-txt txt-slate">장점: 빠르고 저렴함 (요약 · 번역 · 단순 분류)</text>
+  <text x="219" y="531" class="sub-txt txt-red">단점: 한 번 틀린 방향으로 출발하면 수정이 어려움</text>
+
+  <rect x="420" y="452" width="362" height="98" class="pill-indigo" />
+  <text x="601" y="473" class="label-bold txt-indigo">추론 모델 (System 2 — 숙고 후 응답)</text>
+  <text x="601" y="495" class="sub-txt txt-slate">답하기 전 내부 생각의 사슬(CoT)로 가설 점검·수정</text>
+  <text x="601" y="513" class="sub-txt txt-green">장점: 수학 · 복합 아키텍처 · 다단계 논리 문제 강점</text>
+  <text x="601" y="531" class="sub-txt txt-muted">비용: 생각 토큰만큼 응답 시간과 비용 증가</text>
+</svg>
