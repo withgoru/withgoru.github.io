@@ -7,7 +7,7 @@ description = '웹 개발자·NCS 확인강사·Kickcode Plus 대표 withgoru의
 summary = 'About me'
 +++
 
-## withgoru
+## Wooyoung Choi
 
 <div class="badge-group">
   <a href="mailto:collab@withgoru.com" aria-label="이메일 보내기 (collab@withgoru.com)"><img src="https://shieldcn.dev/badge/Email-collab@withgoru.com-blue.svg?logo=lu:Mail" alt="Email" loading="lazy" decoding="async" /></a>
