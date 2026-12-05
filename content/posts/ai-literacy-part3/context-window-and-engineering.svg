@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560" width="820" height="560" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">컨텍스트 윈도우의 Lost in the Middle 현상과 컨텍스트 엔지니어링 4대 구성 요소</title>
+  <desc id="diagram-desc">상단은 컨텍스트 윈도우 내부에서 앞부분(시스템 지침)과 뒷부분(최근 질문)은 잘 기억되지만 중간 구간 정보는 망각되는 Lost in the Middle과 Context Rot 현상을 보여주고, 하단은 프롬프트를 넘어 작업 메모리를 설계하는 컨텍스트 엔지니어링의 4가지 핵심 구조를 설명한다.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.5; }
+      .panel-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; rx: 8; }
+      .section-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+
+      .pill-green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.2; rx: 6; }
+      .pill-blue { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.2; rx: 6; }
+      .pill-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.2; rx: 6; }
+      .pill-indigo { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.2; rx: 6; }
+      .pill-red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.2; rx: 6; }
+      .pill-slate { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.1; rx: 6; }
+
+      .curve-line { stroke: #4f46e5; stroke-width: 2.8; fill: none; stroke-linecap: round; }
+      .axis-line { stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+
+      .label-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 700; text-anchor: middle; }
+      .mono-sm { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 700; text-anchor: middle; }
+      .sub-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9.5px; text-anchor: middle; }
+
+      .txt-green { fill: #15803d; }
+      .txt-blue { fill: #0369a1; }
+      .txt-amber { fill: #b45309; }
+      .txt-indigo { fill: #4338ca; }
+      .txt-red { fill: #b91c1c; }
+      .txt-slate { fill: #334155; }
+      .txt-muted { fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="818" height="558" rx="12" class="bg" />
+
+  <!-- SECTION 1: LOST IN THE MIDDLE -->
+  <text x="26" y="30" class="section-title">1. 컨텍스트 윈도우(작업 메모리)의 착시: Lost in the Middle 현상</text>
+  <rect x="24" y="42" width="772" height="232" class="panel-card" />
+
+  <!-- Context Blocks Row -->
+  <rect x="44" y="60" width="186" height="54" class="pill-green" />
+  <text x="137" y="82" class="label-bold txt-green">맨 앞 (System · 핵심 규칙)</text>
+  <text x="137" y="100" class="sub-txt txt-slate">주의력 집중 — 잘 기억함</text>
+
+  <rect x="238" y="60" width="344" height="54" class="pill-red" />
+  <text x="410" y="82" class="label-bold txt-red">중간 구간 (길어진 대화 · 장문 자료 뭉치)</text>
+  <text x="410" y="100" class="sub-txt txt-red">Lost in the Middle — 핵심 세부사항 누락 위험</text>
+
+  <rect x="590" y="60" width="186" height="54" class="pill-blue" />
+  <text x="683" y="82" class="label-bold txt-blue">맨 뒤 (방금 입력한 질문)</text>
+  <text x="683" y="100" class="sub-txt txt-slate">주의력 집중 — 잘 반영함</text>
+
+  <!-- U-shaped attention curve -->
+  <line x1="60" y1="205" x2="760" y2="205" class="axis-line" />
+  <text x="410" y="220" class="sub-txt txt-muted">평균 회상 정확도 기준선</text>
+  <path d="M 70 135 C 180 140, 260 225, 410 225 C 560 225, 640 145, 750 135" class="curve-line" />
+  <circle cx="137" cy="146" r="5" fill="#16a34a" />
+  <circle cx="410" cy="225" r="5" fill="#dc2626" />
+  <circle cx="683" cy="146" r="5" fill="#0284c7" />
+
+  <rect x="44" y="232" width="732" height="30" class="pill-amber" />
+  <text x="410" y="251" class="sub-txt txt-amber" font-weight="700">Context Rot(맥락 부패): 주제가 다른 대화를 한 채팅창에서 계속 이어 가면 낡은 전제와 오답이 섞여 성능이 급격히 흐려진다.</text>
+
+  <!-- SECTION 2: CONTEXT ENGINEERING 4 PILLARS -->
+  <text x="26" y="302" class="section-title">2. 프롬프트를 넘어 컨텍스트 엔지니어링으로: AI 작업 메모리 설계 4원칙</text>
+  <rect x="24" y="314" width="772" height="230" class="panel-card" />
+
+  <rect x="38" y="330" width="174" height="148" class="pill-indigo" />
+  <text x="125" y="352" class="label-bold txt-indigo">1. 역할 · 목표 명시</text>
+  <text x="125" y="375" class="sub-txt txt-slate">누구의 관점에서</text>
+  <text x="125" y="392" class="sub-txt txt-slate">어떤 의사결정을 돕는지</text>
+  <text x="125" y="409" class="sub-txt txt-slate">목적과 독자 수준 고정</text>
+  <rect x="48" y="432" width="154" height="32" class="pill-slate" />
+  <text x="125" y="452" class="mono-sm txt-slate">System Instruction</text>
+
+  <rect x="228" y="330" width="174" height="148" class="pill-blue" />
+  <text x="315" y="352" class="label-bold txt-blue">2. 핵심 근거만 선별</text>
+  <text x="315" y="375" class="sub-txt txt-slate">문서 100쪽 통째 투입 X</text>
+  <text x="315" y="392" class="sub-txt txt-slate">질문과 직결된 규약·데이터</text>
+  <text x="315" y="409" class="sub-txt txt-slate">핵심 단락만 앞뒤에 배치</text>
+  <rect x="238" y="432" width="154" height="32" class="pill-slate" />
+  <text x="315" y="452" class="mono-sm txt-slate">Relevant Grounding</text>
+
+  <rect x="418" y="330" width="174" height="148" class="pill-green" />
+  <text x="505" y="352" class="label-bold txt-green">3. 예시 · 출력 규격</text>
+  <text x="505" y="375" class="sub-txt txt-slate">말로 길게 설명하기보다</text>
+  <text x="505" y="392" class="sub-txt txt-slate">좋은 예시(Few-shot) 1~2개</text>
+  <text x="505" y="409" class="sub-txt txt-slate">표 · JSON · 항목 수 지정</text>
+  <rect x="428" y="432" width="154" height="32" class="pill-slate" />
+  <text x="505" y="452" class="mono-sm txt-slate">Few-shot · Schema</text>
+
+  <rect x="608" y="330" width="174" height="148" class="pill-red" />
+  <text x="695" y="352" class="label-bold txt-red">4. 제약 · 불확실성 허용</text>
+  <text x="695" y="375" class="sub-txt txt-slate">추측 금지 · 모르면</text>
+  <text x="695" y="392" class="sub-txt txt-red">"근거 없음" 답하도록 지시</text>
+  <text x="695" y="409" class="sub-txt txt-slate">가정 충돌 시 먼저 질문 요청</text>
+  <rect x="618" y="432" width="154" height="32" class="pill-slate" />
+  <text x="695" y="452" class="mono-sm txt-slate">Guardrails · Refusal</text>
+
+  <rect x="38" y="492" width="744" height="38" class="pill-slate" />
+  <text x="410" y="515" class="sub-txt txt-slate" font-weight="700">프롬프트가 "질문을 예쁘게 다듬는 기술"이었다면, 컨텍스트 엔지니어링은 "모델의 작업 메모리를 오염 없이 설계하는 아키텍처"다.</text>
+</svg>
