@@ -66,6 +66,15 @@ RAG가 AI에게 '참고 도서관'을 붙여 준 것이라면, 그다음 단계�
 
 이 문제를 해결하기 위해 등장한 개방형 표준 규약이 **MCP(Model Context Protocol)** 다. 과거 기기마다 충전 단자가 다르던 시절을 **USB-C 케이블 하나**로 통일했듯, MCP는 AI 앱(Host)과 외부 데이터·도구(MCP Server)가 서로의 내부 구현을 몰라도 똑같은 규격으로 플러그를 꽂아 자원을 읽고 도구를 실행하게 해 준다.
 
+특히 MCP는 특정 기업의 독점 기술로 남지 않고 개방형 업계 표준으로 자리 잡았다. 2025년 12월 Anthropic이 MCP를 리눅스 재단(Linux Foundation) 산하 **Agentic AI Foundation(AAIF)** 에 기증했고, OpenAI(`AGENTS.md`), Block(`goose`) 등이 공동 창립 멤버로 참여했다. 여기에 Google의 **A2A(Agent2Agent)** 같은 에이전트 간 통신 규약까지 생태계에 더해지면서, 오늘날 AI 도구 연결과 협업은 벤더 종속을 벗어난 오픈 표준 위에서 발전하고 있다.
+
+### ③ `AGENTS.md` · `Skills`와 멀티 에이전트 (Multi-Agent)
+
+도구 연결이 표준화되자 다음 과제는 **"우리 팀의 규칙과 업무 절차를 매번 새로 설명하지 않고 에이전트에게 어떻게 물려줄 것인가"** 가 되었다. 여기서 핵심으로 쓰이는 개념이 `AGENTS.md` 와 **스킬(Skills)** 패키지, 그리고 역할을 나눈 **멀티 에이전트** 협업이다.
+
+- **`AGENTS.md`와 `Skills`**: 프로젝트 폴더에 코딩 규칙·문체·금기 사항·테스트 명령어를 적은 `AGENTS.md` 지침서와 특정 작업 절차(`SKILL.md`)를 묶어 두면, 에이전트가 작업을 시작할 때 자동으로 읽고 팀의 기준에 맞춰 움직인다. 매번 채팅창에 수십 줄의 규칙을 복사·붙여넣기하는 수고를 덜어 주는 **지속 가능한 업무 매뉴얼**이다.
+- **멀티 에이전트(Multi-Agent)**: 하나의 에이전트에게 리서치·초안 작성·코드 수정·최종 검증을 전부 떠넘기면 컨텍스트가 비대해져 실수가 늘어난다. 대신 **자료 조사 담당(Researcher) · 작성 담당(Author) · 검증 담당(Reviewer/Verifier)** 으로 역할을 쪼개 서로의 결과물을 교차 점검하게 두면 작업 정확도와 안정성이 크게 올라간다.
+
 ---
 
 ## 4. 바이브 코딩(Vibe Coding) vs 에이전틱 엔지니어링
@@ -100,4 +109,4 @@ RAG가 AI에게 '참고 도서관'을 붙여 준 것이라면, 그다음 단계�
 - [Lewis et al. - Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)
 - [Model Context Protocol (MCP) Official Documentation](https://modelcontextprotocol.io/introduction)
 - [Anthropic - Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
-- [Addy Osmani - Vibe Coding vs Agentic Engineering](https://addyo.substack.com/)
+- [Linux Foundation - Formation of the Agentic AI Foundation (AAIF)](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation)
