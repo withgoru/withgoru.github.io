@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560" width="820" height="560" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Human-in-the-Loop 검증 파이프라인과 AI 보안·거버넌스 4대 위험 지도</title>
+  <desc id="diagram-desc">상단은 작업 전 목적과 기밀 확인, 작업 중 맥락과 반증 설계, 작업 후 1차 출처 검증과 인간 최종 승인으로 이어지는 Human-in-the-Loop 3단계 검증 루프를 보여주고, 하단은 프롬프트 인젝션, 기밀 및 PII 유출, 저작권과 딥페이크, 고영향 AI 규제 4대 위험과 방어 원칙을 정리한다.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.5; }
+      .panel-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; rx: 8; }
+      .section-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+
+      .pill-green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.2; rx: 6; }
+      .pill-blue { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.2; rx: 6; }
+      .pill-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.2; rx: 6; }
+      .pill-indigo { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.2; rx: 6; }
+      .pill-red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.2; rx: 6; }
+      .pill-slate { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.1; rx: 6; }
+
+      .flow-slate { stroke: #475569; stroke-width: 1.8; fill: none; }
+      .flow-green { stroke: #16a34a; stroke-width: 1.8; fill: none; }
+
+      .label-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 700; text-anchor: middle; }
+      .mono-sm { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 700; text-anchor: middle; }
+      .sub-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9.5px; text-anchor: middle; }
+
+      .txt-green { fill: #15803d; }
+      .txt-blue { fill: #0369a1; }
+      .txt-amber { fill: #b45309; }
+      .txt-indigo { fill: #4338ca; }
+      .txt-red { fill: #b91c1c; }
+      .txt-slate { fill: #334155; }
+      .txt-muted { fill: #64748b; }
+    </style>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="818" height="558" rx="12" class="bg" />
+
+  <!-- SECTION 1: HUMAN-IN-THE-LOOP PIPELINE -->
+  <text x="26" y="30" class="section-title">1. Human-in-the-Loop 3단계 검증 프로토콜: 유창함의 착각을 넘어</text>
+  <rect x="24" y="42" width="772" height="224" class="panel-card" />
+
+  <rect x="38" y="58" width="224" height="148" class="pill-blue" />
+  <text x="150" y="80" class="label-bold txt-blue">1단계: 작업 전 (Before)</text>
+  <text x="150" y="102" class="sub-txt txt-slate">목표와 평가 기준 먼저 정의</text>
+  <text x="150" y="120" class="sub-txt txt-slate">개인정보(PII) · 기밀 마스킹</text>
+  <text x="150" y="138" class="sub-txt txt-slate">내 사고 초안 3줄 먼저 작성</text>
+  <rect x="52" y="160" width="196" height="32" class="pill-slate" />
+  <text x="150" y="180" class="mono-sm txt-blue">인지적 오프로딩 방지</text>
+
+  <line x1="262" y1="132" x2="294" y2="132" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="296" y="58" width="228" height="148" class="pill-indigo" />
+  <text x="410" y="80" class="label-bold txt-indigo">2단계: 작업 중 (During)</text>
+  <text x="410" y="102" class="sub-txt txt-slate">객관적 근거 자료 컨텍스트 배치</text>
+  <text x="410" y="120" class="sub-txt txt-slate">반증 요청: "틀린 점 먼저 찾아줘"</text>
+  <text x="410" y="138" class="sub-txt txt-slate">주제 바뀌면 새 세션으로 리셋</text>
+  <rect x="310" y="160" width="200" height="32" class="pill-slate" />
+  <text x="410" y="180" class="mono-sm txt-indigo">아첨(Sycophancy) 차단</text>
+
+  <line x1="524" y1="132" x2="556" y2="132" class="flow-green" marker-end="url(#arr-green)" />
+
+  <rect x="558" y="58" width="224" height="148" class="pill-green" />
+  <text x="670" y="80" class="label-bold txt-green">3단계: 작업 후 (After)</text>
+  <text x="670" y="102" class="sub-txt txt-slate">숫자 · 판례 · API 1차 출처 대조</text>
+  <text x="670" y="120" class="sub-txt txt-slate">중요 판단은 다른 모델 교차 검증</text>
+  <text x="670" y="138" class="sub-txt txt-green" font-weight="700">테스트·수정 후 인간 이름으로 발행</text>
+  <rect x="572" y="160" width="196" height="32" class="pill-slate" />
+  <text x="670" y="180" class="mono-sm txt-green">AI Slop 차단 · 최종 책임</text>
+
+  <rect x="38" y="218" width="744" height="34" class="pill-amber" />
+  <text x="410" y="239" class="sub-txt txt-amber" font-weight="700">생산 비용이 0에 수렴할수록 병목은 "만드는 속도"가 아니라 "검토하고 신뢰를 보증하는 비용"으로 이동한다.</text>
+
+  <!-- SECTION 2: SECURITY AND GOVERNANCE -->
+  <text x="26" y="294" class="section-title">2. AI 보안 · 프라이버시 · 거버넌스 4대 위험과 방어 원칙</text>
+  <rect x="24" y="306" width="772" height="238" class="panel-card" />
+
+  <rect x="38" y="322" width="174" height="162" class="pill-red" />
+  <text x="125" y="344" class="label-bold txt-red">1. 프롬프트 인젝션</text>
+  <text x="125" y="366" class="sub-txt txt-slate">웹 · 문서에 숨긴 악성 명령</text>
+  <text x="125" y="382" class="sub-txt txt-slate">읽다가 에이전트가 권한 탈취</text>
+  <rect x="48" y="402" width="154" height="68" class="pill-slate" />
+  <text x="125" y="422" class="mono-sm txt-green">방어 원칙</text>
+  <text x="125" y="440" class="sub-txt txt-slate">외부 문서 = 비신뢰 데이터</text>
+  <text x="125" y="456" class="sub-txt txt-slate">중요 실행 전 인간 승인 필수</text>
+
+  <rect x="228" y="322" width="174" height="162" class="pill-amber" />
+  <text x="315" y="344" class="label-bold txt-amber">2. 기밀 · PII 유출</text>
+  <text x="315" y="366" class="sub-txt txt-slate">개인 무료 계정 대화는</text>
+  <text x="315" y="382" class="sub-txt txt-slate">모델 재학습에 쓰일 수 있음</text>
+  <rect x="238" y="402" width="154" height="68" class="pill-slate" />
+  <text x="315" y="422" class="mono-sm txt-green">방어 원칙</text>
+  <text x="315" y="440" class="sub-txt txt-slate">학습 제외(Zero Retention)</text>
+  <text x="315" y="456" class="sub-txt txt-slate">주민번호·API 키 입력 금지</text>
+
+  <rect x="418" y="322" width="174" height="162" class="pill-blue" />
+  <text x="505" y="344" class="label-bold txt-blue">3. 저작권 · 딥페이크</text>
+  <text x="505" y="366" class="sub-txt txt-slate">타인 화풍 · 상표 침해 및</text>
+  <text x="505" y="382" class="sub-txt txt-slate">정교한 가짜 음성·영상</text>
+  <rect x="428" y="402" width="154" height="68" class="pill-slate" />
+  <text x="505" y="422" class="mono-sm txt-green">방어 원칙</text>
+  <text x="505" y="440" class="sub-txt txt-slate">AI 생성물 워터마크·표시</text>
+  <text x="505" y="456" class="sub-txt txt-slate">상업 배포 전 라이선스 확인</text>
+
+  <rect x="608" y="322" width="174" height="162" class="pill-indigo" />
+  <text x="695" y="344" class="label-bold txt-indigo">4. AI 규제 · 기본법</text>
+  <text x="695" y="366" class="sub-txt txt-slate">EU AI Act · 한국 AI 기본법</text>
+  <text x="695" y="382" class="sub-txt txt-slate">채용·금융·의료·교육 고영향</text>
+  <rect x="618" y="402" width="154" height="68" class="pill-slate" />
+  <text x="695" y="422" class="mono-sm txt-green">핵심 의무</text>
+  <text x="695" y="440" class="sub-txt txt-slate">AI 활용 사실 투명성 고지</text>
+  <text x="695" y="456" class="sub-txt txt-slate">위험 평가 및 인간 감독 보장</text>
+
+  <rect x="38" y="498" width="744" height="32" class="pill-slate" />
+  <text x="410" y="518" class="sub-txt txt-slate" font-weight="700">원칙: AI는 강력한 조종사(Copilot)일 뿐이며, 최종 핸들과 법적·윤리적 책임은 언제나 인간(Pilot)에게 있다.</text>
+</svg>
