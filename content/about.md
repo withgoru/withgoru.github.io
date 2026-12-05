@@ -10,28 +10,28 @@ summary = 'About me'
 ## withgoru
 
 <div class="badge-group">
-  <a href="mailto:collab@withgoru.com" aria-label="이메일 보내기 (collab@withgoru.com)"><img src="https://shieldcn.dev/badge/Email-collab@withgoru.com-blue.svg?logo=lu:Mail" alt="Email" height="20" loading="lazy" decoding="async" /></a>
-  <a href="https://github.com/withgoru" target="_blank" rel="noopener noreferrer" aria-label="GitHub 프로필 (새 창에서 열림)"><img src="https://shieldcn.dev/badge/GitHub-withgoru-black.svg?logo=github" alt="GitHub" height="20" loading="lazy" decoding="async" /></a>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/flag/kr.svg?theme=blue&amp;mode=dark"><img alt="Built in South Korea" src="https://shieldcn.dev/flag/kr.svg?theme=blue&amp;mode=light" height="20" loading="lazy" decoding="async"></picture>
+  <a href="mailto:collab@withgoru.com" aria-label="이메일 보내기 (collab@withgoru.com)"><img src="https://shieldcn.dev/badge/Email-collab@withgoru.com-blue.svg?logo=lu:Mail" alt="Email" loading="lazy" decoding="async" /></a>
+  <a href="https://github.com/withgoru" target="_blank" rel="noopener noreferrer" aria-label="GitHub 프로필 (새 창에서 열림)"><img src="https://shieldcn.dev/badge/GitHub-withgoru-black.svg?logo=github" alt="GitHub" loading="lazy" decoding="async" /></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/flag/kr.svg?theme=blue&amp;mode=dark"><img alt="Built in South Korea" src="https://shieldcn.dev/flag/kr.svg?theme=blue&amp;mode=light" loading="lazy" decoding="async"></picture>
 </div>
 
 <div class="badge-group">
-  <img src="https://shieldcn.dev/badge/Python-3776AB.svg?logo=python" alt="Python" height="20" loading="lazy" decoding="async" />
-  <img src="https://shieldcn.dev/badge/Go-00ADD8.svg?logo=go" alt="Go" height="20" loading="lazy" decoding="async" />
-  <img src="https://shieldcn.dev/badge/FastAPI-009688.svg?logo=fastapi" alt="FastAPI" height="20" loading="lazy" decoding="async" />
-  <img src="https://shieldcn.dev/badge/uv-DE5FE9.svg?logo=astral" alt="uv" height="20" loading="lazy" decoding="async" />
-  <img src="https://shieldcn.dev/badge/Svelte-FF3E00.svg?logo=svelte" alt="Svelte" height="20" loading="lazy" decoding="async" />
-  <img src="https://shieldcn.dev/badge/Tailwind%20CSS-06B6D4.svg?logo=tailwindcss" alt="Tailwind CSS" height="20" loading="lazy" decoding="async" />
-  <img src="https://shieldcn.dev/badge/OpenAI-22c55e.svg?variant=branded&brand=openai" alt="OpenAI" height="20" loading="lazy" decoding="async">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Claude-Code-D97757.svg?logo=anthropic&amp;variant=outline&amp;mode=dark"><img alt="Claude Code" src="https://shieldcn.dev/badge/Claude-Code-D97757.svg?logo=anthropic&amp;variant=outline&amp;mode=light" height="20" loading="lazy" decoding="async"></picture>
-  <img src="https://shieldcn.dev/badge/Google%20Gemini-8E75B2.svg?logo=googlegemini" alt="Google Gemini" height="20" loading="lazy" decoding="async" />
-  <img src="https://shieldcn.dev/badge/Cloudflare-F38020.svg?logo=cloudflare" alt="Cloudflare" height="20" loading="lazy" decoding="async" />
-  <img src="https://shieldcn.dev/badge/GCP-4285F4.svg?logo=googlecloud" alt="GCP" height="20" loading="lazy" decoding="async" />
-  <img src="https://shieldcn.dev/badge/AWS-232F3E.svg?logo=amazonwebservices" alt="AWS" height="20" loading="lazy" decoding="async" />
-  <img src="https://shieldcn.dev/badge/GitHub%20Pages-222222.svg?logo=githubpages" alt="GitHub Pages" height="20" loading="lazy" decoding="async" />
-  <img src="https://shieldcn.dev/badge/PostgreSQL-4169E1.svg?logo=postgresql" alt="PostgreSQL" height="20" loading="lazy" decoding="async" />
-  <img src="https://shieldcn.dev/badge/MongoDB-47A248.svg?logo=mongodb" alt="MongoDB" height="20" loading="lazy" decoding="async" />
-  <img src="https://shieldcn.dev/badge/Redis-DC382D.svg?logo=redis" alt="Redis" height="20" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/Python-3776AB.svg?logo=python" alt="Python" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/Go-00ADD8.svg?logo=go" alt="Go" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/FastAPI-009688.svg?logo=fastapi" alt="FastAPI" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/uv-DE5FE9.svg?logo=astral" alt="uv" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/Svelte-FF3E00.svg?logo=svelte" alt="Svelte" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/Tailwind%20CSS-06B6D4.svg?logo=tailwindcss" alt="Tailwind CSS" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/OpenAI-22c55e.svg?variant=branded&brand=openai" alt="OpenAI" loading="lazy" decoding="async">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Claude-Code-D97757.svg?logo=anthropic&amp;variant=outline&amp;mode=dark"><img alt="Claude Code" src="https://shieldcn.dev/badge/Claude-Code-D97757.svg?logo=anthropic&amp;variant=outline&amp;mode=light" loading="lazy" decoding="async"></picture>
+  <img src="https://shieldcn.dev/badge/Google%20Gemini-8E75B2.svg?logo=googlegemini" alt="Google Gemini" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/Cloudflare-F38020.svg?logo=cloudflare" alt="Cloudflare" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/GCP-4285F4.svg?logo=googlecloud" alt="GCP" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/AWS-232F3E.svg?logo=amazonwebservices" alt="AWS" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/GitHub%20Pages-222222.svg?logo=githubpages" alt="GitHub Pages" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/PostgreSQL-4169E1.svg?logo=postgresql" alt="PostgreSQL" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/MongoDB-47A248.svg?logo=mongodb" alt="MongoDB" loading="lazy" decoding="async" />
+  <img src="https://shieldcn.dev/badge/Redis-DC382D.svg?logo=redis" alt="Redis" loading="lazy" decoding="async" />
 </div>
 
 ### Digital Badges & Certificates
