@@ -510,3 +510,34 @@ details.toc a.active {
     }
 }
 
+/* Mermaid 다이어그램 컨테이너 (라이트/다크 모드 가독성 유지) */
+.post-content figure.mermaid-figure,
+.md-content figure.mermaid-figure {
+    margin: 2rem auto;
+    padding: 1.25rem;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    text-align: center;
+}
+
+.post-content pre.mermaid,
+.md-content pre.mermaid {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #1e293b;
+}
+
+.post-content pre.mermaid svg,
+.md-content pre.mermaid svg {
+    display: inline-block;
+    max-width: 100%;
+    height: auto;
+}
+
