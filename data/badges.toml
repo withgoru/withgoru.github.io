@@ -15,6 +15,14 @@
   provider = 'Accredible'
 
 [[items]]
+  name = 'Claude Code 101'
+  issuer = 'Anthropic'
+  issued = '2026-12-07'
+  url = 'https://academy.claude.com/verify/71df4d0440f1e1934ecb47725b604122'
+  image = '/images/claude-code-101-badge.png'
+  provider = 'Claude Academy'
+
+[[items]]
   name = 'Google Certified Educator Level 2'
   issuer = 'Google for Education'
   issued = '2026-11-28'
