@@ -120,7 +120,7 @@ summary:focus-visible,
 /* 1. Profile 랜딩 화면 여백 조정 (아래 본문과 자연스럽게 이어지도록) */
 .profile {
     min-height: auto !important;
-    padding: 2.5rem 0 1.5rem 0 !important;
+    padding: 2.2rem 0 0.75rem 0 !important;
 }
 
 .profile .profile_inner {
@@ -505,7 +505,8 @@ details.toc a.active {
     .post-content a.digital-badge-link:hover,
     .md-content a.digital-badge-link:hover,
     .searchResults li:hover,
-    .searchResults li:focus-within {
+    .searchResults li:focus-within,
+    .about-cta-btn:hover {
         transform: none !important;
     }
 }
@@ -539,5 +540,150 @@ details.toc a.active {
     display: inline-block;
     max-width: 100%;
     height: auto;
+}
+
+/* 4. About 페이지 상·하단 CTA 섹션 */
+.about-cta-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 0 auto 2rem auto;
+    padding: 0 1rem;
+    gap: 0.65rem;
+}
+
+.about-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.about-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.65rem 1.35rem;
+    border-radius: var(--radius);
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.16s ease, opacity 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.about-cta-btn:hover {
+    transform: translateY(-1px);
+}
+
+.about-cta-primary {
+    background: var(--primary);
+    color: var(--theme) !important;
+    border-color: var(--primary);
+}
+
+.about-cta-primary:hover {
+    opacity: 0.92;
+}
+
+.about-cta-secondary {
+    background: var(--entry);
+    color: var(--primary) !important;
+    border-color: var(--border);
+}
+
+.about-cta-secondary:hover {
+    border-color: var(--secondary);
+    background: var(--code-bg);
+}
+
+.about-cta-secondary[data-copied="true"] {
+    border-color: var(--primary);
+    background: var(--code-bg);
+}
+
+.about-cta-micro {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--secondary);
+    line-height: 1.5;
+}
+
+.about-cta-card {
+    margin: 2.8rem 0 1rem 0;
+    padding: 1.8rem 1.5rem;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.about-cta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+}
+
+.about-cta-tag {
+    display: inline-block;
+    padding: 0.22rem 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--secondary);
+    background: var(--theme);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+
+.about-cta-title {
+    margin: 0 !important;
+    font-size: 1.35rem;
+    line-height: 1.35;
+    color: var(--primary);
+}
+
+.about-cta-desc {
+    margin: 0 !important;
+    max-width: 58ch;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--content);
+}
+
+.about-cta-direct {
+    margin: 0.15rem 0 0 0 !important;
+    font-size: 0.84rem;
+    color: var(--secondary);
+}
+
+.about-cta-direct code {
+    font-size: 0.84rem;
+    padding: 0.15rem 0.4rem;
+}
+
+@media (max-width: 640px) {
+    .about-cta-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .about-cta-btn {
+        width: 100%;
+    }
+
+    .about-cta-card {
+        padding: 1.4rem 1.1rem;
+    }
 }
 
