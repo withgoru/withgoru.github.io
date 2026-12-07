@@ -592,29 +592,6 @@ details.toc a.active {
     opacity: 0.92;
 }
 
-.about-cta-secondary {
-    background: var(--entry);
-    color: var(--primary) !important;
-    border-color: var(--border);
-}
-
-.about-cta-secondary:hover {
-    border-color: var(--secondary);
-    background: var(--code-bg);
-}
-
-.about-cta-secondary[data-copied="true"] {
-    border-color: var(--primary);
-    background: var(--code-bg);
-}
-
-.about-cta-micro {
-    margin: 0;
-    font-size: 0.86rem;
-    color: var(--secondary);
-    line-height: 1.5;
-}
-
 .about-cta-card {
     margin: 2.8rem 0 1rem 0;
     padding: 1.8rem 1.5rem;
