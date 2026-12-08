@@ -66,16 +66,16 @@
   name = 'Essential Google Cloud Infrastructure: Foundation'
   issuer = 'Google Cloud'
   issued = '2019-02-09'
-  url = 'https://coursera.org/verify/A4UTPKGZA9NJ'
-  image = '/cropped-android-chrome-512x512-1.png'
+  url = 'https://www.coursera.org/account/accomplishments/verify/A4UTPKGZA9NJ'
+  image = '/images/google-cloud-logo.png'
   provider = 'Coursera'
 
 [[items]]
   name = 'Google Cloud Fundamentals: Core Infrastructure'
   issuer = 'Google Cloud'
   issued = '2019-02-04'
-  url = 'https://coursera.org/verify/JZFPVFWSNU32'
-  image = '/cropped-android-chrome-512x512-1.png'
+  url = 'https://www.coursera.org/account/accomplishments/verify/JZFPVFWSNU32'
+  image = '/images/google-cloud-logo.png'
   provider = 'Coursera'
 
 [[items]]
