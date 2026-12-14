@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560" width="820" height="560" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">AI 에이전트 코딩 검증 루프와 2026 폴리글랏 AI 스택 계층도</title>
+  <desc id="diagram-desc">상단은 AI 에이전트가 코드를 생성한 뒤 정적 타입 검사, 컴파일러, 린터, 테스트로 이어지는 자동 검증 루프에서 Go와 Rust가 어떻게 오류를 조기 차단하는지 보여주고, 하단은 Python과 TypeScript, Go, Rust가 역할별로 분담하는 2026년 AI 시스템 계층 구조를 정리한다.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.5; }
+      .panel-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; rx: 8; }
+      .section-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14.5px; font-weight: 700; fill: #0f172a; }
+
+      .pill-blue { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.3; rx: 7; }
+      .pill-indigo { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.3; rx: 7; }
+      .pill-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.3; rx: 7; }
+      .pill-green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.3; rx: 7; }
+      .pill-red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.3; rx: 7; }
+      .pill-slate { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.2; rx: 7; }
+      .pill-teal { fill: #f0fdfa; stroke: #0d9488; stroke-width: 1.3; rx: 7; }
+
+      .flow-slate { stroke: #475569; stroke-width: 1.8; fill: none; }
+      .flow-red { stroke: #dc2626; stroke-width: 1.6; stroke-dasharray: 5,4; fill: none; }
+      .flow-green { stroke: #16a34a; stroke-width: 1.8; fill: none; }
+
+      .label-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; font-weight: 700; text-anchor: middle; }
+      .label-left { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; font-weight: 700; text-anchor: start; }
+      .mono-sm { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; text-anchor: middle; }
+      .mono-left { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; text-anchor: start; }
+      .sub-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9.5px; text-anchor: middle; }
+      .sub-left { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9.8px; text-anchor: start; }
+
+      .txt-blue { fill: #0369a1; }
+      .txt-indigo { fill: #4338ca; }
+      .txt-amber { fill: #b45309; }
+      .txt-green { fill: #15803d; }
+      .txt-red { fill: #b91c1c; }
+      .txt-slate { fill: #1e293b; }
+      .txt-muted { fill: #64748b; }
+      .txt-teal { fill: #0f766e; }
+    </style>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="560" class="bg" rx="10" />
+
+  <!-- Top Panel: Verification Loop -->
+  <rect x="18" y="16" width="784" height="256" class="panel-card" />
+  <text x="34" y="42" class="section-title">1. 에이전트 코딩 시대의 검증 피드백 루프 (Generation vs Verification)</text>
+
+  <rect x="34" y="62" width="150" height="92" class="pill-indigo" />
+  <text x="109" y="84" class="label-bold txt-indigo">LLM / 에이전트</text>
+  <text x="109" y="102" class="sub-txt txt-slate">코드 초안 생성</text>
+  <text x="109" y="120" class="sub-txt txt-muted">작성 한계비용 약 0</text>
+  <text x="109" y="137" class="sub-txt txt-muted">환각·누락 가능성 상존</text>
+
+  <line x1="184" y1="108" x2="220" y2="108" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="224" y="62" width="176" height="92" class="pill-blue" />
+  <text x="312" y="84" class="label-bold txt-blue">1차 관문: 컴파일러</text>
+  <text x="312" y="103" class="mono-sm txt-slate">go build / cargo check</text>
+  <text x="312" y="121" class="sub-txt txt-muted">타입 불일치·미처리 에러</text>
+  <text x="312" y="137" class="sub-txt txt-muted">소유권·동시성 레이스 차단</text>
+
+  <line x1="400" y1="108" x2="436" y2="108" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="440" y="62" width="172" height="92" class="pill-amber" />
+  <text x="526" y="84" class="label-bold txt-amber">2차 관문: 린터·테스트</text>
+  <text x="526" y="103" class="mono-sm txt-slate">go vet -race / clippy</text>
+  <text x="526" y="121" class="sub-txt txt-muted">단일 표준 툴체인으로</text>
+  <text x="526" y="137" class="sub-txt txt-muted">정적 분석·동시성 검증</text>
+
+  <line x1="612" y1="108" x2="648" y2="108" class="flow-green" marker-end="url(#arr-green)" />
+
+  <rect x="652" y="62" width="134" height="92" class="pill-green" />
+  <text x="719" y="84" class="label-bold txt-green">배포·인간 리뷰</text>
+  <text x="719" y="103" class="sub-txt txt-slate">단일 바이너리 산출</text>
+  <text x="719" y="121" class="sub-txt txt-muted">기계 검증 통과 후</text>
+  <text x="719" y="137" class="sub-txt txt-muted">설계·의도만 집중 검토</text>
+
+  <!-- Feedback Arrow -->
+  <path d="M 526 154 L 526 186 L 109 186 L 109 158" class="flow-red" marker-end="url(#arr-red)" />
+  <path d="M 312 154 L 312 186" class="flow-red" />
+  <rect x="200" y="174" width="234" height="22" class="pill-red" />
+  <text x="317" y="189" class="sub-txt txt-red" font-weight="700">컴파일·테스트 에러 로그 즉시 반송 (자가 수정)</text>
+
+  <rect x="34" y="210" width="752" height="46" class="pill-slate" />
+  <text x="50" y="229" class="sub-left txt-slate" font-weight="700">핵심 기준:</text>
+  <text x="112" y="229" class="sub-left txt-slate">Go는 짧은 문법과 초고속 컴파일로 루프 회전 속도를 높이고, Rust는 엄격한 타입·소유권 증명으로 루프 통과 신뢰도를 극대화한다.</text>
+  <text x="50" y="246" class="sub-left txt-muted">반면 동적·암묵적 문법이 많은 언어는 오타나 타입 환각이 런타임 프로덕션까지 살아남아 검증 비용을 인간에게 전가하기 쉽다.</text>
+
+  <!-- Bottom Panel: 2026 Polyglot AI Stack -->
+  <rect x="18" y="286" width="784" height="258" class="panel-card" />
+  <text x="34" y="312" class="section-title">2. 대체가 아닌 역할 분담: 2026 AI 시스템 폴리글랏 계층 지도</text>
+
+  <!-- Layer 1: Python / TS -->
+  <rect x="34" y="330" width="236" height="196" class="pill-amber" />
+  <text x="152" y="354" class="label-bold txt-amber">실험 · 인터페이스 계층</text>
+  <text x="152" y="372" class="mono-sm txt-slate">Python · TypeScript</text>
+  <line x1="50" y1="384" x2="254" y2="384" stroke="#fcd34d" stroke-width="1" />
+  <text x="48" y="404" class="sub-left txt-slate" font-weight="700">주력 역할</text>
+  <text x="48" y="421" class="sub-left txt-muted">모델 연구·학습, 데이터 탐색</text>
+  <text x="48" y="438" class="sub-left txt-muted">웹 UI·대시보드·빠른 프로토타입</text>
+  <text x="48" y="464" class="sub-left txt-slate" font-weight="700">한계 (병목 지점)</text>
+  <text x="48" y="481" class="sub-left txt-muted">런타임 오버헤드 및 패키징 복잡성</text>
+  <text x="48" y="498" class="sub-left txt-muted">고동시성 서버·코어 연산 성능</text>
+  <text x="48" y="515" class="sub-left txt-amber" font-weight="700">하위 Rust 코어를 호출해 사용</text>
+
+  <!-- Layer 2: Go -->
+  <rect x="292" y="330" width="236" height="196" class="pill-teal" />
+  <text x="410" y="354" class="label-bold txt-teal">오케스트레이션 · 실행 계층</text>
+  <text x="410" y="372" class="mono-sm txt-slate">Go (Golang 1.26)</text>
+  <line x1="308" y1="384" x2="512" y2="384" stroke="#99f6e4" stroke-width="1" />
+  <text x="306" y="404" class="sub-left txt-slate" font-weight="700">주력 역할</text>
+  <text x="306" y="421" class="sub-left txt-muted">멀티 에이전트 서버·LLM 게이트웨이</text>
+  <text x="306" y="438" class="sub-left txt-muted">MCP 서버·CLI 도구·컨테이너 인프라</text>
+  <text x="306" y="464" class="sub-left txt-slate" font-weight="700">엔지니어링 강점</text>
+  <text x="306" y="481" class="sub-left txt-muted">고루틴·context 기반 대규모 I/O</text>
+  <text x="306" y="498" class="sub-left txt-muted">낮은 문법 복잡도와 1초대 빌드</text>
+  <text x="306" y="515" class="sub-left txt-teal" font-weight="700">단일 바이너리 즉시 배포</text>
+
+  <!-- Layer 3: Rust -->
+  <rect x="550" y="330" width="236" height="196" class="pill-red" />
+  <text x="668" y="354" class="label-bold txt-red">고성능 코어 · 안전 경계 계층</text>
+  <text x="668" y="372" class="mono-sm txt-slate">Rust (2024 Edition)</text>
+  <line x1="566" y1="384" x2="770" y2="384" stroke="#fecaca" stroke-width="1" />
+  <text x="564" y="404" class="sub-left txt-slate" font-weight="700">주력 역할</text>
+  <text x="564" y="421" class="sub-left txt-muted">추론 엔진·토크나이저·벡터 DB</text>
+  <text x="564" y="438" class="sub-left txt-muted">에이전트 샌드박스(Wasm)·개발 툴체인</text>
+  <text x="564" y="464" class="sub-left txt-slate" font-weight="700">엔지니어링 강점</text>
+  <text x="564" y="481" class="sub-left txt-muted">GC 없는 예측 가능한 레이턴시</text>
+  <text x="564" y="498" class="sub-left txt-muted">컴파일 타임 메모리·스레드 안전 증명</text>
+  <text x="564" y="515" class="sub-left txt-red" font-weight="700">uv · ruff · Qdrant · Candle 기반</text>
+
+  <!-- Connectors between layers -->
+  <line x1="270" y1="428" x2="288" y2="428" class="flow-slate" marker-end="url(#arr-slate)" />
+  <line x1="528" y1="428" x2="546" y2="428" class="flow-slate" marker-end="url(#arr-slate)" />
+</svg>
