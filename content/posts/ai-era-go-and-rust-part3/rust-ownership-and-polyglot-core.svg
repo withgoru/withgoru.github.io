@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560" width="820" height="560" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Rust 컴파일 타임 검증 안전망과 Python·JS·AI 폴리글랏 코어 아키텍처</title>
+  <desc id="diagram-desc">상단은 AI가 생성한 Rust 코드가 소유권과 차용 검사기, Send 및 Sync 스레드 안전 검증, 대수적 타입 전수 검사, Clippy를 통과하며 결함을 원천 차단하는 과정을 보여주고, 하단은 Python 및 TypeScript 인터페이스 계층이 PyO3, NAPI-RS, Wasm 경계를 통해 uv, ruff, pydantic-core, Polars, tokenizers, Qdrant, Candle 등 Rust 코어를 호출하는 2계층 구조를 정리한다.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.5; }
+      .panel-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; rx: 8; }
+      .section-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14.5px; font-weight: 700; fill: #0f172a; }
+
+      .pill-indigo { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.3; rx: 7; }
+      .pill-red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.3; rx: 7; }
+      .pill-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.3; rx: 7; }
+      .pill-green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.3; rx: 7; }
+      .pill-blue { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.3; rx: 7; }
+      .pill-slate { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.2; rx: 7; }
+
+      .flow-slate { stroke: #475569; stroke-width: 1.7; fill: none; }
+      .flow-red { stroke: #dc2626; stroke-width: 1.5; stroke-dasharray: 5,4; fill: none; }
+      .flow-green { stroke: #16a34a; stroke-width: 1.8; fill: none; }
+
+      .label-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; font-weight: 700; text-anchor: middle; }
+      .mono-sm { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.8px; font-weight: 700; text-anchor: middle; }
+      .sub-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9.5px; text-anchor: middle; }
+      .sub-left { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9.8px; text-anchor: start; }
+
+      .txt-indigo { fill: #4338ca; }
+      .txt-red { fill: #b91c1c; }
+      .txt-amber { fill: #b45309; }
+      .txt-green { fill: #15803d; }
+      .txt-blue { fill: #0369a1; }
+      .txt-slate { fill: #1e293b; }
+      .txt-muted { fill: #64748b; }
+    </style>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="560" class="bg" rx="10" />
+
+  <!-- Top Panel: Compile-time Mathematical Oracle -->
+  <rect x="18" y="16" width="784" height="248" class="panel-card" />
+  <text x="34" y="42" class="section-title">1. AI x Rust 역설적 시너지: 컴파일러가 수학적 검증기(Oracle)가 되는 구조</text>
+
+  <rect x="34" y="62" width="136" height="94" class="pill-indigo" />
+  <text x="102" y="84" class="label-bold txt-indigo">AI 에이전트</text>
+  <text x="102" y="103" class="sub-txt txt-slate">보일러플레이트 흡수</text>
+  <text x="102" y="121" class="sub-txt txt-muted">트레이트·라이프타임</text>
+  <text x="102" y="137" class="sub-txt txt-muted">구현 비용 대신 부담</text>
+
+  <line x1="170" y1="109" x2="194" y2="109" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="198" y="62" width="184" height="94" class="pill-red" />
+  <text x="290" y="84" class="label-bold txt-red">소유권 · Borrow Checker</text>
+  <text x="290" y="103" class="mono-sm txt-slate">Send · Sync · Lifetime</text>
+  <text x="290" y="121" class="sub-txt txt-muted">Use-after-free 및 데이터 레이스</text>
+  <text x="290" y="137" class="sub-txt txt-muted">컴파일 단계에서 100% 차단</text>
+
+  <line x1="382" y1="109" x2="406" y2="109" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="410" y="62" width="194" height="94" class="pill-amber" />
+  <text x="507" y="84" class="label-bold txt-amber">타입 전수 검사 · Clippy</text>
+  <text x="507" y="103" class="mono-sm txt-slate">enum · match · Result</text>
+  <text x="507" y="121" class="sub-txt txt-muted">누락 분기 및 미처리 에러 거부</text>
+  <text x="507" y="137" class="sub-txt txt-muted">LLD 링커로 링크 지연 단축</text>
+
+  <line x1="604" y1="109" x2="628" y2="109" class="flow-green" marker-end="url(#arr-green)" />
+
+  <rect x="632" y="62" width="154" height="94" class="pill-green" />
+  <text x="709" y="84" class="label-bold txt-green">예측 가능한 실행</text>
+  <text x="709" y="103" class="mono-sm txt-slate">Zero GC · Zero-Cost</text>
+  <text x="709" y="121" class="sub-txt txt-muted">p99 스파이크 없는 저지연</text>
+  <text x="709" y="137" class="sub-txt txt-muted">낮은 메모리 점유율 달성</text>
+
+  <!-- Error Feedback Loop -->
+  <path d="M 507 156 L 507 186 L 102 186 L 102 160" class="flow-red" marker-end="url(#arr-red)" />
+  <path d="M 290 156 L 290 186" class="flow-red" />
+  <rect x="180" y="174" width="256" height="22" class="pill-red" />
+  <text x="308" y="189" class="sub-txt txt-red" font-weight="700">구체적 컴파일 에러 진단으로 AI 자가 수정 유도</text>
+
+  <rect x="34" y="208" width="752" height="44" class="pill-slate" />
+  <text x="50" y="227" class="sub-left txt-slate" font-weight="700">리뷰 주의점:</text>
+  <text x="122" y="227" class="sub-left txt-slate">에이전트가 컴파일 에러를 우회하려고 .clone() 남발, .unwrap() 패닉 폭탄, 불필요한 unsafe를 쓰지 않도록</text>
+  <text x="50" y="243" class="sub-left txt-muted">#[forbid(unsafe_code)] 와 Clippy unwrap_used 금지 규칙을 함께 걸어야 컴파일러 안전망의 가치가 유지된다.</text>
+
+  <!-- Bottom Panel: 2-tier Polyglot Core -->
+  <rect x="18" y="278" width="784" height="266" class="panel-card" />
+  <text x="34" y="304" class="section-title">2. Python · JS · AI 인프라의 바닥을 다시 쓰는 Rust 2계층 코어 아키텍처</text>
+
+  <!-- Top tier: Python / TS -->
+  <rect x="34" y="324" width="752" height="58" class="pill-blue" />
+  <text x="410" y="346" class="label-bold txt-blue">상단 인터페이스 계층: Python · TypeScript (개발자 생산성과 생태계 유지)</text>
+  <text x="410" y="366" class="sub-txt txt-slate">PyTorch 실험 코드 · FastAPI / Pydantic 모델 정의 · Next.js / 프론트엔드 빌드 · 에이전트 스크립트</text>
+
+  <!-- FFI Bridge -->
+  <line x1="170" y1="382" x2="170" y2="414" class="flow-slate" marker-end="url(#arr-slate)" />
+  <line x1="410" y1="382" x2="410" y2="414" class="flow-slate" marker-end="url(#arr-slate)" />
+  <line x1="650" y1="382" x2="650" y2="414" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="106" y="389" width="128" height="20" class="pill-slate" />
+  <text x="170" y="403" class="mono-sm txt-slate">PyO3 바인딩</text>
+
+  <rect x="342" y="389" width="136" height="20" class="pill-slate" />
+  <text x="410" y="403" class="mono-sm txt-slate">NAPI-RS · Native</text>
+
+  <rect x="576" y="389" width="148" height="20" class="pill-slate" />
+  <text x="650" y="403" class="mono-sm txt-slate">gRPC · Wasm 격리</text>
+
+  <!-- Bottom tier: 3 Rust Pillars -->
+  <rect x="34" y="418" width="236" height="110" class="pill-amber" />
+  <text x="152" y="440" class="label-bold txt-amber">Python · 데이터 코어</text>
+  <text x="152" y="460" class="mono-sm txt-slate">uv · ruff · pydantic-core</text>
+  <text x="152" y="479" class="mono-sm txt-slate">Polars · tiktoken · tokenizers</text>
+  <text x="152" y="499" class="sub-txt txt-muted">패키징·린팅·직렬화·토크나이징</text>
+  <text x="152" y="515" class="sub-txt txt-amber" font-weight="700">10~100배 속도 향상 및 GIL 우회</text>
+
+  <rect x="292" y="418" width="236" height="110" class="pill-indigo" />
+  <text x="410" y="440" class="label-bold txt-indigo">JS · 프론트엔드 툴체인</text>
+  <text x="410" y="460" class="mono-sm txt-slate">SWC · Biome · Rolldown</text>
+  <text x="410" y="479" class="mono-sm txt-slate">Turbopack · Oxc</text>
+  <text x="410" y="499" class="sub-txt txt-muted">AST 파싱·번들링·타입 체크 가속</text>
+  <text x="410" y="515" class="sub-txt txt-indigo" font-weight="700">에이전트 코딩 빌드 대기 최소화</text>
+
+  <rect x="550" y="418" width="236" height="110" class="pill-red" />
+  <text x="668" y="440" class="label-bold txt-red">AI 런타임 · 벡터 DB · 샌드박스</text>
+  <text x="668" y="460" class="mono-sm txt-slate">Candle · Qdrant · LanceDB</text>
+  <text x="668" y="479" class="mono-sm txt-slate">Wasmtime 에이전트 샌드박스</text>
+  <text x="668" y="499" class="sub-txt txt-muted">고성능 벡터 인덱싱 및 안전한</text>
+  <text x="668" y="515" class="sub-txt txt-red" font-weight="700">비신뢰 코드 격리 실행 환경</text>
+</svg>
