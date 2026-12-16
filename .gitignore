@@ -4,6 +4,8 @@
 .hugo_build.lock
 hugo_stats.json
 .archives/
+__pycache__/
+/measurement/
 
 # Dependency & environment directories
 node_modules/

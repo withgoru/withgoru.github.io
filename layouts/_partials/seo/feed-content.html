@@ -1,0 +1,11 @@
+{{- /* Resolve bundle images and root-relative links against the article, not the feed. */ -}}
+{{- $base := urls.Parse .Permalink -}}
+{{- $html := .Content | string -}}
+{{- range findRESubmatch ` (href|src)="([^"]+)"` $html -}}
+  {{- $url := urls.Parse (index . 2 | htmlUnescape) -}}
+  {{- if not $url.IsAbs -}}
+    {{- $absolute := $base.ResolveReference $url -}}
+    {{- $html = replace $html (index . 0) (printf " %s=\"%s\"" (index . 1) ($absolute.String | htmlEscape)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $html -}}

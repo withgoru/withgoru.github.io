@@ -1,0 +1,18 @@
+{{- $format := site.Params.DateFormat | default ":date_long" -}}
+{{- $iso := "2006-01-02T15:04:05Z07:00" -}}
+{{- if not .Date.IsZero -}}
+  <time datetime="{{ .Date.Format $iso }}">{{ .Date | time.Format $format }}</time>
+  {{- if .Lastmod.After .Date }}&nbsp;·&nbsp;<span>수정 <time datetime="{{ .Lastmod.Format $iso }}">{{ .Lastmod | time.Format $format }}</time></span>{{ end -}}
+{{- end -}}
+{{- if .Param "ShowReadingTime" }}&nbsp;·&nbsp;<span>{{ i18n "read_time" .ReadingTime | default (printf "%d min" .ReadingTime) }}</span>{{ end -}}
+{{- if .Param "ShowWordCount" }}&nbsp;·&nbsp;<span>{{ i18n "words" .WordCount | default (printf "%d words" .WordCount) }}</span>{{ end -}}
+{{- if not (.Param "hideAuthor") -}}
+  {{- with partial "author.html" . -}}
+    &nbsp;·&nbsp;
+    {{- if eq . site.Params.author -}}
+      <a class="author-link" rel="author" href="{{ (site.GetPage "/about").RelPermalink }}">{{ . }}</a>
+    {{- else -}}
+      <span>{{ . }}</span>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

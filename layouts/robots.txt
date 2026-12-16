@@ -1,0 +1,8 @@
+User-agent: *
+{{- if hugo.IsProduction }}
+Disallow:
+Sitemap: {{ "sitemap.xml" | absURL }}
+Sitemap: {{ "sitemap-posts.xml" | absURL }}
+{{- else }}
+Disallow: /
+{{- end }}

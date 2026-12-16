@@ -1,0 +1,12 @@
+{{- $current := .current -}}
+<ol class="series-contents">
+  {{- range .entries }}
+  <li value="{{ .Params.seriesOrder }}">
+    {{- if eq .RelPermalink $current }}
+    <span aria-current="page">{{ .Params.seriesQuestion | default .Title }}</span>
+    {{- else }}
+    <a href="{{ .RelPermalink }}">{{ .Params.seriesQuestion | default .Title }}</a>
+    {{- end }}
+  </li>
+  {{- end }}
+</ol>

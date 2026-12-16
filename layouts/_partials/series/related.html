@@ -1,0 +1,28 @@
+{{- /* Keep the series navigation distinct from topic recommendations. */ -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $topics := complement (slice "Engineering") (.Params.tags | default slice) -}}
+{{- $matches := slice -}}
+{{- $skip := slice .RelPermalink -}}
+{{- if not .Params.series -}}
+  {{- with $posts.Prev . }}{{ $skip = $skip | append .RelPermalink }}{{ end -}}
+  {{- with $posts.Next . }}{{ $skip = $skip | append .RelPermalink }}{{ end -}}
+{{- end -}}
+{{- range $posts -}}
+  {{- if or (in $skip .RelPermalink) (and $.Params.series (eq .Params.series $.Params.series)) -}}
+    {{- continue -}}
+  {{- end -}}
+  {{- $shared := intersect $topics (.Params.tags | default slice) -}}
+  {{- if $shared -}}
+    {{- $matches = $matches | append (dict "post" . "score" (len $shared)) -}}
+  {{- end -}}
+{{- end -}}
+{{- with first 3 (sort $matches "score" "desc") }}
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">함께 읽기</h2>
+  <ul>
+    {{- range . }}
+    <li><a href="{{ .post.RelPermalink }}">{{ .post.Title }}</a></li>
+    {{- end }}
+  </ul>
+</aside>
+{{- end }}

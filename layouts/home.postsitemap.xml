@@ -1,0 +1,1 @@
+{{- partial "seo/urlset.xml" (where site.RegularPages "Section" "posts") -}}

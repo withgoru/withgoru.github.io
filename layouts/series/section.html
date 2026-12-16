@@ -1,0 +1,20 @@
+{{- define "main" }}
+<header class="page-header">
+  {{ partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  <p class="post-description">{{ .Description }}</p>
+</header>
+{{- range .RegularPages.ByWeight }}
+  {{- $key := .File.ContentBaseName }}
+  {{- $entries := partialCached "series/entries.html" $key $key }}
+  {{- if $entries }}
+  <article class="post-entry series-overview">
+    <header class="entry-header">
+      <h2><a class="post-title-link" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <span>{{ len $entries }}편</span>
+    </header>
+    <p>{{ .Description }}</p>
+  </article>
+  {{- end }}
+{{- end }}
+{{- end }}

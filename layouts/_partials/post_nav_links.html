@@ -1,0 +1,25 @@
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections -}}
+{{- $label := "글" -}}
+{{- with .Params.series -}}
+  {{- $pages = partialCached "series/entries.html" . . -}}
+  {{- $label = "편" -}}
+{{- end -}}
+{{- /* In a Hugo Pages collection, Next precedes the current item in list order. */ -}}
+{{- $prev := $pages.Next . -}}
+{{- $next := $pages.Prev . -}}
+{{- if or $prev $next }}
+<nav class="paginav" aria-label="{{ if .Params.series }}연재 순서{{ else }}발행 순서{{ end }}">
+  {{- with $prev }}
+  <a class="prev" href="{{ .RelPermalink }}">
+    <span class="title">« 이전 {{ $label }}</span>
+    <span>{{ .Title }}</span>
+  </a>
+  {{- end }}
+  {{- with $next }}
+  <a class="next" href="{{ .RelPermalink }}">
+    <span class="title">다음 {{ $label }} »</span>
+    <span>{{ .Title }}</span>
+  </a>
+  {{- end }}
+</nav>
+{{- end }}

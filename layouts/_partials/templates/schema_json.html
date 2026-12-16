@@ -1,154 +1,77 @@
-{{ if .IsHome }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "{{- ( site.Params.schema.publisherType | default "Organization") | title -}}",
-  "name": {{ site.Title }},
-  "url": {{ site.Home.Permalink }},
-  "description": {{ site.Params.description | plainify | truncate 180 | safeHTML }},
-  {{- if (eq site.Params.schema.publisherType "Person") }}
-  "image": {{ site.Params.assets.favicon | default "favicon.ico" | absURL }},
-  {{- else }}
-  "logo": {{ site.Params.assets.favicon | default "favicon.ico" | absURL }},
-  {{- end }}
-  "sameAs": [
-    {{- if site.Params.schema.sameAs }}
-      {{ range $i, $e := site.Params.schema.sameAs }}{{ if $i }}, {{ end }}{{ trim $e " " }}{{ end }}
-    {{- else}}
-      {{ range $i, $e := site.Params.SocialIcons }}{{ if $i }}, {{ end }}{{ trim $e.url " " | safeURL }}{{ end }}
-    {{- end}}
-  ]
-}
-</script>
-{{- else if (or .IsPage .IsSection) }}
-{{/* BreadcrumbList */}}
-{{- $url := replace .Parent.Permalink ( printf "%s" site.Home.Permalink) "" }}
-{{- $lang_url := strings.TrimPrefix ( printf "%s/" .Lang) $url }}
-{{- $bc_list := (split $lang_url "/")}}
+{{- $meta := .meta -}}
+{{- with .page -}}
+{{- if partial "seo/indexable.html" . -}}
+  {{- $about := site.GetPage "/about" -}}
+  {{- $person := dict
+      "@type" "Person" "@id" (printf "%s#person" $about.Permalink)
+      "name" site.Params.author "alternateName" site.Params.schema.alternateName
+      "url" $about.Permalink "image" site.Params.profileMode.imageUrl
+      "sameAs" site.Params.schema.sameAs -}}
+  {{- $website := dict "@type" "WebSite" "@id" (printf "%s#website" site.Home.Permalink)
+      "name" site.Title "url" site.Home.Permalink "publisher" $person
+      "description" site.Params.description "inLanguage" .Lang -}}
 
-{{- $path := "" }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-  {{- range $index, $element := $bc_list }}
-
-    {{- $path = printf "%s%s/" $path $element }}
-    {{- $bc_pg := site.GetPage $path -}}
-
-    {{- if (and ($bc_pg) (gt (len . ) 0))}}
-    {{- if (and $index)}}, {{end }}
-    {
-      "@type": "ListItem",
-      "position": {{ add 1 $index  }},
-      "name": {{ $bc_pg.Name }},
-      "item": {{ $bc_pg.Permalink | safeHTML }}
-    }
-    {{- end }}
-
-  {{- end }}
-  {{- /*  self-page addition  */ -}}
-  {{- if (ge (len $bc_list) 2) }}, {{end }}
-    {
-      "@type": "ListItem",
-      "position": {{len $bc_list}},
-      "name": {{ .Name }},
-      "item": {{ .Permalink | safeHTML }}
-    }
-  ]
-}
-</script>
-{{- if and .IsPage (ne .Layout "search") (ne .Layout "archives") (ne .Params.robotsNoIndex true) }}
-{{- if eq .Layout "profile" }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "url": {{ .Permalink | safeHTML }},
-  "name": {{ .Title | plainify }},
-  "description": {{ with .Description | plainify }}{{ . }}{{ else }}{{ site.Params.description | plainify }}{{ end }},
-  "inLanguage": {{ .Language.Name | default "ko" }},
-  "mainEntity": {
-    "@type": "Person",
-    "name": "withgoru",
-    "url": {{ site.Home.Permalink | safeHTML }},
-    "image": {{ site.Params.profileMode.imageUrl | default (site.Params.assets.favicon | default "favicon.ico" | absURL) }},
-    "sameAs": [
-      {{- if site.Params.schema.sameAs }}
-        {{ range $i, $e := site.Params.schema.sameAs }}{{ if $i }}, {{ end }}{{ trim $e " " }}{{ end }}
-      {{- else }}
-        "https://github.com/withgoru"
-      {{- end }}
-    ]
-  }
-}
-</script>
-{{- else }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": {{ .Title | plainify}},
-  "name": "{{ .Title | plainify }}",
-  "description": {{ with .Description | plainify }}{{ . }}{{ else }}{{ .Summary | plainify  }}{{ end -}},
-  "keywords": [
-    {{- if .Params.keywords }}
-    {{ range $i, $e := .Params.keywords }}{{ if $i }}, {{ end }}{{ $e }}{{ end }}
-    {{- else }}
-    {{ range $i, $e := .Params.tags }}{{ if $i }}, {{ end }}{{ $e }}{{ end }}
-    {{- end }}
-  ],
-  "articleBody": {{ .Content | safeJS | htmlUnescape | plainify }},
-  "wordCount" : "{{ .WordCount }}",
-  "inLanguage": {{ .Language.Name | default "en-us" }},
-  {{ if .Params.cover.image -}}
-  "image":
-    {{- if (ne .Params.cover.relative true) -}}
-    {{ .Params.cover.image | absURL }},
-    {{- else -}}
-    {{ (path.Join .RelPermalink .Params.cover.image ) | absURL }},
-    {{- end}}
-  {{- else }}
-    {{- $images := partial "templates/_funcs/get-page-images" . -}}
-    {{- with index $images 0 -}}
-  "image": {{ .Permalink }},
-    {{- end }}
-  {{- end -}}
-  "datePublished": {{ .PublishDate }},
-  "dateModified": {{ .Lastmod }},
-  {{- with (.Params.author | default site.Params.author) }}
-  "author":
-    {{- if (or (eq (printf "%T" .) "[]string") (eq (printf "%T" .) "[]interface {}")) -}}
-  [{{- range $i, $v := . -}}
-  {{- if $i }}, {{end -}}
-  {
-    "@type": "Person",
-    "name": {{ $v }}
-  }
-  {{- end }}],
-    {{- else -}}
-  {
-    "@type": "Person",
-    "name": {{ . }}
-  },
+  {{- if and .IsHome (eq $meta.number 1) }}
+    {{- template "seo-json-ld" $website }}
+  {{- else if not .IsHome }}
+    {{- $items := slice -}}
+    {{- range .Ancestors.Reverse -}}
+      {{- $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1)
+          "name" .Title "item" .Permalink) -}}
+    {{- end -}}
+    {{- with $items -}}
+      {{- $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1)
+          "name" $meta.title "item" $meta.url) -}}
+      {{- template "seo-json-ld" (dict "@type" "BreadcrumbList" "itemListElement" $items) }}
     {{- end -}}
   {{- end }}
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": {{ .Permalink | safeHTML }}
-  },
-  "publisher": {
-    "@type": "{{- ( site.Params.schema.publisherType | default "Organization") | title -}}",
-    "name": {{ site.Title }},
-    "logo": {
-      "@type": "ImageObject",
-      "url": {{ site.Params.assets.favicon | default "favicon.ico" | absURL }}
-    }
-  }
-}
-</script>
-{{- end }}
-{{- end }}{{/* .IsPage end */}}
 
+  {{- $parent := dict "@id" (index $website "@id") -}}
+  {{- if eq .Section "series" }}
+    {{- $members := .RegularPages.ByWeight -}}
+    {{- if .IsPage -}}
+      {{- $key := .File.ContentBaseName -}}
+      {{- $members = partialCached "series/entries.html" $key $key -}}
+    {{- end -}}
+    {{- $links := slice -}}
+    {{- range $i, $entry := $members -}}
+      {{- $links = $links | append (dict "@type" "ListItem" "position" (add $i 1)
+          "url" .Permalink "name" (.Params.seriesQuestion | default .Title)) -}}
+    {{- end -}}
+    {{- template "seo-json-ld" (dict "@type" "CollectionPage" "@id" $meta.url "url" $meta.url
+        "name" .Title "description" $meta.description "inLanguage" .Lang "isPartOf" $parent
+        "mainEntity" (dict "@type" "ItemList" "numberOfItems" (len $links) "itemListElement" $links)) }}
+  {{- else if eq .Layout "profile" }}
+    {{- template "seo-json-ld" (dict "@type" "ProfilePage" "url" $meta.url "name" .Title
+        "description" $meta.description "inLanguage" .Lang "mainEntity" $person) }}
+  {{- else if and .IsPage (eq .Section "posts") }}
+    {{- with .Params.series -}}
+      {{- with site.GetPage (printf "/series/%s" .) -}}
+        {{- $parent = dict "@type" "CollectionPage" "@id" .Permalink "name" .Title -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $authors := slice -}}
+    {{- $names := or .Params.author site.Params.author -}}
+    {{- if not (reflect.IsSlice $names) }}{{ $names = slice $names }}{{ end -}}
+    {{- range $names -}}
+      {{- if eq . site.Params.author -}}
+        {{- $authors = $authors | append $person -}}
+      {{- else -}}
+        {{- $authors = $authors | append (dict "@type" "Person" "name" .) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $author := index $authors 0 -}}
+    {{- if gt (len $authors) 1 }}{{ $author = $authors }}{{ end -}}
+    {{- template "seo-json-ld" (dict "@type" "BlogPosting" "headline" $meta.title
+        "url" $meta.url "mainEntityOfPage" (dict "@type" "WebPage" "@id" $meta.url)
+        "description" $meta.description "keywords" (or .Params.keywords .Params.tags)
+        "inLanguage" .Lang "wordCount" .WordCount "image" $meta.images
+        "datePublished" .PublishDate "dateModified" .Lastmod
+        "author" $author "publisher" $person "isPartOf" $parent) }}
+  {{- end -}}
+{{- end -}}
+{{- end -}}
+
+{{- define "seo-json-ld" -}}
+<script type="application/ld+json">{{ merge . (dict "@context" "https://schema.org") | jsonify | safeJS }}</script>
 {{- end -}}

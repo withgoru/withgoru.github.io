@@ -1,0 +1,18 @@
+{{- if eq .Section "posts" }}
+  {{- with .Params.series }}
+    {{- $hub := site.GetPage (printf "/series/%s" .) }}
+    {{- if not $hub }}
+      {{- errorf "Unknown series %q in %s" . $.File.Path }}
+    {{- else }}
+      {{- $entries := partialCached "series/entries.html" . . }}
+      <nav class="series-reading" aria-label="연재 목차">
+        <a class="series-parent" href="{{ $hub.RelPermalink }}">{{ $hub.Title }}</a>
+        <details>
+          <summary>연재 목차 · 현재 {{ $.Params.seriesOrder }}편</summary>
+          {{ partial "series/contents.html" (dict "entries" $entries "current" $.RelPermalink) }}
+        </details>
+      </nav>
+    {{- end }}
+  {{- end }}
+  {{- partial "series/related.html" . }}
+{{- end }}

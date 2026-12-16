@@ -1,0 +1,12 @@
+{{- /* One published collection drives the hub, article navigation and JSON-LD. */ -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $entries := sort (where $posts "Params.series" .) "Params.seriesorder" "asc" -}}
+{{- $seen := slice -}}
+{{- range $entries -}}
+  {{- $order := .Params.seriesOrder -}}
+  {{- if or (not $order) (lt (int $order) 1) (in $seen $order) -}}
+    {{- errorf "Missing, invalid or duplicate seriesOrder in %s" .File.Path -}}
+  {{- end -}}
+  {{- $seen = $seen | append $order -}}
+{{- end -}}
+{{- return $entries -}}

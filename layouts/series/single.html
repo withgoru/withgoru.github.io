@@ -1,0 +1,32 @@
+{{- define "main" }}
+{{- $key := .File.ContentBaseName }}
+{{- $entries := partialCached "series/entries.html" $key $key }}
+<article class="series-guide">
+  <header class="page-header">
+    {{ partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    <p class="post-description">{{ .Description }}</p>
+  </header>
+  <div class="post-content md-content">{{ .Content }}</div>
+  {{- if $entries }}
+  <nav aria-labelledby="series-heading">
+    <h2 id="series-heading">읽는 순서 <span>{{ len $entries }}편</span></h2>
+    {{ partial "series/contents.html" (dict "entries" $entries "current" "") }}
+  </nav>
+  {{- else }}
+  <p>첫 글 공개를 준비하고 있습니다.</p>
+  {{- end }}
+  {{- with .Params.supplementary }}
+  <section class="related-posts">
+    <h2>함께 실습하기</h2>
+    <ul>
+      {{- range . }}
+        {{- with site.GetPage (printf "/posts/%s" .) }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{- end }}
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</article>
+{{- end }}
