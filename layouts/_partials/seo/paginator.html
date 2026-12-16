@@ -1,0 +1,7 @@
+{{- /* Hugo caches the first pagination call, including its collection. */ -}}
+{{- $pages := union .RegularPages .Sections -}}
+{{- if .IsHome -}}
+  {{- $pages = where site.RegularPages "Type" "in" site.Params.mainSections -}}
+  {{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" -}}
+{{- end -}}
+{{- return (.Paginate $pages) -}}

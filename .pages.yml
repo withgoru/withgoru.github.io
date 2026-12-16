@@ -31,12 +31,24 @@ content:
         type: string
         required: true
       - name: description
-        label: 요약 설명 (Description)
+        label: 검색 및 공유 설명
         type: string
+        required: true
+        description: 제목 아래에도 표시됩니다. 다루는 문제와 독자가 확인할 내용을 한두 문장으로 적으세요.
+      - name: summary
+        label: 글 목록 요약 (선택)
+        type: text
+        description: 목록에서 먼저 보여 줄 결론이나 판단 기준을 적으세요. 비워 두면 Hugo가 본문에서 발췌합니다.
       - name: date
         label: 발행 일시 (Date)
         type: date
         required: true
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm:ss'+09:00'"
+      - name: lastmod
+        label: 본문 수정 일시 (선택)
+        type: date
         options:
           time: true
           format: "yyyy-MM-dd'T'HH:mm:ss'+09:00'"
@@ -53,6 +65,22 @@ content:
         label: 태그 (Tags)
         type: string
         list: true
+      - name: series
+        label: 연재
+        type: select
+        options:
+          values:
+            - { value: git-internals, label: Git 내부 원리 }
+            - { value: ai-literacy, label: AI 리터러시 }
+            - { value: go-and-rust, label: AI 시대의 Go와 Rust }
+      - name: seriesOrder
+        label: 연재 순서
+        type: number
+        options:
+          min: 1
+      - name: seriesQuestion
+        label: 연재 목차에 표시할 질문
+        type: string
       - name: ShowToc
         label: 목차 표시 (Show ToC)
         type: boolean
@@ -60,7 +88,12 @@ content:
       - name: TocOpen
         label: 목차 기본 펼침 (ToC Open)
         type: boolean
-        default: true
+        default: false
+        description: 작은 화면에서 본문을 먼저 보이려면 꺼 두세요. 데스크톱에서는 목차가 자동으로 펼쳐집니다.
+      - name: socialTitle
+        label: 공유 이미지 제목 (선택)
+        type: string
+        description: 글 제목이 너무 길 때만 짧은 제목을 적으세요. 직접 지정한 대표 이미지가 우선합니다.
       - name: cover
         label: 대표 썸네일 (Cover Image)
         type: object
@@ -83,6 +116,7 @@ content:
       - name: body
         label: 본문 (Content)
         type: rich-text
+        description: 첫 소제목에 독자의 질문을 쓰고 바로 아래에 답과 예외를 적으세요. 판단에 필요한 근거는 해당 문단에 연결하고, 실습에는 확인한 환경과 결과를 남기세요.
         options:
           media: posts_media
 

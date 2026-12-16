@@ -38,17 +38,18 @@
 </div>
 {{- end }}
 
-{{- $pages := union .RegularPages .Sections }}
-
-{{- if .IsHome }}
-{{- $pages = where site.RegularPages "Type" "in" site.Params.mainSections }}
-{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true"  }}
-{{- end }}
-
-{{- $paginator := .Paginate $pages }}
+{{- $paginator := partial "seo/paginator.html" . }}
 
 {{- if and .IsHome site.Params.homeInfoParams (eq $paginator.PageNumber 1) }}
 {{- partial "home_info.html" . }}
+{{- with site.GetPage "/series" }}
+<nav class="series-shortcuts" aria-label="{{ .Title }}">
+  <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  {{- range .RegularPages.ByWeight }}
+  <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  {{- end }}
+</nav>
+{{- end }}
 {{- else if and .IsHome (gt $paginator.PageNumber 1) }}
 <h1 class="sr-only">{{ site.Title }} - 포스트 목록 ({{ $paginator.PageNumber }}페이지)</h1>
 {{- end }}
@@ -70,7 +71,7 @@
   {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden) }}
   <header class="entry-header">
     <h2 class="entry-hint-parent">
-      {{- .Title }}
+      <a class="post-title-link" href="{{ .Permalink }}">{{ .Title }}</a>
       {{- if .Draft }}
       <span class="entry-hint" title="초안">
         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" fill="currentColor">
@@ -91,7 +92,6 @@
     {{- partial "post_meta.html" . -}}
   </footer>
   {{- end }}
-  <a class="entry-link" aria-label="{{ .Title | plainify }} 글 읽기" href="{{ .Permalink }}"></a>
 </article>
 {{- end }}
 

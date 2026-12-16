@@ -15,8 +15,13 @@ buildExpired = false
   isPlainText = true
   notAlternative = true
 
+[outputFormats.PostSitemap]
+  mediaType = 'application/xml'
+  baseName = 'sitemap-posts'
+  notAlternative = true
+
 [outputs]
-  home = ['HTML', 'RSS', 'JSON', 'LLMS']
+  home = ['HTML', 'RSS', 'JSON', 'LLMS', 'PostSitemap']
 
 [markup.goldmark.renderer]
   unsafe = true
@@ -27,6 +32,11 @@ buildExpired = false
     name = 'Posts'
     url = '/posts/'
     weight = 10
+  [[menu.main]]
+    identifier = 'series'
+    name = 'Series'
+    url = '/series/'
+    weight = 15
   [[menu.main]]
     identifier = 'archives'
     name = 'Archives'
@@ -47,6 +57,8 @@ buildExpired = false
   env = 'production'
   title = 'withgoru'
   author = 'withgoru'
+  homeTitle = 'Git 내부 원리와 AI 엔지니어링'
+  mainSections = ['posts']
   description = '웹 개발, Git 내부 원리, AI 리터러시와 엔지니어링 실무를 정리하는 withgoru의 기술 블로그입니다.'
   images = ['images/og-default.png']
   defaultTheme = 'auto' # dark, light, auto
@@ -70,7 +82,11 @@ buildExpired = false
   # 홈 화면 상단 소개 카드 (Home-Info Mode)
   [params.homeInfoParams]
     Title = 'withgoru'
-    Content = 'Owner of Kickcode Plus | Web Developer | Lecturer | Contents Creator'
+    Content = '''
+Owner of Kickcode Plus | Web Developer | Lecturer | Contents Creator
+
+개발자와 교육자를 위해 Git의 동작 원리와 AI 활용법을 실습과 함께 정리합니다.
+'''
 
   # /about/ 페이지에서 사용할 Profile Mode 설정 (enabled = false로 두어 홈 화면은 글 목록 유지)
   [params.profileMode]
@@ -102,7 +118,11 @@ buildExpired = false
     url = '/index.xml'
 
   [params.schema]
+    alternateName = 'Wooyoung Choi'
     sameAs = ['https://github.com/withgoru']
+
+  [params.analytics]
+    contentEvents = true
 
   [params.analytics.google]
     SiteVerificationTag = 'BGnV0pp7Q2694gFfFBJyrGV-pv5nHm9ig5ocUDl5tQA'

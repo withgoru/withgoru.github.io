@@ -1,0 +1,6 @@
+{{- $indexable := and (ne .Kind "404") (ne .Layout "search") (ne .Params.robotsNoIndex true) -}}
+{{- /* Explicit robotsNoIndex = false opts a curated term into indexing. */ -}}
+{{- if and (eq .Kind "term") (lt (len .Pages) 2) (not .Description) (not (strings.TrimSpace .RawContent)) (not (isset .Params "robotsnoindex")) -}}
+  {{- $indexable = false -}}
+{{- end -}}
+{{- return $indexable -}}

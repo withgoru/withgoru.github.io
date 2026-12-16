@@ -1,30 +1,32 @@
 +++
 date = '2026-12-15T09:00:00+09:00'
+lastmod = '2026-12-16T15:17:47+09:00'
 draft = false
 title = 'AI 시대의 언어 선택 #1: 왜 Go와 Rust가 주목받는가'
-description = '에이전트 코딩 시대의 병목이 작성에서 검증으로 이동한 이유, AI 친화적 언어의 5대 조건, Go와 Rust의 심층 비교와 폴리글랏 아키텍처를 정리한다.'
+description = '같은 외부 API 호출을 Go와 Rust로 구현해 요청 취소, 오류 처리, 메모리 관리가 코드 리뷰와 테스트에 어떤 차이를 만드는지 살펴본다.'
+summary = '여러 API 요청을 조율할 때는 Go의 취소 전파를, 메모리 제약이 큰 처리 계층에서는 Rust의 소유권 검사를 살펴보자. 두 언어로 같은 타임아웃 조건을 비교한다.'
+series = 'go-and-rust'
+seriesOrder = 1
+seriesQuestion = 'AI 코딩 시대에 언어 선택 기준은 어떻게 달라질까?'
 tags = ['AI', 'Go', 'Rust', 'Engineering', 'Agent', 'Architecture']
 categories = ['AI', 'Engineering']
 ShowToc = true
-TocOpen = true
+TocOpen = false
 +++
 
-AI 코딩 에이전트가 일상화된 뒤 소프트웨어 엔지니어링의 경제학이 근본적으로 바뀌었다. 불과 몇 년 전만 해도 개발 조직은 **“코드를 얼마나 빨리 타이핑하고 기능을 뽑아내는가”** 를 기준으로 언어를 고르곤 했다. 보일러플레이트를 줄여 주는 동적 타입 언어와 문법적 설탕(Syntactic Sugar)이 풍부한 프레임워크가 전성기를 누린 배경이다.
+## AI 코딩에 Go와 Rust 중 어떤 언어를 선택할까? {#answer}
 
-하지만 LLM과 코딩 에이전트가 코드의 한계 생성 비용을 거의 `0` 에 가깝게 끌어내린 지금, 진짜 병목은 다른 곳에 생겼다. **AI가 1초 만에 뱉어낸 수백 줄의 코드가 실제로 안전한지 검증하고, 프로덕션 환경에서 예측 가능한 자원으로 운영하며, 사람 리뷰어가 5분 안에 의도를 파악할 수 있는지**가 생산성을 가른다.
+**여러 API 호출과 취소를 조율한다면 Go를, 메모리와 지연 시간에 민감한 모듈에는 Rust를 먼저 검토한다.** 외부 모델의 응답을 기다리는 시간이 대부분이라면 언어를 바꿔도 대기 시간은 거의 줄지 않는다.
 
-이번 **AI 시대의 언어 선택 3부작(`#1`~`#3`)** 에서는 바로 이 전환점 위에서 왜 **Go** 와 **Rust** 가 동시에 재평가받고 있는지 엔지니어링 관점에서 깊게 해부한다.
+예를 들어 문서 검색 서비스에서 사용자가 검색을 취소하면 진행 중인 요청도 멈춰야 한다. Go에서는 [`context`의 취소 신호](https://pkg.go.dev/context)를 각 요청에 전달할 수 있다. 반면 큰 문서를 여러 함수가 나눠 처리할 때는 누가 버퍼를 소유하고 언제까지 참조할 수 있는지가 중요하다. Rust는 [소유권 규칙](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html)을 컴파일 단계에서 검사한다.
 
----
+이 글에서는 AI가 만든 코드를 검토할 때 **컴파일러가 잡는 오류와 테스트로 확인할 동작**을 나누어 두 언어를 비교한다.
 
 ## 1. 병목의 이동: “작성 속도”에서 “검증 가능성”으로
 
-과거에는 인간이 문법 오류와 메모리 관리를 직접 피해야 했기 때문에, 엄격한 타입 시스템이나 명시적 에러 처리가 종종 “생산성의 적”으로 불렸다. 그러나 에이전트 코딩 루프(Agentic Coding Loop)에서는 판단 기준이 뒤집힌다.
+에이전트에게 “외부 도구 호출을 2초 안에 끝내라”고 요청해 보자. 응답 헤더가 1초 만에 도착하고 본문을 읽는 데 4초가 걸린다면 이 코드는 요구사항을 지켰을까? 네트워크 호출이 성공했다는 사실만 검사하는 테스트는 이 문제를 놓친다.
 
-- **생성(Generation)은 싸지고 검증(Verification)이 비싸졌다**: 모델은 그럴듯하지만 존재하지 않는 API를 호출하거나, 예외 분기를 조용히 삼키거나, 동시성 조건에서 레이스 컨디션을 남기는 코드를 얼마든지 만들어 낸다.
-- **피드백 루프의 주체가 인간에서 도구로 이동했다**: 인간 리뷰어가 한 줄씩 눈으로 오탈자와 타입 불일치를 잡기 전에, **컴파일러·정적 분석기·테스트 러너가 기계적으로 결함을 걸러내어 에이전트에게 즉시 에러 로그를 되돌려 줄 수 있는가**가 핵심이다.
-
-Anthropic의 *Building Effective Agents* 나 GitHub/CLI 기반 에이전트 설계에서 반복적으로 강조하는 것도 모델 자체의 똑똑함만큼이나 **“명확하고 결정론적인 환경 피드백(Deterministic Tool Feedback)”** 이다. 프로그래밍 언어의 타입 시스템과 컴파일러는 에이전트에게 공짜로 제공되는 가장 강력한 검증 하네스(Verification Harness) 역할을 한다.
+[Anthropic의 에이전트 설계 사례](https://www.anthropic.com/research/building-effective-agents)는 실행 결과를 다음 판단의 근거로 쓰는 과정을 설명한다. 코드 작성에 적용하면 컴파일 오류, 실패한 테스트, 측정한 응답 시간이 다음 수정의 단서가 된다. 개발자가 먼저 정할 일은 어떤 결과를 성공으로 볼지다.
 
 {{< figure src="ai-agent-language-verification-loop.svg" alt="AI 에이전트 코딩 시대의 컴파일러·린터·테스트 기반 자동 검증 루프와 Python·TypeScript, Go, Rust 역할 분담 계층도" caption="에이전트 코딩의 자동 검증 루프(상단)와 2026년 AI 시스템의 3계층 폴리글랏 역할 지도(하단)" width="820" height="560" >}}
 
@@ -55,12 +57,9 @@ AI 애플리케이션의 백엔드는 두 가지 극단적 워크로드를 마�
 
 ## 3. 같은 시대의 두 해법: Go vs Rust
 
-흥미로운 점은 **Go** 와 **Rust** 가 위 다섯 가지 조건을 **정반대에 가까운 철학**으로 충족한다는 사실이다.
+두 예제의 성공 조건은 같다. **요청을 보내고 응답 본문까지 읽는 데 2초의 제한을 두고, HTTP 상태가 2xx일 때만 내용을 반환한다.** 두 코드 모두 호출부와 가져오기 구문을 생략한 예시다.
 
-- **Go의 전략 — 단순함으로 오류 발생 면적 자체를 줄인다**: 언어 스펙을 극단적으로 작게 유지(키워드 25개, 상속 없음, 단일 포맷 `gofmt`)해 LLM이 문법 변형이나 과도한 추상화로 헛발질할 여지를 없앤다. 초고속 컴파일 덕분에 에이전트 수정 루프가 1초 단위로 돈다.
-- **Rust의 전략 — 컴파일러의 수학적 증명으로 위험 코드를 원천 봉쇄한다**: 소유권(Ownership)·라이프타임·`Send`/`Sync` 트레이트·대수적 열거형(`enum` + `match`)을 통해 컴파일을 통과한 코드는 메모리 손상, 데이터 레이스, 미처리 `null`·에러가 구조적으로 존재하지 않도록 강제한다.
-
-같은 문제(**“타임아웃 2초 안에 외부 도구를 호출하고 실패 원인을 안전하게 구분해 반환하라”**)를 두 언어가 어떻게 다루는지 짧은 코드로 비교해 보자.
+Go에서는 [`http.NewRequestWithContext`](https://pkg.go.dev/net/http#NewRequestWithContext)에 전달한 컨텍스트가 연결부터 응답 본문을 읽는 과정까지 적용된다. 상위 작업이 먼저 취소되면 이 요청도 더 일찍 끝날 수 있다.
 
 ```go
 // Go: 호출 지점에 타임아웃과 에러 경로가 평면적으로 드러난다
@@ -78,15 +77,16 @@ func fetchTool(ctx context.Context, url string) ([]byte, error) {
 	}
 	defer resp.Body.Close()
 
-	if resp.StatusCode != http.StatusOK {
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		return nil, fmt.Errorf("unexpected status: %d", resp.StatusCode)
 	}
 	return io.ReadAll(resp.Body)
 }
 ```
 
+Rust에서는 [`reqwest::RequestBuilder::timeout`](https://docs.rs/reqwest/latest/reqwest/struct.RequestBuilder.html#method.timeout)으로 요청 전체에 제한을 건다. `send()`만 시간 제한으로 감싸면 응답 헤더가 도착한 뒤 이어지는 `bytes().await`가 범위 밖에 남는다.
+
 ```rust
-// Rust: 가능한 상태와 에러 타입을 enum으로 닫아 누락을 컴파일 에러로 차단한다
 #[derive(Debug)]
 enum ToolError {
     Timeout,
@@ -94,28 +94,39 @@ enum ToolError {
     Transport(reqwest::Error),
 }
 
+fn classify(err: reqwest::Error) -> ToolError {
+    if err.is_timeout() {
+        ToolError::Timeout
+    } else {
+        ToolError::Transport(err)
+    }
+}
+
 async fn fetch_tool(client: &reqwest::Client, url: &str) -> Result<bytes::Bytes, ToolError> {
-    let resp = tokio::time::timeout(Duration::from_secs(2), client.get(url).send())
+    let resp = client.get(url)
+        .timeout(std::time::Duration::from_secs(2))
+        .send()
         .await
-        .map_err(|_| ToolError::Timeout)?
-        .map_err(ToolError::Transport)?;
+        .map_err(classify)?;
 
     if !resp.status().is_success() {
         return Err(ToolError::HttpStatus(resp.status().as_u16()));
     }
-    resp.bytes().await.map_err(ToolError::Transport)
+    resp.bytes().await.map_err(classify)
 }
 ```
 
-Go는 **“읽기 쉬움과 빠른 변경”** 에, Rust는 **“불가능한 상태의 원천 배제”** 에 무게를 둔다. 아래 8개 엔지니어링 축을 보면 두 언어의 분업 경계가 더욱 선명해진다.
+**어떻게 검증할까?** 테스트 서버가 `200 OK` 헤더를 바로 보내고 본문은 4초 뒤에 보내도록 설정한다. 두 구현 모두 본문을 끝까지 기다리지 않고 시간 초과를 반환해야 한다. 이어서 본문이 즉시 오는 `201 Created`와 `503 Service Unavailable`을 각각 보내면 성공 범위와 오류 처리를 따로 검증할 수 있다.
+
+Rust의 `Result`도 오류를 어떻게 처리할지까지 결정해 주지는 않는다. [Rust 공식 문서의 오류 처리 예제](https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html)처럼 `Err`에 `unwrap()`을 호출하면 프로그램이 패닉에 빠질 수 있다. 컴파일에 성공한 뒤에도 실패 경로를 테스트해야 하는 이유다.
 
 | 비교 축 | Go (Golang 1.26 기준) | Rust (2024 Edition · 1.90+ 기준) |
 | :--- | :--- | :--- |
-| **핵심 설계 철학** | 최소주의·단순성·실용적 가독성 | 무비용 추상화·메모리 및 동시성 안전 증명 |
-| **LLM 코드 생성 정확도** | 매우 높음 (관용적 패턴이 한 가지로 수렴) | 높음 (복잡한 라이프타임/제네릭에서는 루프 반복 필요) |
-| **컴파일 및 피드백 속도** | 압도적으로 빠름 (대규모 프로젝트도 수 초 내외) | 상대적으로 느림 (LLD 기본 링커로 개선 중이나 Go 대비 무거움) |
-| **에러·널 안전성** | 다중 반환 `(T, error)` 규약 (nil 체크 규율 필요) | `Result` / `Option` + `match` 강제 (컴파일 타임 누락 차단) |
-| **메모리 모델과 지연 시간** | 경량 **Green Tea GC** (Go 1.26 기본값, 낮은 stop-the-world) | GC 없음 (RAII 소유권 기반 결정론적 메모리 해제) |
+| **코드 검토** | 에러 반환값과 취소 신호 전파를 확인한다. | 소유권 이동과 `Result` 처리 경로를 확인한다. |
+| **자동 검증** | `go test ./...`와 `go vet ./...` | `cargo test`와 `cargo clippy` |
+| **수정 후 대기 시간** | 자주 바뀌는 패키지의 빌드·테스트 시간을 잰다. | 증분 빌드와 전체 빌드 시간을 나누어 잰다. |
+| **오류와 값의 부재** | `(T, error)` 반환값과 `nil`을 호출자가 확인한다. | `Result`와 `Option`으로 가능한 상태를 표현한다. |
+| **메모리 관리** | [Go 1.26부터 기본으로 쓰는 Green Tea GC](https://go.dev/doc/go1.26)의 영향을 실제 부하에서 측정한다. | 소유권과 `Drop`을 활용한다. 버퍼 복사와 할당 비용을 확인한다. |
 | **동시성 모델** | M:N **Goroutine + Channel** (`netpoller` 내장) | `async`/`await` (Tokio 등) + `Send`/`Sync` 스레드 안전 검증 |
 | **대표 AI·인프라 활용처** | 에이전트 오케스트레이터, MCP 서버, API 게이트웨이, CLI | 추론 엔진, 토크나이저, 벡터 DB, Python/JS 가속 코어, Wasm 샌드박스 |
 | **주요 트레이드오프** | Sum Type 부재, 초저지연 시스템 코어에는 GC 제약 | 높은 초기 설계 복잡도, 프로토타이핑 변경 비용 |
@@ -124,13 +135,15 @@ Go는 **“읽기 쉬움과 빠른 변경”** 에, Rust는 **“불가능한 �
 
 ## 4. 대체가 아닌 역할 재편: 2026년 폴리글랏 AI 스택
 
-현실의 AI 팀이 Python이나 TypeScript를 버리고 Go나 Rust로 전부 갈아타는 것은 아니다. 오히려 **가장 비용이 싼 층과 가장 견고해야 할 층을 분리하는 폴리글랏(Polyglot) 분업**이 표준으로 굳어지고 있다.
+한 서비스에서 여러 언어를 쓰는 방법도 있다. 다음은 각 계층을 독립적으로 배포하고 유지할 수 있는 팀을 가정한 구성 예시다.
 
 1. **실험·모델링·웹 UI 계층 (`Python` · `TypeScript`)**: 모델 파인튜닝, 노트북 기반 실험, 데이터 분석, 브라우저 인터랙티브 UI는 여전히 Python과 TypeScript의 생태계 생산성을 대체하기 어렵다.
 2. **오케스트레이션·서비스 계층 (`Go`)**: 다중 LLM 라우팅, 도구 실행 루프, MCP 서버, 백엔드 게이트웨이, 사내 CLI 배포처럼 **동시성 I/O와 운영 단순성이 핵심인 구간**에서 Go가 빛난다.
 3. **고성능 코어·툴체인·보안 계층 (`Rust`)**: `uv`, `ruff`, `pydantic-core`, `Polars`, Hugging Face `tokenizers`, `tiktoken`, `Qdrant`, `Candle`, Wasm 샌드박스처럼 **Python/JS가 병목을 느끼는 바닥 계층**을 Rust가 교체한다.
 
-> **엔지니어링 인사이트**: “어떤 언어가 최고인가”라는 질문보다 **“내 시스템의 어느 경계에서 어떤 검증 보장과 지연 시간 특성이 필요한가”** 를 묻는 편이 정확하다. 빠른 비즈니스 로직 검증은 Python/TS에서, 견고한 에이전트 네트워크 서버는 Go에서, CPU·메모리·안전성 임계 구간은 Rust에서 푸는 조합이 2026년 가장 현실적인 아키텍처다.
+> **도입 전 확인할 점**
+>
+> 같은 입력으로 기존 서비스와 후보 구현의 처리량, 상위 1% 요청의 지연 시간, 최대 메모리 사용량을 비교한다. 성능 차이가 작다면 기존 언어를 유지하는 쪽이 빌드와 배포를 단순하게 만든다.
 
 ---
 
@@ -138,8 +151,8 @@ Go는 **“읽기 쉬움과 빠른 변경”** 에, Rust는 **“불가능한 �
 
 이번 **1부(`#1`)** 에서는 AI 에이전트 시대에 코드의 무게중심이 “생성”에서 **“검증과 운영”** 으로 이동한 배경, 언어에 요구되는 5대 조건, 그리고 Go와 Rust가 각각 다른 철학으로 그 요구에 답하는 구조를 정리했다.
 
-- **[2부(#2)](/posts/ai-era-go-and-rust-part2/)** 에서는 **Go** 를 깊게 파고든다. GMP 스케줄러, `context` 취소 전파, **Go 1.25의 `testing/synctest`** 와 **Go 1.26의 기본 Green Tea GC**, 실전 에이전트 Fan-out 패턴과 AI가 Go 코드를 짤 때 자주 빠지는 함정을 코드와 함께 해부한다.
-- **[3부(#3)](/posts/ai-era-go-and-rust-part3/)** 에서는 **Rust** 를 다룬다. Borrow Checker가 AI 코딩의 수학적 검증기(Oracle)가 되는 역설, **Rust 2024 Edition(`async |x|`)과 1.90 LLD 링커**, Python·JS·AI 바닥을 다시 쓰는 Rust 코어 사례, 그리고 Go vs Rust 실전 선택 체크리스트로 시리즈를 완결한다.
+- **{{< post-link "ai-era-go-and-rust-part2" "2부(#2)" >}}** 에서는 **Go** 를 깊게 파고든다. GMP 스케줄러, `context` 취소 전파, **Go 1.25의 `testing/synctest`** 와 **Go 1.26의 기본 Green Tea GC**, 실전 에이전트 Fan-out 패턴과 AI가 Go 코드를 짤 때 자주 빠지는 함정을 코드와 함께 해부한다.
+- **{{< post-link "ai-era-go-and-rust-part3" "3부(#3)" >}}** 에서는 **Rust** 를 다룬다. 차용 검사기가 찾아내는 참조 오류, **Rust 2024 Edition(`async |x|`)과 1.90 LLD 링커**, Python·JS·AI 바닥을 다시 쓰는 Rust 코어 사례, 그리고 Go vs Rust 실전 선택 체크리스트로 시리즈를 완결한다.
 
 ---
 

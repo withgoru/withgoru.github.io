@@ -3,6 +3,9 @@ date = '2026-12-16T09:00:00+09:00'
 draft = false
 title = 'AI 시대의 언어 선택 #2: Go — 단순함과 동시성의 무기'
 description = 'Go의 GMP 스케줄러, 명시적 에러 처리, context 취소 전파, Go 1.25~1.26의 synctest와 Green Tea GC, AI 에이전트·MCP 서버 실전 패턴과 함정을 해부한다.'
+series = 'go-and-rust'
+seriesOrder = 2
+seriesQuestion = 'Go에서 여러 에이전트의 동시 실행을 어떻게 제어하고 테스트할까?'
 tags = ['AI', 'Go', 'Concurrency', 'Engineering', 'Agent', 'MCP']
 categories = ['AI', 'Engineering']
 ShowToc = true
@@ -185,7 +188,7 @@ Llama, Qwen, Gemma 같은 오픈 웨이트 LLM을 개인 노트북이나 사내 
 
 Go는 **“누가, 혹은 어떤 AI가 작성하더라도 일정 수준 이상의 가독성과 동시성 안정성을 유지하고, 초고속 컴파일과 `testing/synctest` · `go test -race` 로 즉시 검증한 뒤 단일 바이너리로 배포한다”** 는 실용주의 철학으로 AI 에이전트 백엔드 시대의 핵심 무기가 되었다.
 
-그렇다면 **단순함 대신 극한의 엄격함으로 컴파일러가 수학적 안전성을 증명하게 만들고, GC마저 제거해 Python·JS·AI 인프라의 바닥 자체를 다시 쓰고 있는 언어**는 어떤 모습일까? 마지막 **[3부(#3)](/posts/ai-era-go-and-rust-part3/)** 에서는 **Rust** 의 소유권, Rust 2024 Edition과 1.90 LLD 링커, 생태계 교체 사례, 그리고 Go vs Rust 실전 선택 체크리스트를 다룬다.
+그렇다면 **단순함 대신 극한의 엄격함으로 컴파일러가 수학적 안전성을 증명하게 만들고, GC마저 제거해 Python·JS·AI 인프라의 바닥 자체를 다시 쓰고 있는 언어**는 어떤 모습일까? 마지막 **{{< post-link "ai-era-go-and-rust-part3" "3부(#3)" >}}** 에서는 **Rust** 의 소유권, Rust 2024 Edition과 1.90 LLD 링커, 생태계 교체 사례, 그리고 Go vs Rust 실전 선택 체크리스트를 다룬다.
 
 ---
 

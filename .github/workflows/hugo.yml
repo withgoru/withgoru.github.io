@@ -1,6 +1,8 @@
 name: Deploy Hugo site to Pages
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches:
       - main
@@ -11,11 +13,9 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
   cancel-in-progress: false
 
 defaults:
@@ -25,8 +25,16 @@ defaults:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      latest: ${{ steps.check.outputs.latest }}
+      sitemap_sha256: ${{ steps.check.outputs.sitemap_sha256 }}
     env:
       HUGO_VERSION: 0.169.0
+      HUGO_ENVIRONMENT: production
+      TZ: Asia/Seoul
     steps:
       - name: Install Hugo CLI
         run: |
@@ -40,26 +48,48 @@ jobs:
           submodules: recursive
           fetch-depth: 0
       - name: Setup Pages
+        if: github.event_name != 'pull_request'
         id: pages
         uses: actions/configure-pages@v6
+      - name: Resolve site address
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: echo "BASE_URL=${PAGES_URL:-https://withgoru.github.io}" >> "$GITHUB_ENV"
       - name: Install Node.js dependencies
         run: "[[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true"
+      - name: Check the complete series including future posts
+        if: github.event_name == 'pull_request'
+        run: |
+          hugo --minify --buildFuture --destination "$RUNNER_TEMP/with-future"
+          python3 scripts/check_site.py "$RUNNER_TEMP/with-future"
       - name: Build with Hugo
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
-          HUGO_ENVIRONMENT: production
-          TZ: Asia/Seoul
         run: |
-          hugo \
-            --gc \
-            --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"
+          hugo --gc --minify --baseURL "${BASE_URL%/}/"
+      - name: Check generated pages, internal links, structured data and feeds
+        id: check
+        run: python3 scripts/check_site.py public --base "${BASE_URL%/}/" --output "$GITHUB_OUTPUT"
+      - name: Test measurement reports
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 -m unittest discover -s scripts
+          python3 scripts/ai_monitor.py --sitemap "$RUNNER_TEMP/with-future/sitemap.xml" --require-all
+          python3 scripts/measure.py init public "$RUNNER_TEMP/current.csv"
+          python3 scripts/measure.py init "$RUNNER_TEMP/with-future" "$RUNNER_TEMP/future.csv"
+          python3 scripts/measure.py compare "$RUNNER_TEMP/current.csv" "$RUNNER_TEMP/future.csv"
       - name: Upload artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
 
   deploy:
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -69,4 +99,16 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - name: Verify published sitemaps, RSS, robots.txt and latest post
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+          LATEST: ${{ needs.build.outputs.latest }}
+          SITEMAP_SHA256: ${{ needs.build.outputs.sitemap_sha256 }}
+        run: |
+          python3 scripts/sitemaps.py --base "$SITE" --latest "$LATEST" \
+            --sha256 "$SITEMAP_SHA256" --attempts 6
 

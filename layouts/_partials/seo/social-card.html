@@ -1,0 +1,35 @@
+{{- /* Keep the font local so builds and previews need no network access. */ -}}
+{{- $font := resources.Get "social/NanumGothic-ExtraBold.ttf" -}}
+{{- $base := resources.Get "social/background.png" -}}
+{{- $label := "Engineering" -}}
+{{- with .Params.categories }}{{ $label = index . 0 }}{{ end -}}
+{{- with .Params.series -}}
+  {{- $hub := site.GetPage (printf "/series/%s" .) -}}
+  {{- if not $hub }}{{ errorf "Unknown series %q in %s" . $.File.Path }}{{ end -}}
+  {{- $label = printf "%s    /    %02d" $hub.Title (int $.Params.seriesOrder) -}}
+{{- end -}}
+
+{{- /* Separate the topic and subtitle. The series number is already in the label. */ -}}
+{{- $title := or .Params.socialTitle .Title | plainify | htmlUnescape -}}
+{{- if .Params.series }}{{ $title = replaceRE " #[0-9]+: " ": " $title }}{{ end -}}
+{{- $lines := split (replace $title ": " "\n" 1) "\n" -}}
+{{- $size := 76 -}}
+{{- range $lines -}}
+  {{- /* Approximate width in hundredths of an em for mixed Hangul and Latin. */ -}}
+  {{- $latin := len (findRE "[[:ascii:]]" .) -}}
+  {{- $width := sub (mul 100 (strings.RuneCount .)) (mul 36 $latin) -}}
+  {{- $size = math.Min $size (div 101000 (math.Max 1 $width)) -}}
+{{- end -}}
+{{- $size = math.Max 44 $size | int -}}
+{{- $text := delimit $lines "\n" -}}
+{{- $topics := first 3 (.Params.tags | default slice) -}}
+{{- $footer := delimit $topics "   ·   " | default site.Home.Permalink -}}
+{{- $filters := slice
+    (images.Text site.Title (dict "font" $font "size" 42 "color" "#ffffff" "x" 143 "y" 49))
+    (images.Text $label (dict "font" $font "size" 30 "color" "#68d9ff" "x" 72 "y" 166))
+    (images.Text (string $text) (dict "font" $font "size" $size "linespacing" 20 "color" "#ffffff" "x" 68 "y" 241))
+    (images.Text (string ($footer | truncate 32)) (dict "font" $font "size" 27 "color" "#c5d7e9" "x" 72 "y" 544))
+    (images.Text (.PublishDate.Format "2006.01.02") (dict "font" $font "size" 27 "alignx" "right" "color" "#c5d7e9" "x" 1128 "y" 544))
+-}}
+{{- $card := $base.Filter $filters -}}
+{{- return (resources.Copy (printf "social/%s.png" .File.ContentBaseName) $card | fingerprint) -}}

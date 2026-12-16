@@ -1,0 +1,120 @@
+name: Weekly AI visibility
+
+on:
+  schedule:
+    # Thursday 11:17 KST. Report on the preceding Monday through Sunday.
+    - cron: '17 2 * * 4'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-ai-monitor
+  cancel-in-progress: false
+
+jobs:
+  public-check:
+    if: github.ref == 'refs/heads/main' && vars.AI_MONITOR_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check the public site without credentials
+        run: |
+          out=$(mktemp -d)
+          python3 scripts/ai_monitor.py --public --output "$out" || status=$?
+          if test -f "$out/report.md"; then
+            sed -n '/^### 운영 사이트 점검/,$p' "$out/report.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "${status:-0}"
+      - name: Verify public sitemap and RSS availability
+        run: python3 scripts/sitemaps.py --attempts 2 | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+
+  collect:
+    if: >-
+      github.ref == 'refs/heads/main' && vars.AI_MONITOR_ENABLED == 'true' &&
+      (vars.GSC_WIF_PROVIDER != '' || vars.BING_WEEK_END != '' ||
+       vars.AI_MONITOR_OPENAI_MODEL != '' || vars.AI_MONITOR_ANTHROPIC_MODEL != '')
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Validate inputs and restore encrypted history
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PASSPHRASE: ${{ secrets.AI_REPORT_PASSPHRASE }}
+        run: |
+          test -n "$PASSPHRASE" || { echo "::error::Missing AI_REPORT_PASSPHRASE"; exit 1; }
+          mkdir -p measurement/ai
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=ai-weekly&per_page=100" \
+            --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main"
+              and .workflow_run.head_repository_id == .workflow_run.repository_id)] | max_by(.id).id // empty')
+          if [[ -n "$id" ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/previous.zip"
+            unzip -p "$RUNNER_TEMP/previous.zip" ai-report.tar.gz.gpg |
+              gpg --quiet --batch --pinentry-mode loopback --passphrase-fd 3 --decrypt 3<<<"$PASSPHRASE" |
+              tar -xzO history.json > measurement/ai/history.json
+          fi
+      - name: Get read-only Search Console token
+        id: auth
+        if: vars.GSC_WIF_PROVIDER != ''
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GSC_WIF_PROVIDER }}
+          service_account: ${{ vars.GSC_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Collect Google and Bing metrics
+        id: collect
+        if: vars.GSC_WIF_PROVIDER != '' || vars.BING_WEEK_END != ''
+        env:
+          GSC_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          GSC_PROPERTY: ${{ vars.GSC_PROPERTY }}
+          BING_AI_CSV: ${{ secrets.BING_AI_CSV }}
+          BING_WEEK_END: ${{ vars.BING_WEEK_END }}
+        run: python3 scripts/ai_monitor.py --collect
+      - name: Sample paid searches for configured models
+        if: vars.AI_MONITOR_OPENAI_MODEL != '' || vars.AI_MONITOR_ANTHROPIC_MODEL != ''
+        id: probes
+        env:
+          OPENAI_API_KEY: ${{ secrets.AI_MONITOR_OPENAI_KEY }}
+          OPENAI_MODEL: ${{ vars.AI_MONITOR_OPENAI_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.AI_MONITOR_ANTHROPIC_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.AI_MONITOR_ANTHROPIC_MODEL }}
+          LIMIT: ${{ vars.AI_MONITOR_LIMIT }}
+        run: |
+          curl -fsSL --max-time 30 https://withgoru.github.io/sitemap.xml -o "$RUNNER_TEMP/site.xml"
+          python3 scripts/ai_monitor.py --probes --sitemap "$RUNNER_TEMP/site.xml" --limit "${LIMIT:-3}"
+      - name: Encrypt reports including partial results
+        id: encrypt
+        if: "!cancelled() && (steps.collect.outcome != 'skipped' || steps.probes.outcome != 'skipped') && hashFiles('measurement/ai/history.json') != ''"
+        env:
+          PASSPHRASE: ${{ secrets.AI_REPORT_PASSPHRASE }}
+        run: |
+          python3 scripts/ai_monitor.py
+          tar -czf - -C measurement/ai history.json report.md |
+            gpg --batch --pinentry-mode loopback --passphrase-fd 3 --symmetric --cipher-algo AES256 \
+              --output ai-report.tar.gz.gpg 3<<<"$PASSPHRASE"
+      - uses: actions/upload-artifact@v7
+        if: "!cancelled() && steps.encrypt.outcome == 'success'"
+        with:
+          name: ai-weekly
+          path: ai-report.tar.gz.gpg
+          overwrite: true
+          retention-days: 90
+          if-no-files-found: error

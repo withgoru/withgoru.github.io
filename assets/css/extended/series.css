@@ -1,0 +1,147 @@
+/* 연재 모음과 글 하단 목차 */
+.home-info:has(+ .series-shortcuts) {
+    min-height: 230px;
+    margin-bottom: 0;
+    word-break: keep-all;
+}
+
+.series-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1.2rem;
+    padding-bottom: 1rem;
+    margin-bottom: var(--gap);
+    border-bottom: 1px solid var(--tertiary);
+    font-size: 0.95rem;
+}
+
+.series-shortcuts a {
+    padding-block: 0.45rem;
+}
+
+.series-shortcuts a:first-child,
+.series-parent {
+    font-weight: 700;
+}
+
+.series-shortcuts a:first-child::after {
+    content: " →";
+}
+
+.series-overview .entry-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.series-overview p,
+.series-guide .post-description,
+.series-guide .post-content {
+    color: var(--secondary);
+    line-height: 1.75;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+.series-overview p {
+    margin-top: 0.6rem;
+    font-size: 1rem;
+}
+
+.series-overview .entry-header span,
+.series-guide h2 span {
+    color: var(--secondary);
+    font-size: 0.95rem;
+    font-weight: 400;
+}
+
+.series-guide h2,
+.related-posts h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.6rem;
+}
+
+.series-reading,
+.related-posts {
+    border-top: 1px solid var(--border);
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+}
+
+.series-reading summary {
+    color: var(--secondary);
+    cursor: pointer;
+    padding: 0.5rem 0;
+    font-size: 0.95rem;
+}
+
+.series-contents,
+.related-posts ul {
+    padding-inline-start: 2rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+.series-contents {
+    list-style: decimal-leading-zero;
+}
+
+.series-contents li::marker {
+    font-variant-numeric: tabular-nums;
+    color: var(--secondary);
+}
+
+.series-contents li + li {
+    border-top: 1px solid var(--border);
+}
+
+.series-contents a,
+.series-contents span,
+.related-posts li a {
+    display: block;
+    padding: 0.7rem 0.4rem;
+}
+
+.series-contents [aria-current="page"] {
+    font-weight: 700;
+    background: var(--code-bg);
+    border-radius: var(--radius);
+}
+
+:is(.series-shortcuts, .series-guide, .series-reading, .related-posts) a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+@media (max-width: 560px) {
+    .header-nav .menu {
+        column-gap: 0.85rem;
+    }
+
+    .header-nav .menu a {
+        font-size: 0.9rem;
+    }
+
+    .series-shortcuts {
+        gap: 0.1rem 0.85rem;
+        font-size: 0.875rem;
+    }
+
+    .series-shortcuts a:first-child {
+        flex-basis: 100%;
+    }
+
+    .series-guide h1 {
+        font-size: 2rem;
+    }
+
+    .series-contents,
+    .related-posts ul {
+        padding-inline-start: 1.6rem;
+    }
+}

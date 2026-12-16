@@ -1,19 +1,32 @@
 +++
 date = '2026-11-24T09:00:00+09:00'
+lastmod = '2026-12-16T15:17:00+09:00'
 draft = false
 title = 'Git Rebase 원리 #6: 패치 재적용과 Merge 비교'
-description = 'Pro Git 3장 후반부를 바탕으로 git rebase의 패치 재적용 원리, --onto 분기 이식, 공개 커밋 Rebase 금지 원칙과 Merge vs Rebase 철학을 정리한다.'
+description = '두 브랜치의 커밋 그래프로 Merge와 Rebase를 비교하고, --onto로 일부 커밋만 옮기는 방법과 공유 이력을 다시 쓸 때 생기는 문제를 살펴본다.'
+summary = '동료가 이미 기반으로 삼은 커밋은 Merge로 보존하고, 혼자 작업한 커밋은 필요에 따라 Rebase로 정리한다. 두 방식의 차이를 커밋 ID와 파일 내용으로 확인한다.'
+series = 'git-internals'
+seriesOrder = 6
+seriesQuestion = 'Merge와 Rebase는 언제 선택할까?'
 tags = ['Git', 'ProGit', 'VCS', 'Internals', 'Engineering']
 categories = ['Engineering']
 ShowToc = true
-TocOpen = true
+TocOpen = false
 +++
 
-[지난 글]({{< ref "/posts/pro-git-internals-ch3-part2" >}})에서는 `--merged`/`--no-merged`를 이용한 브랜치 관리, Long-Running 및 Topic 브랜칭 워크플로우, 그리고 원격 저장소와의 동기화를 담당하는 리모트 트래킹 브랜치(`origin/master`)와 업스트림 추적 원리를 살펴보았다.
+## Git에서 Merge와 Rebase는 언제 선택할까? {#answer}
 
-이번 글은 **Pro Git 3장(Git Branching)의 마지막 편**으로, **3.6 Rebasing**을 다룬다. Git에서 한 브랜치의 변경 사항을 다른 브랜치에 통합하는 방법은 크게 **Merge**와 **Rebase** 두 가지다. Rebase가 내부적으로 커밋을 어떻게 분해해 다시 쌓는지, `--onto` 옵션으로 복잡한 분기 그래프를 어떻게 도려내어 붙이는지, 그리고 공개 저장소에서 Rebase를 오용했을 때 왜 대참사가 벌어지며 `patch-id`로 어떻게 복구하는지 끝까지 파헤쳐 본다.
+**동료가 내 커밋을 바탕으로 작업하고 있다면 Merge로 기존 이력을 유지한다.** 혼자 작업한 브랜치를 최신 기준 브랜치 위에 한 줄로 정리하려면 Rebase가 적합하다. Rebase로 커밋의 부모가 바뀌면 변경 내용이 같아도 커밋 ID가 달라진다.
 
----
+가령 동료가 내 커밋 `C4` 위에 기능을 추가했다고 하자. 내가 `C4`를 `C4′`로 다시 만들어 원격 브랜치를 덮어써도 동료의 커밋은 여전히 원래 `C4`를 부모로 둔다. [Pro Git 3.6](https://git-scm.com/book/en/v2/Git-Branching-Rebasing)이 공유 이력을 다시 쓰지 말라고 권하는 이유다.
+
+| 현재 상황 | 선택 | 확인할 점 |
+| --- | --- | --- |
+| 여러 사람이 같은 브랜치에서 작업한다 | Merge | 이미 공유한 커밋의 ID를 유지한다. |
+| 아직 공유하지 않은 작업을 제출하기 전이다 | Rebase | 충돌을 해결한 뒤 테스트를 다시 실행한다. |
+| 기준 브랜치가 작업 브랜치의 직계 조상이다 | `git merge --ff-only` | 브랜치 포인터만 이동한다. 이력이 갈라졌다면 명령이 실패한다. |
+
+브랜치가 어떤 원격 브랜치를 추적하는지 헷갈린다면 [지난 글의 업스트림 설명]({{< ref "/posts/pro-git-internals-ch3-part2" >}})을 먼저 읽어 보자.
 
 ## 1. Rebase의 내부 동작 원리: 패치 추출과 히스토리 재작성 (Pro Git 3.6)
 
@@ -21,28 +34,40 @@ TocOpen = true
 
 공통 조상 `C2`에서 분기해 `master`는 `C3`으로, `experiment`는 `C4`로 나아간 상황을 떠올려 보자. 3-Way Merge를 사용하면 `C3`과 `C4`를 합친 새 병합 커밋 `C5`가 생긴다. 반면 `git rebase`를 사용하면 `C4`에서 만든 변경 패치를 떼어내어 그대로 `C3` 위에 다시 쌓을 수 있다.
 
+두 결과를 직접 비교하려면 위처럼 분기한 연습용 저장소에서 먼저 병합 결과를 별도 브랜치에 남겨 두자.
+
 ```bash
-$ git checkout experiment
-$ git rebase master
-First, rewinding head to replay your work on top of it...
-Applying: added staged command
+git switch -c merged master
+git merge --no-ff experiment -m "C5"
+git switch experiment
+git rebase master
 ```
 
-명령이 실행되는 동안 Git 내부에서는 다음 네 단계가 순차적으로 일어난다.
+이 예제에서 일어나는 변화를 커밋 그래프 기준으로 나누면 다음과 같다.
 
-1. 현재 체크아웃된 브랜치(`experiment`)와 대상 브랜치(`master`)의 **공통 조상**(`C2`)으로 거슬러 올라간다.
-2. 현재 브랜치(`experiment`)의 각 커밋(`C4`)이 이전 커밋 대비 만들어낸 변경분(Diff)을 추출해 **임시 파일(패치)로 저장**한다.
-3. 현재 브랜치 포인터(`experiment`)를 재적용할 대상 브랜치(`master`가 가리키는 `C3`)로 **재설정**(Reset)한다.
-4. 앞서 저장해 둔 임시 패치들을 순서대로 다시 적용해 **새로운 커밋 객체**(`C4'`)을 생성한다. (주의: 내용은 같아도 부모 커밋과 타임스탬프가 달라지므로 SHA-1 해시는 `C4`와 전혀 다른 완전히 새로운 커밋이다.)
+1. 두 브랜치의 공통 조상 `C2`를 찾는다.
+2. `experiment`에만 있는 커밋 `C4`가 어떤 변경을 도입했는지 확인한다.
+3. `master`의 끝인 `C3`을 새 출발점으로 삼는다.
+4. `C4`의 변경을 적용해 부모가 `C3`인 새 커밋 `C4′`를 만든다. `experiment`는 이제 `C4′`를 가리킨다.
 
-이제 `master`로 돌아가 `experiment`를 병합하면 직계 조상 관계가 성립하므로 **Fast-forward Merge**가 일어나 두 브랜치가 나란히 `C4'`를 가리키게 된다.
+여기서 ‘패치 재적용’은 변경을 설명하는 표현이다. [Git의 Rebase 구현 문서](https://git-scm.com/docs/git-rebase)에서 설명하듯 `apply` 방식은 패치를 만들고, `merge` 방식은 커밋과 파일 전체를 이용한다.
+
+이제 `master`에서 다음 명령을 실행하면 `C3`에서 `C4′`로 포인터가 이동한다. [`--ff-only` 옵션](https://git-scm.com/docs/git-merge)은 이 이동이 가능한 경우에만 병합을 허용한다.
 
 ```bash
 $ git checkout master
-$ git merge experiment
+$ git merge --ff-only experiment
 ```
 
-여기서 핵심 통찰이 하나 있다. **`C4'`가 가리키는 최종 Tree 스냅샷은 3-Way Merge로 만든 `C5`의 스냅샷과 완벽히 동일하다.** 결과물(코드 상태)은 같지만, Rebase를 거친 로그는 병렬 작업이었음에도 처음부터 한 줄로 개발된 것처럼 깔끔한 선형 히스토리를 남긴다. 오픈소스 기여 시 메인테이너에게 패치를 보내기 직전 `origin/master` 위로 `rebase`해 두면, 메인테이너가 복잡한 병합 없이 깔끔하게 Fast-forward로 반영할 수 있는 이유가 바로 여기에 있다.
+**파일 내용과 커밋 이력을 따로 확인해 보자.** Git 2.50.1에서 두 브랜치가 서로 다른 파일을 하나씩 추가한 예제로 비교했다.
+
+```bash
+git diff --exit-code merged experiment
+git rev-parse 'merged^{tree}' 'experiment^{tree}'
+git log --all --oneline --graph
+```
+
+`git diff`는 출력 없이 종료 코드 0을 반환했고 두 트리 ID는 같았다. 로그에서 `merged`의 마지막 커밋은 부모가 둘이고 `experiment`의 마지막 커밋은 부모가 하나였다. 충돌을 서로 다르게 해결하면 최종 파일 내용도 달라질 수 있다.
 
 ### 고급 Rebase: `--onto` 옵션과 체크아웃 생략 단축 문법
 
@@ -92,23 +117,23 @@ Rebase는 히스토리를 아름답게 다듬는 강력한 도구이지만, 잘�
 
 위 다이어그램 하단 왼쪽(A)을 따라가며 실제로 어떤 재앙이 일어나는지 확인해 보자.
 
-1. 내가 중앙 서버(`teamone`)에서 `C1`을 Clone해 작업을 시작했다. 그사이 동료가 커밋과 병합이 포함된 작업(`C4`, `C6`)을 서버에 푸시했다.
+1. 내가 중앙 서버(`teamone`)에서 `C1`을 Clone해 작업을 시작했다. 그사이 동료가 작업 커밋 `C4`와 병합 커밋 `C6`을 서버에 푸시했다.
 2. 나는 동료의 변경분을 Fetch해 내 작업(`C2`, `C3`)과 합친 Merge 커밋 `C7`을 만들었다. 이때 내 히스토리는 동료가 올린 `C4`와 `C6`을 부모로 물고 있다.
 3. 그런데 동료가 방금 자신이 푸시한 이력이 마음에 들지 않아 **로컬에서 `C4`, `C6`을 `C4'` 하나로 Rebase한 뒤 `git push --force`로 서버 히스토리를 덮어써 버렸다.**
-4. 이 상태에서 내가 서버의 변경을 가져오기 위해 `git pull`(일반 Merge)을 실행하면 대참사가 일어난다. Git 입장에서는 내 `C7` 아래에 여전히 살아 있는 `C4`, `C6`과 서버에서 새로 받은 `C4'`가 서로 다른 SHA-1 해시를 가진 별개의 커밋이므로, **양쪽을 모두 합치는 새로운 Merge 커밋 `C8`을 만들어 버린다.**
+4. 이 상태에서 내가 `git pull --no-rebase`로 병합하면 이전 이력이 다시 합쳐진다. Git 입장에서는 내 `C7` 아래에 여전히 살아 있는 `C4`, `C6`과 서버에서 새로 받은 `C4'`가 서로 다른 SHA-1 해시를 가진 별개의 커밋이므로, **양쪽을 모두 합치는 새로운 Merge 커밋 `C8`을 만들어 버린다.**
 
 그 결과 `git log`를 조회하면 작성자와 날짜, 커밋 메시지, 심지어 수정 내용까지 동일한 `C4`와 `C4'` 커밋이 히스토리에 두 번 나란히 기록된다. 설상가상으로 내가 이 `C8`을 다시 서버에 Push하면 동료가 애써 정리해 지웠던 `C4`, `C6` 커밋이 중앙 서버에 다시 부활해 팀 전체를 혼란에 빠뜨린다.
 
 ### Rebase를 Rebase로 덮기: `patch-id`와 `git pull --rebase`
 
-만약 동료의 강제 푸시로 이런 난처한 상황에 처했다면, 일반 `git pull`(Merge) 대신 **`git rebase teamone/master`**(또는 **`git pull --rebase`**)를 실행해 복구할 수 있다.
+만약 동료의 강제 푸시로 이런 난처한 상황에 처했다면, 먼저 작업 브랜치의 백업을 만들고 `git fetch teamone`으로 원격 상태를 확인한다. 이 예제처럼 동료가 같은 패치를 새 커밋으로 다시 만들었다면 `git rebase teamone/master`로 내 변경만 다시 적용할 수 있다.
 
 Git이 이미 버려진 커밋 `C4`와 새로 쓰인 `C4'`가 본질적으로 같은 작업이라는 사실을 어떻게 알아낼 수 있을까? Git은 커밋 전체 객체의 SHA-1 해시 외에도 **해당 커밋이 도입한 순수 패치(Diff) 내용만을 기준으로 계산하는 체크섬**인 `patch-id`를 함께 계산하기 때문이다.
 
 동료의 강제 푸시 이후 `git rebase teamone/master`를 실행하면 Git은 내부적으로 다음 네 단계를 수행한다.
 
 1. 내 로컬 브랜치(`C7`)에만 고유하게 존재하는 커밋 집합(`C2`, `C3`, `C4`, `C6`, `C7`)을 추린다.
-2. 그중 Merge 커밋(`C7`)을 제외한다(`C2`, `C3`, `C4`).
+2. 기본 Rebase에서는 병합 커밋 `C6`과 `C7`을 제외한다(`C2`, `C3`, `C4`).
 3. 각 커밋의 `patch-id`를 대상 브랜치(`teamone/master`의 `C4'`)와 대조해, 이미 상대 브랜치에 재작성되어 반영된 커밋(`C4`)은 건너뛰고 진짜 내 작업만 남긴다(`C2`, `C3`).
 4. 남은 내 커밋들만 `teamone/master`(`C4'`) 위로 깔끔하게 다시 적용해 `C2' ← C3'`를 만든다.
 
@@ -133,7 +158,7 @@ $ git config --global pull.rebase true
 | **역사적 기록(Record)** | 저장소 히스토리는 **실제로 일어난 일의 사실적 기록**이다. 투박한 병합 커밋과 시행착오의 흔적 역시 후대를 위해 고스란히 보존되어야 하며, 역사를 수정하는 것은 거짓을 쓰는 것과 같다. | **Merge** |
 | **정제된 이야기(Story)** | 커밋 히스토리는 **프로젝트가 어떻게 만들어졌는지에 대한 서사**다. 책의 초고를 그대로 출간하지 않듯, 개발 중의 자잘한 실수와 지저분한 과정은 다듬어 미래의 동료가 읽기 좋은 직관적인 흐름을 남겨야 한다. | **Rebase** |
 
-두 철학의 장점을 모두 취하는 가장 현명한 실무 전략은 명확하다. **아직 내 로컬 머신에만 있고 외부에 공유되지 않은 커밋은 Push하기 전에 `rebase`로 깔끔하게 다듬고, 한 번이라도 공유 저장소에 Push되어 다른 사람이 참조할 수 있는 커밋은 절대 `rebase`하지 않는 것**이다.
+**내 작업은 공유하기 전에 정리하고, 동료가 이미 참조한 커밋의 이력은 보존한다.**
 
 ---
 

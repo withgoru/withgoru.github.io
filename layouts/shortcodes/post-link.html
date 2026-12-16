@@ -1,0 +1,11 @@
+{{- $slug := .Get 0 -}}
+{{- $label := .Get 1 -}}
+{{- with site.GetPage (printf "/posts/%s" $slug) -}}
+  <a href="{{ .Permalink }}">{{ $label }}</a>
+{{- else -}}
+  {{- if fileExists (printf "content/posts/%s/index.md" $slug) -}}
+    {{ $label }} (공개 예정)
+  {{- else -}}
+    {{- errorf "Unknown post %q at %s" $slug .Position -}}
+  {{- end -}}
+{{- end -}}
