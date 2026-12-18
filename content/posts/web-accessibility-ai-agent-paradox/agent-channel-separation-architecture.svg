@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" width="820" height="400" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">표준 기반 통로 분리 아키텍처: 인간 접근성 보존과 Web Bot Auth·WebMCP</title>
+  <desc id="diagram-desc">인간용 접근성 트리는 원래 목적대로 보존하고, 에이전트는 서버 경계에서 IETF Web Bot Auth(RFC 9421)와 JWKS로 신원을 확인해 행위별 정책을 적용하며, 브라우저 탭 경계에서는 W3C WebMCP(document.modelContext)로 구조화된 공식 도구만 호출하도록 분리하는 아키텍처다.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.5; }
+      .panel-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; rx: 8; }
+      .section-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14.5px; font-weight: 700; fill: #0f172a; }
+
+      .lane-green { fill: #f7fee7; stroke: #bbf7d0; stroke-width: 1.2; rx: 8; }
+      .lane-indigo { fill: #f8fafc; stroke: #c7d2fe; stroke-width: 1.2; rx: 8; }
+      .lane-blue { fill: #f8fafc; stroke: #bae6fd; stroke-width: 1.2; rx: 8; }
+
+      .pill-green { fill: #ffffff; stroke: #16a34a; stroke-width: 1.3; rx: 7; }
+      .pill-indigo { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.3; rx: 7; }
+      .pill-blue { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.3; rx: 7; }
+      .pill-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.3; rx: 7; }
+
+      .flow-slate { stroke: #475569; stroke-width: 1.7; fill: none; }
+      .flow-green { stroke: #16a34a; stroke-width: 1.7; fill: none; }
+
+      .lane-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10.8px; font-weight: 700; text-anchor: start; }
+      .label-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 700; text-anchor: middle; }
+      .mono-sm { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.6px; font-weight: 700; text-anchor: middle; }
+      .sub-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9.3px; text-anchor: middle; }
+
+      .txt-green { fill: #15803d; }
+      .txt-indigo { fill: #4338ca; }
+      .txt-blue { fill: #0369a1; }
+      .txt-amber { fill: #b45309; }
+      .txt-red { fill: #b91c1c; }
+      .txt-slate { fill: #1e293b; }
+      .txt-muted { fill: #64748b; }
+    </style>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="400" class="bg" rx="10" />
+  <rect x="18" y="16" width="784" height="368" class="panel-card" />
+  <text x="34" y="42" class="section-title">2. 표준 기반 통로 분리 아키텍처: 인간 접근성 보존과 에이전트 거버넌스</text>
+
+  <!-- Track 1: Human Channel -->
+  <rect x="34" y="58" width="752" height="82" class="lane-green" />
+  <text x="48" y="77" class="lane-title txt-green">인간용 통로 (원래 목적 그대로 보존: Accessibility for People First)</text>
+
+  <rect x="48" y="86" width="210" height="44" class="pill-green" />
+  <text x="153" y="105" class="label-bold txt-green">시맨틱 HTML · WAI-ARIA</text>
+  <text x="153" y="121" class="sub-txt txt-muted">표준 구조 유지 (변형·차단 금지)</text>
+
+  <line x1="258" y1="108" x2="288" y2="108" class="flow-green" marker-end="url(#arr-green)" />
+
+  <rect x="292" y="86" width="206" height="44" class="pill-green" />
+  <text x="395" y="105" class="label-bold txt-green">브라우저 접근성 트리</text>
+  <text x="395" y="121" class="sub-txt txt-muted">Accessibility Tree · 보조공학 API</text>
+
+  <line x1="498" y1="108" x2="528" y2="108" class="flow-green" marker-end="url(#arr-green)" />
+
+  <rect x="532" y="86" width="240" height="44" class="pill-green" />
+  <text x="652" y="105" class="label-bold txt-green">일반 사용자 · 장애인 보조공학</text>
+  <text x="652" y="121" class="sub-txt txt-muted">스크린리더 · 키보드·음성 접근 보호</text>
+
+  <!-- Track 2: Server/Network Boundary (Web Bot Auth) -->
+  <rect x="34" y="154" width="752" height="98" class="lane-indigo" />
+  <text x="48" y="173" class="lane-title txt-indigo">에이전트 통로 A (서버·네트워크 경계): IETF Web Bot Auth로 신원 확인과 정책 분리</text>
+
+  <rect x="48" y="182" width="196" height="58" class="pill-indigo" />
+  <text x="146" y="200" class="label-bold txt-indigo">AI 에이전트 요청</text>
+  <text x="146" y="216" class="mono-sm txt-slate">RFC 9421 HTTP 서명</text>
+  <text x="146" y="232" class="sub-txt txt-muted">Signature-Agent 헤더 첨부</text>
+
+  <line x1="244" y1="211" x2="270" y2="211" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="274" y="182" width="208" height="58" class="pill-blue" />
+  <text x="378" y="200" class="label-bold txt-blue">운영자 신원 암호학적 검증</text>
+  <text x="378" y="216" class="mono-sm txt-slate">공개키 디렉터리 (JWKS)</text>
+  <text x="378" y="232" class="sub-txt txt-muted">위임 주체 확인 (인가 정책과 분리)</text>
+
+  <line x1="482" y1="211" x2="508" y2="211" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="512" y="182" width="260" height="58" class="pill-amber" />
+  <text x="642" y="200" class="label-bold txt-amber">사이트 운영자의 행위별 정책 분기</text>
+  <text x="642" y="216" class="sub-txt txt-slate">조회 · 요약 · 비교 → 허용 및 속도 제어</text>
+  <text x="642" y="232" class="sub-txt txt-red">선착순 예매 · 예약 → 엄격 제한 및 차단</text>
+
+  <!-- Track 3: Browser Tab Boundary (WebMCP) -->
+  <rect x="34" y="266" width="752" height="104" class="lane-blue" />
+  <text x="48" y="285" class="lane-title txt-blue">에이전트 통로 B (활성 브라우저 탭 경계): W3C WebMCP 공식 도구 인터페이스</text>
+
+  <rect x="48" y="294" width="214" height="64" class="pill-blue" />
+  <text x="155" y="313" class="label-bold txt-blue">웹사이트 공식 도구 선언</text>
+  <text x="155" y="330" class="mono-sm txt-slate">document.modelContext</text>
+  <text x="155" y="346" class="sub-txt txt-muted">허용 함수 · 설명 · JSON 스키마</text>
+
+  <line x1="262" y1="326" x2="290" y2="326" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="294" y="294" width="214" height="64" class="pill-indigo" />
+  <text x="401" y="313" class="label-bold txt-indigo">브라우저 내 AI 에이전트</text>
+  <text x="401" y="330" class="sub-txt txt-slate">접근성 트리 스크래핑 대신 도구 호출</text>
+  <text x="401" y="346" class="sub-txt txt-muted">활성 탭 UI·인증 세션과 상태 동기화</text>
+
+  <line x1="508" y1="326" x2="536" y2="326" class="flow-green" marker-end="url(#arr-green)" />
+
+  <rect x="540" y="294" width="232" height="64" class="pill-green" />
+  <text x="656" y="313" class="label-bold txt-green">세밀한 권한 · 안전 통제</text>
+  <text x="656" y="330" class="sub-txt txt-slate">검색·장바구니는 에이전트 허용</text>
+  <text x="656" y="346" class="sub-txt txt-green">최종 결제·예약 확정은 사람 승인</text>
+</svg>
