@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">단일 접근성 트리 공유 구조와 웹접근성 딜레마</title>
+  <desc id="diagram-desc">웹페이지의 시맨틱 HTML과 ARIA가 만드는 단일 접근성 트리에 장애인 보조공학과 실행형 AI 에이전트가 동시에 연결되어, 과도한 기술 차단은 장애인 배제를 낳고 AI 맞춤 변형은 접근성 훼손과 간접 프롬프트 인젝션 위험을 부르는 딜레마를 보여준다.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.5; }
+      .panel-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; rx: 8; }
+      .section-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14.5px; font-weight: 700; fill: #0f172a; }
+
+      .pill-blue { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.3; rx: 7; }
+      .pill-indigo { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.3; rx: 7; }
+      .pill-green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.3; rx: 7; }
+      .pill-red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.3; rx: 7; }
+      .pill-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.3; rx: 7; }
+
+      .flow-slate { stroke: #475569; stroke-width: 1.8; fill: none; }
+      .flow-green { stroke: #16a34a; stroke-width: 1.8; fill: none; }
+      .flow-red { stroke: #dc2626; stroke-width: 1.8; fill: none; }
+
+      .label-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; font-weight: 700; text-anchor: middle; }
+      .label-left-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; font-weight: 700; text-anchor: start; }
+      .mono-sm { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.8px; font-weight: 700; text-anchor: middle; }
+      .sub-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9.6px; text-anchor: middle; }
+      .sub-left { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9.8px; text-anchor: start; }
+      .sub-left-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9.8px; font-weight: 700; text-anchor: start; }
+
+      .txt-blue { fill: #0369a1; }
+      .txt-indigo { fill: #4338ca; }
+      .txt-green { fill: #15803d; }
+      .txt-red { fill: #b91c1c; }
+      .txt-amber { fill: #b45309; }
+      .txt-slate { fill: #1e293b; }
+      .txt-muted { fill: #64748b; }
+    </style>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="360" class="bg" rx="10" />
+  <rect x="18" y="16" width="784" height="328" class="panel-card" />
+  <text x="34" y="42" class="section-title">1. 단일 접근성 트리 공유 구조: 사람을 위한 웹이 AI의 통로가 되는 역설</text>
+
+  <!-- Source Page -->
+  <rect x="34" y="78" width="176" height="96" class="pill-blue" />
+  <text x="122" y="100" class="label-bold txt-blue">웹페이지 소스</text>
+  <text x="122" y="119" class="mono-sm txt-slate">Semantic HTML · ARIA</text>
+  <text x="122" y="138" class="sub-txt txt-muted">&lt;button&gt;, role, aria-label</text>
+  <text x="122" y="156" class="sub-txt txt-muted">인간 배려에서 출발한 구조</text>
+
+  <line x1="210" y1="126" x2="240" y2="126" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <!-- Shared Accessibility Tree -->
+  <rect x="244" y="78" width="184" height="96" class="pill-indigo" />
+  <text x="336" y="100" class="label-bold txt-indigo">브라우저 접근성 트리</text>
+  <text x="336" y="119" class="mono-sm txt-slate">Accessibility Tree · DOM</text>
+  <text x="336" y="138" class="sub-txt txt-muted">입력창 · 버튼 · 상태 노출</text>
+  <text x="336" y="156" class="sub-txt txt-muted">OS·브라우저 공통 접근성 API</text>
+
+  <!-- Fork to Human and AI Agent -->
+  <path d="M 428 112 L 456 112 L 456 89 L 484 89" class="flow-green" marker-end="url(#arr-green)" />
+  <path d="M 428 140 L 456 140 L 456 163 L 484 163" class="flow-red" marker-end="url(#arr-red)" />
+
+  <!-- Human Consumer -->
+  <rect x="488" y="58" width="298" height="62" class="pill-green" />
+  <text x="637" y="78" class="label-bold txt-green">인간 사용자 · 장애인 보조공학</text>
+  <text x="637" y="96" class="sub-txt txt-slate">스크린리더 · 음성 제어 · 키보드 탐색</text>
+  <text x="637" y="111" class="sub-txt txt-muted">동등한 웹 접근을 보장하는 원래 목적</text>
+
+  <!-- AI Agent Consumer -->
+  <rect x="488" y="132" width="298" height="62" class="pill-red" />
+  <text x="637" y="152" class="label-bold txt-red">실행형 AI 에이전트 (CUA · 자동화 봇)</text>
+  <text x="637" y="170" class="sub-txt txt-slate">0.1초 단위 트리 파싱 · 대리 클릭 · 예매 및 수집</text>
+  <text x="637" y="185" class="sub-txt txt-muted">동일 API·훅을 그대로 공유해 고속 자동 조작</text>
+
+  <!-- Two-way Dilemma Cards -->
+  <rect x="34" y="214" width="368" height="112" class="pill-amber" />
+  <text x="50" y="238" class="label-left-bold txt-amber">딜레마 ① 과도한 기술 차단의 부작용</text>
+  <text x="50" y="260" class="sub-left txt-slate">• 접근성 훅 차단 및 DOM 난독화로 봇 방어 시도</text>
+  <text x="50" y="280" class="sub-left txt-slate">• 같은 API를 쓰는 스크린리더·보조공학이 먼저 고장</text>
+  <text x="50" y="302" class="sub-left-bold txt-amber">• 결과: AI보다 장애인 사용자가 먼저 서비스 밖으로 배제</text>
+
+  <rect x="418" y="214" width="368" height="112" class="pill-red" />
+  <text x="434" y="238" class="label-left-bold txt-red">딜레마 ② AI 맞춤 변형과 보안 역풍</text>
+  <text x="434" y="260" class="sub-left txt-slate">• 에이전트 편의를 위해 ARIA·alt 텍스트를 기계용으로 왜곡</text>
+  <text x="434" y="280" class="sub-left txt-slate">• 악성 aria-label 지시문 주입(간접 프롬프트 인젝션) 위험</text>
+  <text x="434" y="302" class="sub-left-bold txt-red">• W3C 원칙: 인간을 위한 접근성이 최우선 (People First)</text>
+</svg>
