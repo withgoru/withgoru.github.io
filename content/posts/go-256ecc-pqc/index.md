@@ -46,6 +46,8 @@ TocOpen = false
 
 Go 프로젝트는 수년 전부터 PQC 전환을 준비해 왔으며, 이번 NSA 권고에 맞춰 12월 8일 **Go 1.27.5**와 **Go 1.26.12**를 신속하게 배포했다. Go 팀은 모든 개발자가 즉시 해당 버전으로 업데이트하고, 향후 몇 달간 이어질 최신 툴체인 업데이트에도 상시 대비할 것을 강력히 권고한다.
 
+{{< figure src="go-pqc-algorithm-transition.svg" alt="Go 1.27.5와 1.26.12에서 체크섬 DB, TLS 기밀성, TLS 인증, SSH 영역별로 256비트 ECC(X25519, P-256, Ed25519)를 P-384·P-521·RSA 및 양자내성암호 ML-KEM·ML-DSA로 전환하는 단계별 구조와 GODEBUG·GOFIPS140 옵션" caption="Go 1.27.5·1.26.12의 4개 영역별 암호 알고리즘 전환 지도 (256-bit ECC → P-384+/RSA → ML-KEM·ML-DSA)" width="820" height="480" >}}
+
 ### ① Go 체크섬 데이터베이스 (Go Checksum Database)
 Go 소프트웨어 공급망 보안의 핵심인 Go 체크섬 데이터베이스(`sum.golang.org`)의 투명성 로그(Transparency log)에 기존의 **Ed25519** 서명과 함께 새로운 양자내성 서명인 **ML-DSA-44**가 추가되었다.
 

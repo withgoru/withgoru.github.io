@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 480" width="820" height="480" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Go 1.27.5·1.26.12 암호 알고리즘 전환 지도: 256비트 ECC 퇴출과 PQC 단계별 대응</title>
+  <desc id="diagram-desc">Go 모듈 체크섬 DB, TLS 기밀성 키 교환, TLS 인증서 서명, SSH 통신의 4개 영역에서 퇴출 대상인 256비트 ECC(X25519, P-256, Ed25519)가 중간 대안(P-384, P-521, RSA, DH 3072+)을 거쳐 양자내성암호인 ML-KEM 및 ML-DSA 하이브리드로 전환되는 구조와 GODEBUG 및 GOFIPS140 대응 옵션을 한눈에 정리한다.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.5; }
+      .panel-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; rx: 8; }
+      .section-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14.5px; font-weight: 700; fill: #0f172a; }
+
+      .hdr-slate { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.1; rx: 5; }
+      .hdr-red { fill: #fee2e2; stroke: #ef4444; stroke-width: 1.1; rx: 5; }
+      .hdr-amber { fill: #fef3c7; stroke: #f59e0b; stroke-width: 1.1; rx: 5; }
+      .hdr-green { fill: #dcfce7; stroke: #22c55e; stroke-width: 1.1; rx: 5; }
+
+      .row-label { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 7; }
+      .pill-red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.3; rx: 7; }
+      .pill-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.3; rx: 7; }
+      .pill-green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.3; rx: 7; }
+      .pill-slate { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.2; rx: 7; }
+
+      .flow-slate { stroke: #475569; stroke-width: 1.7; fill: none; }
+      .flow-green { stroke: #16a34a; stroke-width: 1.7; fill: none; }
+
+      .hdr-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10.5px; font-weight: 700; text-anchor: middle; }
+      .label-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10.8px; font-weight: 700; text-anchor: middle; }
+      .mono-xs { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; font-weight: 700; text-anchor: middle; }
+      .sub-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9.2px; text-anchor: middle; }
+      .sub-left { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9.4px; text-anchor: start; }
+      .sub-left-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9.5px; font-weight: 700; text-anchor: start; }
+
+      .txt-red { fill: #b91c1c; }
+      .txt-amber { fill: #b45309; }
+      .txt-green { fill: #15803d; }
+      .txt-slate { fill: #1e293b; }
+      .txt-muted { fill: #64748b; }
+    </style>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="480" class="bg" rx="10" />
+  <rect x="18" y="16" width="784" height="448" class="panel-card" />
+  <text x="34" y="42" class="section-title">Go 1.27.5 · 1.26.12 암호 알고리즘 전환 지도: 256-bit ECC 퇴출과 PQC 단계별 대응</text>
+
+  <!-- Column Headers -->
+  <rect x="34" y="56" width="114" height="24" class="hdr-slate" />
+  <text x="91" y="72" class="hdr-txt txt-slate">적용 영역</text>
+
+  <rect x="158" y="56" width="186" height="24" class="hdr-red" />
+  <text x="251" y="72" class="hdr-txt txt-red">퇴출 · 하향 (256-bit ECC)</text>
+
+  <rect x="372" y="56" width="190" height="24" class="hdr-amber" />
+  <text x="467" y="72" class="hdr-txt txt-amber">중간 대안 (P-384+ · RSA)</text>
+
+  <rect x="590" y="56" width="196" height="24" class="hdr-green" />
+  <text x="688" y="72" class="hdr-txt txt-green">PQC · 하이브리드 목표</text>
+
+  <!-- Row 1: Checksum DB -->
+  <rect x="34" y="90" width="114" height="68" class="row-label" />
+  <text x="91" y="113" class="label-bold txt-slate">체크섬 DB</text>
+  <text x="91" y="130" class="sub-txt txt-muted">공급망 서명</text>
+  <text x="91" y="145" class="mono-xs txt-muted">sum.golang.org</text>
+
+  <rect x="158" y="90" width="186" height="68" class="pill-red" />
+  <text x="251" y="113" class="label-bold txt-red">Ed25519 단독</text>
+  <text x="251" y="130" class="sub-txt txt-slate">구버전 cmd/go 검증</text>
+  <text x="251" y="145" class="sub-txt txt-muted">공급망 공격 방어 한계</text>
+
+  <line x1="346" y1="124" x2="368" y2="124" class="flow-green" marker-end="url(#arr-green)" />
+
+  <rect x="372" y="90" width="414" height="68" class="pill-green" />
+  <text x="579" y="113" class="label-bold txt-green">Ed25519 + ML-DSA-44 이중 서명 검증</text>
+  <text x="579" y="130" class="sub-txt txt-slate">Go 1.26.12 · 1.27.5 · 1.28 부터 모듈 다운로드 시 두 서명 모두 필수 검증</text>
+  <text x="579" y="145" class="sub-txt txt-muted">FIPS 140-3 빌드 환경은 GOFIPS140=v1.26.0 이상에서만 검증 활성화</text>
+
+  <!-- Row 2: TLS Confidentiality (Key Exchange) -->
+  <rect x="34" y="170" width="114" height="68" class="row-label" />
+  <text x="91" y="193" class="label-bold txt-slate">TLS 기밀성</text>
+  <text x="91" y="210" class="sub-txt txt-muted">키 교환 (KEX)</text>
+  <text x="91" y="225" class="mono-xs txt-muted">crypto/tls</text>
+
+  <rect x="158" y="170" width="186" height="68" class="pill-red" />
+  <text x="251" y="193" class="label-bold txt-red">X25519 · P-256</text>
+  <text x="251" y="210" class="sub-txt txt-slate">단독 협상 우선순위 하향</text>
+  <text x="251" y="225" class="mono-xs txt-red">차단: tlskex=no256ecc</text>
+
+  <line x1="346" y1="204" x2="368" y2="204" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="372" y="170" width="190" height="68" class="pill-amber" />
+  <text x="467" y="193" class="label-bold txt-amber">P-384 · P-521</text>
+  <text x="467" y="210" class="sub-txt txt-slate">TLS 1.3 기본 우선 협상</text>
+  <text x="467" y="225" class="sub-txt txt-muted">선제 키셰어로 CPU 증가</text>
+
+  <line x1="564" y1="204" x2="586" y2="204" class="flow-green" marker-end="url(#arr-green)" />
+
+  <rect x="590" y="170" width="196" height="68" class="pill-green" />
+  <text x="688" y="193" class="label-bold txt-green">X25519MLKEM768</text>
+  <text x="688" y="210" class="sub-txt txt-slate">Go 1.24+ 최우선 하이브리드</text>
+  <text x="688" y="225" class="mono-xs txt-green">강제: tlskex=pq</text>
+
+  <!-- Row 3: TLS Authentication -->
+  <rect x="34" y="250" width="114" height="68" class="row-label" />
+  <text x="91" y="273" class="label-bold txt-slate">TLS 인증</text>
+  <text x="91" y="290" class="sub-txt txt-muted">인증서 서명</text>
+  <text x="91" y="305" class="mono-xs txt-muted">WebPKI · CA</text>
+
+  <rect x="158" y="250" width="186" height="68" class="pill-red" />
+  <text x="251" y="273" class="label-bold txt-red">P-256 · Ed25519</text>
+  <text x="251" y="290" class="sub-txt txt-slate">공인 CA 2027.03.15 중단</text>
+  <text x="251" y="305" class="mono-xs txt-red">차단: tlsauth=no256ecc</text>
+
+  <line x1="346" y1="284" x2="368" y2="284" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="372" y="250" width="190" height="68" class="pill-amber" />
+  <text x="467" y="273" class="label-bold txt-amber">P-384 · P-521 · RSA</text>
+  <text x="467" y="290" class="sub-txt txt-slate">공인·사설 CA 즉시 대안</text>
+  <text x="467" y="305" class="sub-txt txt-muted">기존 WebPKI 호환 유지</text>
+
+  <line x1="564" y1="284" x2="586" y2="284" class="flow-green" marker-end="url(#arr-green)" />
+
+  <rect x="590" y="250" width="196" height="68" class="pill-green" />
+  <text x="688" y="273" class="label-bold txt-green">ML-DSA · MTC</text>
+  <text x="688" y="290" class="sub-txt txt-slate">사설 CA Go 1.27+ 지원</text>
+  <text x="688" y="305" class="mono-xs txt-green">강제: tlsauth=pq</text>
+
+  <!-- Row 4: SSH -->
+  <rect x="34" y="330" width="114" height="68" class="row-label" />
+  <text x="91" y="353" class="label-bold txt-slate">SSH 통신</text>
+  <text x="91" y="370" class="sub-txt txt-muted">KEX · 호스트키</text>
+  <text x="91" y="385" class="mono-xs txt-muted">x/crypto/ssh</text>
+
+  <rect x="158" y="330" width="186" height="68" class="pill-red" />
+  <text x="251" y="353" class="label-bold txt-red">curve25519 · nistp256</text>
+  <text x="251" y="370" class="sub-txt txt-slate">구버전 기본 키 교환</text>
+  <text x="251" y="385" class="sub-txt txt-muted">v0.62.0+ 우선순위 하향</text>
+
+  <line x1="346" y1="364" x2="368" y2="364" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="372" y="330" width="190" height="68" class="pill-amber" />
+  <text x="467" y="353" class="label-bold txt-amber">P-384 · P-521 · DH 3072+</text>
+  <text x="467" y="370" class="sub-txt txt-slate">v0.62.0+ 기본 선호 상향</text>
+  <text x="467" y="385" class="sub-txt txt-muted">레거시 SSH 피어 호환</text>
+
+  <line x1="564" y1="364" x2="586" y2="364" class="flow-green" marker-end="url(#arr-green)" />
+
+  <rect x="590" y="330" width="196" height="68" class="pill-green" />
+  <text x="688" y="351" class="label-bold txt-green">mlkem768x25519</text>
+  <text x="688" y="368" class="mono-xs txt-green">ssh-mldsa44-ed25519</text>
+  <text x="688" y="385" class="sub-txt txt-muted">KEX v0.38+ · 인증 v0.60+</text>
+
+  <!-- Bottom Legend Bar -->
+  <rect x="34" y="410" width="752" height="42" class="pill-slate" />
+  <text x="48" y="428" class="sub-left-bold txt-slate">알고리즘 역할 구분:  ML-KEM = 양자내성 키 교환(기밀성 · HNDL 방어)   |   ML-DSA = 양자내성 전자 서명(인증 · 무결성)</text>
+  <text x="48" y="444" class="sub-left txt-muted">FIPS 140-3 환경 주의: v1.0.0은 ML-KEM만 지원하므로 ML-DSA 및 체크섬 DB 이중 검증에는 GOFIPS140=v1.26.0 (CMVP #5581) 명시 필요</text>
+</svg>
