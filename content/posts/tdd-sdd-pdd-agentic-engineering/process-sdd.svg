@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 124" width="820" height="124" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">SDD 실행 프로세스</title>
+  <desc id="diagram-desc">원칙·명세 작성, 모호성 해소(Clarify), 태스크 분해(Plan), 에이전트 구현·리뷰로 이어지는 SDD의 4단계 실행 흐름.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.5; }
+      .lane-amber { fill: #fffdf5; stroke: #fcd34d; stroke-width: 1.3; rx: 8; }
+      .pill-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.3; rx: 7; }
+      .pill-indigo { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.3; rx: 7; }
+      .pill-blue { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.3; rx: 7; }
+      .flow-slate { stroke: #475569; stroke-width: 1.7; fill: none; }
+      .lane-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 700; text-anchor: start; }
+      .label-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10.8px; font-weight: 700; text-anchor: middle; }
+      .sub-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9.2px; text-anchor: middle; }
+      .txt-slate { fill: #1e293b; }
+      .txt-amber { fill: #b45309; }
+      .txt-indigo { fill: #4338ca; }
+      .txt-blue { fill: #0369a1; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="124" class="bg" rx="10" />
+  <rect x="18" y="14" width="784" height="96" class="lane-amber" />
+  <text x="34" y="37" class="lane-title txt-amber">② SDD (Spec-Driven Development) — 모호성을 선제 제거하고 명세를 진실 공급원으로 고정</text>
+
+  <rect x="34" y="48" width="167" height="48" class="pill-amber" />
+  <text x="117.5" y="68" class="label-bold txt-amber">1. 원칙 · 명세 작성</text>
+  <text x="117.5" y="84" class="sub-txt txt-slate">constitution · spec.md</text>
+
+  <line x1="203" y1="72" x2="227" y2="72" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="229" y="48" width="167" height="48" class="pill-amber" />
+  <text x="312.5" y="68" class="label-bold txt-amber">2. 모호성 해소 (Clarify)</text>
+  <text x="312.5" y="84" class="sub-txt txt-slate">엣지 케이스 선제 질의</text>
+
+  <line x1="398" y1="72" x2="422" y2="72" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="424" y="48" width="167" height="48" class="pill-indigo" />
+  <text x="507.5" y="68" class="label-bold txt-indigo">3. 태스크 분해 (Plan)</text>
+  <text x="507.5" y="84" class="sub-txt txt-slate">원자적 작업 단위로 분할</text>
+
+  <line x1="593" y1="72" x2="617" y2="72" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="619" y="48" width="167" height="48" class="pill-blue" />
+  <text x="702.5" y="68" class="label-bold txt-blue">4. 에이전트 구현 · 리뷰</text>
+  <text x="702.5" y="84" class="sub-txt txt-slate">명세 대조 정합성 검토</text>
+</svg>

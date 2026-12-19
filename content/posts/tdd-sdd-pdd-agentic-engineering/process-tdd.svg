@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 124" width="820" height="124" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">TDD 실행 프로세스</title>
+  <desc id="diagram-desc">요구사항 파악, 실패 테스트(Red), 최소 구현(Green), 리팩토링(Refactor)으로 이어지는 TDD의 4단계 실행 흐름.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.5; }
+      .lane-slate { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; rx: 8; }
+      .pill-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.3; rx: 7; }
+      .pill-red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.3; rx: 7; }
+      .pill-green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.3; rx: 7; }
+      .pill-blue { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.3; rx: 7; }
+      .flow-slate { stroke: #475569; stroke-width: 1.7; fill: none; }
+      .lane-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 700; text-anchor: start; }
+      .label-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10.8px; font-weight: 700; text-anchor: middle; }
+      .sub-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9.2px; text-anchor: middle; }
+      .txt-slate { fill: #1e293b; }
+      .txt-amber { fill: #b45309; }
+      .txt-red { fill: #b91c1c; }
+      .txt-green { fill: #15803d; }
+      .txt-blue { fill: #0369a1; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="124" class="bg" rx="10" />
+  <rect x="18" y="14" width="784" height="96" class="lane-slate" />
+  <text x="34" y="37" class="lane-title txt-slate">① TDD (Test-Driven Development) — 실행 사례로 동작을 검증하는 반복 사이클</text>
+
+  <rect x="34" y="48" width="167" height="48" class="pill-amber" />
+  <text x="117.5" y="68" class="label-bold txt-amber">1. 요구사항 파악</text>
+  <text x="117.5" y="84" class="sub-txt txt-slate">단위 기능 동작 정의</text>
+
+  <line x1="203" y1="72" x2="227" y2="72" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="229" y="48" width="167" height="48" class="pill-red" />
+  <text x="312.5" y="68" class="label-bold txt-red">2. 실패 테스트 (Red)</text>
+  <text x="312.5" y="84" class="sub-txt txt-slate">구현 전 실패 케이스 작성</text>
+
+  <line x1="398" y1="72" x2="422" y2="72" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="424" y="48" width="167" height="48" class="pill-green" />
+  <text x="507.5" y="68" class="label-bold txt-green">3. 최소 구현 (Green)</text>
+  <text x="507.5" y="84" class="sub-txt txt-slate">테스트 통과 코드 작성</text>
+
+  <line x1="593" y1="72" x2="617" y2="72" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="619" y="48" width="167" height="48" class="pill-blue" />
+  <text x="702.5" y="68" class="label-bold txt-blue">4. 리팩토링 (Refactor)</text>
+  <text x="702.5" y="84" class="sub-txt txt-slate">구조 개선 · 회귀 검증</text>
+</svg>
