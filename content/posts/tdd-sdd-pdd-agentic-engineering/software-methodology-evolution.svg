@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">개발방법론의 등장 속도: 50년의 전통 SDLC와 2025~2026년 Agentic Engineering</title>
+  <desc id="diagram-desc">1970년대 폭포수 모델에서 2010년대 DevOps까지 10~20년 주기로 패러다임이 전환되던 소프트웨어 개발방법론이, 2025~2026년 AI 코딩 에이전트 등장 이후 Vibe Coding의 한계를 계기로 SDD, SDD+TDD, PDD 등 서로 다른 컨셉의 접근법으로 빠르게 분화하는 양상을 대비한다.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.5; }
+      .panel-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; rx: 8; }
+      .section-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14.5px; font-weight: 700; fill: #0f172a; }
+
+      .lane-slate { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }
+      .lane-indigo { fill: #f8fafc; stroke: #c7d2fe; stroke-width: 1.2; rx: 8; }
+
+      .pill-slate { fill: #ffffff; stroke: #64748b; stroke-width: 1.3; rx: 7; }
+      .pill-red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.3; rx: 7; }
+      .pill-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.3; rx: 7; }
+      .pill-blue { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.3; rx: 7; }
+      .pill-green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.3; rx: 7; }
+      .pill-bridge { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.2; rx: 10; }
+
+      .flow-slate { stroke: #475569; stroke-width: 1.7; fill: none; }
+      .flow-indigo { stroke: #4f46e5; stroke-width: 1.7; fill: none; }
+
+      .lane-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10.6px; font-weight: 700; text-anchor: start; }
+      .label-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10.8px; font-weight: 700; text-anchor: middle; }
+      .sub-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9.2px; font-weight: 700; text-anchor: middle; }
+      .sub-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9px; text-anchor: middle; }
+
+      .txt-slate { fill: #1e293b; }
+      .txt-muted { fill: #64748b; }
+      .txt-indigo { fill: #4338ca; }
+      .txt-red { fill: #b91c1c; }
+      .txt-amber { fill: #b45309; }
+      .txt-blue { fill: #0369a1; }
+      .txt-green { fill: #15803d; }
+    </style>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#4f46e5" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="350" class="bg" rx="10" />
+  <rect x="18" y="16" width="784" height="318" class="panel-card" />
+  <text x="34" y="42" class="section-title">1. 개발방법론의 등장 속도: 50년의 전통 SDLC vs 2025~2026년 Agentic Engineering</text>
+
+  <!-- Track 1: Classical SDLC -->
+  <rect x="34" y="56" width="752" height="110" class="lane-slate" />
+  <text x="48" y="75" class="lane-title txt-slate">전통 SDLC의 흐름 (1970년대 ~ 2010년대 · 10~20년 주기): 환경 변화에 따른 패러다임 전환</text>
+
+  <rect x="48" y="84" width="158" height="70" class="pill-slate" />
+  <text x="127" y="103" class="label-bold txt-slate">폭포수 (Waterfall)</text>
+  <text x="127" y="118" class="sub-bold txt-muted">1970s · 순차 계획</text>
+  <text x="127" y="133" class="sub-txt txt-slate">요구→설계→구현→테스트</text>
+  <text x="127" y="146" class="sub-txt txt-muted">후반 변경 비용 급증</text>
+
+  <line x1="208" y1="119" x2="232" y2="119" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="236" y="84" width="158" height="70" class="pill-slate" />
+  <text x="315" y="103" class="label-bold txt-slate">반복 · 나선형 (Spiral)</text>
+  <text x="315" y="118" class="sub-bold txt-muted">1980~90s · 위험 주도</text>
+  <text x="315" y="133" class="sub-txt txt-slate">프로토타입 + 위험 분석</text>
+  <text x="315" y="146" class="sub-txt txt-muted">반복 주기로 리스크 완화</text>
+
+  <line x1="396" y1="119" x2="420" y2="119" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="424" y="84" width="158" height="70" class="pill-slate" />
+  <text x="503" y="103" class="label-bold txt-slate">애자일 · XP · TDD</text>
+  <text x="503" y="118" class="sub-bold txt-muted">2000s · 변화 대응</text>
+  <text x="503" y="133" class="sub-txt txt-slate">짧은 주기 · 자동 테스트</text>
+  <text x="503" y="146" class="sub-txt txt-muted">동작하는 소프트웨어 우선</text>
+
+  <line x1="584" y1="119" x2="608" y2="119" class="flow-slate" marker-end="url(#arr-slate)" />
+
+  <rect x="612" y="84" width="158" height="70" class="pill-slate" />
+  <text x="691" y="103" class="label-bold txt-slate">DevOps · CI/CD</text>
+  <text x="691" y="118" class="sub-bold txt-muted">2010s · 운영 통합</text>
+  <text x="691" y="133" class="sub-txt txt-slate">빌드·테스트·배포 자동화</text>
+  <text x="691" y="146" class="sub-txt txt-muted">개발과 운영 경계 해소</text>
+
+  <!-- Bridge -->
+  <line x1="410" y1="166" x2="410" y2="198" class="flow-indigo" marker-end="url(#arr-indigo)" />
+  <rect x="218" y="172" width="384" height="20" class="pill-bridge" />
+  <text x="410" y="186" class="sub-bold txt-indigo">AI 에이전트 등장: 코드 작성 비용 급감 → 병목이 의도(Spec)와 검증(Test·Proof)으로 이동</text>
+
+  <!-- Track 2: Agentic Engineering -->
+  <rect x="34" y="202" width="752" height="118" class="lane-indigo" />
+  <text x="48" y="221" class="lane-title txt-indigo">Agentic Engineering 시대의 빠른 분화 (2025~2026 · 수개월 주기): 서로 다른 컨셉의 접근법 등장</text>
+
+  <rect x="48" y="232" width="158" height="74" class="pill-red" />
+  <text x="127" y="251" class="label-bold txt-red">Vibe Coding</text>
+  <text x="127" y="266" class="sub-bold txt-slate">2025 · 즉흥 프롬프트</text>
+  <text x="127" y="281" class="sub-txt txt-slate">모호한 지시 · 눈대중 검토</text>
+  <text x="127" y="295" class="sub-txt txt-red">환각 · 아키텍처 드리프트</text>
+
+  <line x1="208" y1="269" x2="232" y2="269" class="flow-indigo" marker-end="url(#arr-indigo)" />
+
+  <rect x="236" y="232" width="158" height="74" class="pill-amber" />
+  <text x="315" y="251" class="label-bold txt-amber">SDD (Spec-Driven)</text>
+  <text x="315" y="266" class="sub-bold txt-slate">2025~26 · 명세 우선</text>
+  <text x="315" y="281" class="sub-txt txt-slate">Spec = 단일 진실 공급원</text>
+  <text x="315" y="295" class="sub-txt txt-amber">모호성 세금 선제 제거</text>
+
+  <line x1="409" y1="238" x2="409" y2="300" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,3" />
+
+  <rect x="424" y="232" width="158" height="74" class="pill-blue" />
+  <text x="503" y="251" class="label-bold txt-blue">SDD + TDD</text>
+  <text x="503" y="266" class="sub-bold txt-slate">2026 실무 주류</text>
+  <text x="503" y="281" class="sub-txt txt-slate">명세(의도) + 테스트(실행)</text>
+  <text x="503" y="295" class="sub-txt txt-blue">에이전트 자율 검증 루프</text>
+
+  <line x1="597" y1="238" x2="597" y2="300" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,3" />
+
+  <rect x="612" y="232" width="158" height="74" class="pill-green" />
+  <text x="691" y="251" class="label-bold txt-green">PDD (Proof-Driven)</text>
+  <text x="691" y="266" class="sub-bold txt-slate">2026 · GitHub Next</text>
+  <text x="691" y="281" class="sub-txt txt-slate">Verus/Rust 형식 명세·증명</text>
+  <text x="691" y="295" class="sub-txt txt-green">전 입력 수학적 보증</text>
+</svg>
