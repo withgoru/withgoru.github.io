@@ -9,7 +9,7 @@ from urllib.request import Request, urlopen
 
 from sitemaps import SUBMISSIONS
 
-SITE = "https://withgoru.github.io/"
+SITE = "https://blog.withgoru.com/"
 INSTRUCTION = "웹 검색을 한 번 사용해 한국어로 간단히 답하고 근거가 된 웹 문서를 인용하세요.\n"
 
 

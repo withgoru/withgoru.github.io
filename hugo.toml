@@ -1,4 +1,4 @@
-baseURL = 'https://withgoru.github.io/'
+baseURL = 'https://blog.withgoru.com/'
 defaultContentLanguage = 'ko'
 locale = 'ko-kr'
 title = 'withgoru'

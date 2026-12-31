@@ -237,7 +237,7 @@ def check(root, base):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path, nargs="?", default=Path("public"))
-    parser.add_argument("--base", default="https://withgoru.github.io/")
+    parser.add_argument("--base", default="https://blog.withgoru.com/")
     parser.add_argument("--output", type=Path, help="GitHub Actions step output file")
     args = parser.parse_args()
     try:

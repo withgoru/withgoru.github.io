@@ -2,17 +2,17 @@
 
 ## 1. 지금 확인할 항목
 
-1. [Search Console 사이트맵 보고서](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fwithgoru.github.io%2F)를 연다. 왼쪽 위 속성이 `https://withgoru.github.io/`인지 확인한다. 제출에는 해당 속성의 소유자 권한이 필요하다.
+1. [Search Console 사이트맵 보고서](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fblog.withgoru.com%2F)를 연다. 왼쪽 위 속성이 `https://blog.withgoru.com/`인지 확인한다. 제출에는 해당 속성의 소유자 권한이 필요하다.
 2. 기존 `sitemap.xml`을 유지한다. 해당 행을 클릭해 **마지막으로 읽은 날짜**, **상태**, **발견된 페이지 수**를 적어 둔다. 오류 이름을 눌러 상세 사유까지 확인한다.
-3. 오류가 난 행에서 정확한 URL을 복사해 상단 **URL 검사 → 실제 URL 테스트**를 실행한다. 페이지 가용성에서 크롤링 허용 여부와 페이지 가져오기 성공 여부를 확인한다. [직접 조치 보고서](https://search.google.com/search-console/manual-actions?resource_id=https%3A%2F%2Fwithgoru.github.io%2F)도 확인한다.
-4. **색인 생성 → Sitemaps → 새 사이트맵 추가**에서 `posts/index.xml`을 한 번 제출한다. 앞에 도메인이 표시된다면 경로만 입력한다. [글 전용 RSS](https://withgoru.github.io/posts/index.xml)는 Google에서 지원하는 [RSS 2.0 형식](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap?hl=ko)이다.
+3. 오류가 난 행에서 정확한 URL을 복사해 상단 **URL 검사 → 실제 URL 테스트**를 실행한다. 페이지 가용성에서 크롤링 허용 여부와 페이지 가져오기 성공 여부를 확인한다. [직접 조치 보고서](https://search.google.com/search-console/manual-actions?resource_id=https%3A%2F%2Fblog.withgoru.com%2F)도 확인한다.
+4. **색인 생성 → Sitemaps → 새 사이트맵 추가**에서 `posts/index.xml`을 한 번 제출한다. 앞에 도메인이 표시된다면 경로만 입력한다. [글 전용 RSS](https://blog.withgoru.com/posts/index.xml)는 Google에서 지원하는 [RSS 2.0 형식](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap?hl=ko)이다.
 
 기존 URL을 삭제하거나 `?v=1`을 붙일 필요는 없다. 오류 원인을 수정한 뒤에는 같은 주소로 다시 제출할 수 있다. [Google의 사이트맵 보고서 도움말](https://support.google.com/webmasters/answer/7451001?hl=ko)
 
 ## 2. 새 버전 배포 후
 
 1. [GitHub Actions 배포 기록](https://github.com/withgoru/withgoru.github.io/actions/workflows/hugo.yml)에서 새 버전의 배포와 마지막 검증 단계가 모두 성공했는지 확인한다.
-2. [robots.txt](https://withgoru.github.io/robots.txt)에 두 XML 주소가 보이고 [게시글 전용 XML](https://withgoru.github.io/sitemap-posts.xml)이 열리면 GSC에 `sitemap-posts.xml`을 추가한다. 404가 보이면 배포부터 확인한다.
+2. [robots.txt](https://blog.withgoru.com/robots.txt)에 두 XML 주소가 보이고 [게시글 전용 XML](https://blog.withgoru.com/sitemap-posts.xml)이 열리면 GSC에 `sitemap-posts.xml`을 추가한다. 404가 보이면 배포부터 확인한다.
 3. 아래 세 항목의 마지막 읽기와 오류를 각각 비교한다. 동일한 글이 여러 파일에 들어가므로 발견된 페이지 수를 합산하지 않는다. 제목과 URL이 바뀌지 않은 실제 글 한 편도 별도로 URL 검사한다.
 
 | 경로 | 포함 범위 | 2026-12-16 16시 KST 기준 로컬 빌드 |

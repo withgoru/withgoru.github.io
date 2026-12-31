@@ -89,7 +89,7 @@ class SearchConsoleTests(unittest.TestCase):
             post.assert_not_called()
             req = get.call_args.args[0]
             self.assertEqual(req.get_method(), "GET")
-            self.assertTrue(req.full_url.endswith("/sites/https%3A%2F%2Fwithgoru.github.io%2F/sitemaps"))
+            self.assertTrue(req.full_url.endswith("/sites/https%3A%2F%2Fblog.withgoru.com%2F/sitemaps"))
             report = (Path(tmp) / "report.md").read_text()
             self.assertIn("| sitemap.xml | — | 예 | 2026-12-16T08:00:00Z | — | — | — |", report)
             self.assertIn("| posts/index.xml | rssFeed | 아니요 | — | 2026-12-15T12:00:00Z | 0 | 1 |", report)

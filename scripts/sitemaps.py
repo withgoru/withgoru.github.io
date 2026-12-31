@@ -99,7 +99,7 @@ def check_live(base, latest=None, expected_hash=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base", default="https://withgoru.github.io/")
+    parser.add_argument("--base", default="https://blog.withgoru.com/")
     parser.add_argument("--latest")
     parser.add_argument("--sha256")
     parser.add_argument("--attempts", type=int, default=1, choices=range(1, 7))

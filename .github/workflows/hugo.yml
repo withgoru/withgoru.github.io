@@ -54,7 +54,7 @@ jobs:
       - name: Resolve site address
         env:
           PAGES_URL: ${{ steps.pages.outputs.base_url }}
-        run: echo "BASE_URL=${PAGES_URL:-https://withgoru.github.io}" >> "$GITHUB_ENV"
+        run: echo "BASE_URL=${PAGES_URL:-https://blog.withgoru.com}" >> "$GITHUB_ENV"
       - name: Install Node.js dependencies
         run: "[[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true"
       - name: Check the complete series including future posts

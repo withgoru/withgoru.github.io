@@ -98,7 +98,7 @@ jobs:
           ANTHROPIC_MODEL: ${{ vars.AI_MONITOR_ANTHROPIC_MODEL }}
           LIMIT: ${{ vars.AI_MONITOR_LIMIT }}
         run: |
-          curl -fsSL --max-time 30 https://withgoru.github.io/sitemap.xml -o "$RUNNER_TEMP/site.xml"
+          curl -fsSL --max-time 30 https://blog.withgoru.com/sitemap.xml -o "$RUNNER_TEMP/site.xml"
           python3 scripts/ai_monitor.py --probes --sitemap "$RUNNER_TEMP/site.xml" --limit "${LIMIT:-3}"
       - name: Encrypt reports including partial results
         id: encrypt

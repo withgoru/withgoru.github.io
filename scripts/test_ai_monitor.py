@@ -19,7 +19,7 @@ class SourceTests(unittest.TestCase):
                                      {"keys": [api.SITE], "clicks": 1, "impressions": 2}]}
         data = api.google("test", api.SITE, "2026-12-07", "2026-12-13")
         url, body, headers = post.call_args.args
-        self.assertIn("https%3A%2F%2Fwithgoru.github.io%2F", url)
+        self.assertIn("https%3A%2F%2Fblog.withgoru.com%2F", url)
         self.assertEqual(headers["Authorization"], "Bearer test")
         self.assertEqual(body["scope"], "generativeAi")
         self.assertEqual(body["dimensions"], ["page"])
@@ -89,7 +89,7 @@ class MonitorTests(unittest.TestCase):
         with patch.dict(monitor.PROVIDERS, {"test": unittest.mock.Mock(side_effect=[
             ("version", {api.SITE + "posts/a?source=test", api.SITE + "posts/a/#anchor"}),
             ("version", {api.SITE + "series/ai-literacy/"}),
-            ("version", {"https://withgoru.github.io.example.com/posts/c/"}),
+            ("version", {"https://blog.withgoru.com.example.com/posts/c/"}),
             HTTPError("url", 429, "limit", {}, None), ("version", set())])}):
             def run():
                 return monitor.probe("test", "secret", "model", selected, week, lambda: None)

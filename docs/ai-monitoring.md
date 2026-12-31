@@ -25,7 +25,7 @@ cat measurement/ai/report.md
 
 한쪽 CSV만 있으면 다른 옵션을 생략한다. 같은 주차에 다시 가져오면 해당 출처만 갱신한다. 이 명령은 외부 API를 호출하지 않는다. 집계 기간은 CSV에서 검증할 수 없으므로 실제 종료일을 `--end`에 지정한다.
 
-첫 표본은 [Git Merge와 Rebase](https://withgoru.github.io/posts/pro-git-internals-ch3-part3/), [RAG와 파인튜닝](https://withgoru.github.io/posts/ai-literacy-part4/), [Go와 Rust](https://withgoru.github.io/posts/ai-era-go-and-rust-part1/)다. 세 응답이 모두 유효하면 한 건당 약 33.3%p가 바뀐다. 초기 결과는 수집과 인용 판정이 잘 동작하는지 확인하는 용도로 사용한다.
+첫 표본은 [Git Merge와 Rebase](https://blog.withgoru.com/posts/pro-git-internals-ch3-part3/), [RAG와 파인튜닝](https://blog.withgoru.com/posts/ai-literacy-part4/), [Go와 Rust](https://blog.withgoru.com/posts/ai-era-go-and-rust-part1/)다. 세 응답이 모두 유효하면 한 건당 약 33.3%p가 바뀐다. 초기 결과는 수집과 인용 판정이 잘 동작하는지 확인하는 용도로 사용한다.
 
 ## 측정 범위
 
@@ -36,9 +36,9 @@ cat measurement/ai/report.md
 | [OpenAI Responses](https://developers.openai.com/api/docs/guides/tools-web-search) | 웹 검색 답변의 `url_citation` | 검색 도구가 읽은 페이지 목록과 본문에 적힌 일반 URL은 제외한다. |
 | [Claude Messages](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) | 웹 검색 답변의 `web_search_result_location` | 검색 도구가 오류를 반환하거나 답변이 중단되면 실패로 기록한다. |
 
-[한국어 질문 30개](../scripts/ai_questions.csv)는 브랜드명과 대상 글 주소를 모델에 전달하지 않는다. [운영 사이트맵](https://withgoru.github.io/sitemap.xml)에 있는 글만 선택한다. 두 서비스의 질문과 검색 지시는 같지만 서비스와 모델별로 집계한다.
+[한국어 질문 30개](../scripts/ai_questions.csv)는 브랜드명과 대상 글 주소를 모델에 전달하지 않는다. [운영 사이트맵](https://blog.withgoru.com/sitemap.xml)에 있는 글만 선택한다. 두 서비스의 질문과 검색 지시는 같지만 서비스와 모델별로 집계한다.
 
-- **사이트 인용률**은 유효 응답 중 `withgoru.github.io`를 한 번 이상 인용한 비율이다. 홈이나 연재 안내도 포함한다.
+- **사이트 인용률**은 유효 응답 중 `blog.withgoru.com`를 한 번 이상 인용한 비율이다. 홈이나 연재 안내도 포함한다.
 - **목표 글 인용률**은 유효 응답 중 사전에 지정한 해당 글을 인용한 비율이다. 추적 쿼리, 앵커, 끝 슬래시, `index.html` 차이는 무시한다. 같은 답변에서 여러 번 인용해도 한 건이다.
 - **유효 응답**은 검색을 수행하고 답변을 완료한 경우다. 인용이 없으면 0건으로 세고 검색 미실행, 실패, 미측정은 분모에서 제외한다. 유효 응답이 없거나 공식 데이터가 비었다면 `—`로 표시한다.
 - **추이**는 모델명, 유효 질문 세트의 식별값, 유효 응답 수가 같은 주끼리 비교한다. 30건이면 한 건이 약 3.3%p다. 표본으로 전체 사용자의 인용 빈도나 답변 정확성을 추정하기 어렵다. 블로그 방문은 [GTM 유입 지표](seo-geo-aeo-audit.md#gtm-이벤트와-집계-범위)에서 따로 본다.
@@ -49,7 +49,7 @@ Python 3.11 이상에서 표준 라이브러리만 사용한다. 저장소 루�
 
 ```sh
 mkdir -p measurement
-curl -fsSL https://withgoru.github.io/sitemap.xml -o measurement/site.xml
+curl -fsSL https://blog.withgoru.com/sitemap.xml -o measurement/site.xml
 python3 scripts/ai_monitor.py --sitemap measurement/site.xml --require-all
 python3 -m unittest discover -s scripts
 ```
@@ -69,7 +69,7 @@ python3 -m unittest discover -s scripts
 | Claude | `AI_MONITOR_ANTHROPIC_KEY` | `AI_MONITOR_ANTHROPIC_MODEL` |
 
 1. **암호**는 무작위로 길게 생성해 암호 관리자에도 보관한다. 이전 결과를 복원할 때 같은 암호가 필요하다.
-2. **Google**은 Google Cloud에서 Search Console API와 IAM Service Account Credentials API를 사용 설정하고, Search Console의 대상 속성에 서비스 계정 이메일을 읽기 가능한 사용자로 추가한다. [Google 인증 액션의 Workload Identity Federation 설정](https://github.com/google-github-actions/auth#setup)을 따라 GitHub OIDC 공급자의 접근을 해당 저장소와 `refs/heads/main`으로 제한한다. 서비스 계정에 대한 `roles/iam.workloadIdentityUser`를 해당 주체에 부여한다. 공급자 전체 리소스 이름과 서비스 계정 이메일을 위 변수에 지정한다. 기본 속성은 `https://withgoru.github.io/`다. [생성형 검색 데이터](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms)는 2026년 5월 18일부터 제공된다.
+2. **Google**은 Google Cloud에서 Search Console API와 IAM Service Account Credentials API를 사용 설정하고, Search Console의 대상 속성에 서비스 계정 이메일을 읽기 가능한 사용자로 추가한다. [Google 인증 액션의 Workload Identity Federation 설정](https://github.com/google-github-actions/auth#setup)을 따라 GitHub OIDC 공급자의 접근을 해당 저장소와 `refs/heads/main`으로 제한한다. 서비스 계정에 대한 `roles/iam.workloadIdentityUser`를 해당 주체에 부여한다. 공급자 전체 리소스 이름과 서비스 계정 이메일을 위 변수에 지정한다. 기본 속성은 `https://blog.withgoru.com/`다. [생성형 검색 데이터](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms)는 2026년 5월 18일부터 제공된다.
 3. **Bing**은 AI Performance → Citations & Pages → Pages에서 해당 월~일을 선택하고 추가 필터 없이 UTF-8 CSV로 내보낸다. 비밀값에는 파일 내용, 변수에는 종료 일요일을 `YYYY-MM-DD`로 지정한다. 날짜가 다르면 건너뛴다. 매주 새 파일이 필요하다. 열 이름이 다르면 URL 열과 인용 수 열을 각각 `URL`, `Citations`로 바꾼다. 원본의 기간은 직접 확인한다.
 4. **표본 검사**는 사용하는 서비스에만 웹 검색을 지원하는 모델 ID와 키를 함께 지정한다. 모델 변수를 모두 비우면 공식 지표만 수집한다. 기본값은 서비스당 대표 질문 3개다. 두 서비스 모두 켜면 한 번에 최대 6개 답변을 요청한다. 필요할 때만 `AI_MONITOR_LIMIT`으로 1~30개 범위에서 조정한다. 요청별 웹 검색은 최대 1회, 출력 토큰은 최대 1,500개로 설정했다. 검색과 토큰 비용이 발생할 수 있다. 오류 재시도나 모델 변경 시 추가 과금될 수 있다.
 5. **실행**은 설정을 마친 뒤 `main`에서 `AI_MONITOR_ENABLED=true`로 켜고 Actions → Weekly AI visibility → Run workflow로 확인한다. 출처를 하나 이상 지정한다. 변수를 생략하면 공개 점검만 실행하고 `false`이면 모든 점검을 중단한다.
