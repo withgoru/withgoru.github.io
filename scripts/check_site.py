@@ -12,6 +12,9 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 from sitemaps import check_discovery
 
+# Separate GitHub Pages project sites served under the same custom domain.
+EXTERNAL_PATHS = ("/vimorium/", "/ulsan-bloom/")
+
 
 class Page(HTMLParser):
     def __init__(self, html):
@@ -171,6 +174,9 @@ def check(root, base):
         if target.netloc != urlsplit(base).netloc:
             return
         path = unquote(target.path)
+        normalized = path if path.endswith("/") else path + "/"
+        if any(normalized.startswith(prefix) for prefix in EXTERNAL_PATHS):
+            return
         file = root / path.lstrip("/")
         if path.endswith("/"):
             file = file / "index.html"

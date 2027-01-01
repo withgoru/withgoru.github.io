@@ -71,6 +71,12 @@ Versatile software engineer, NCS-certified IT educator, and owner of Kickcode Pl
 ### Projects & Portfolio
 
 - **Eodei** - Away-Game Travel Platform: Building an MVP for a sports fan away-game travel curation platform, integrating location-based information and transit routes.
+- **Vimorium** - A pixel-art dojo web game for learning Vim motions and editing, built with Svelte, TypeScript, and Vite.
+  - [Demo](https://blog.withgoru.com/vimorium/)
+- **Ulsan Bloom (나의 꽃을 찾아서)** - A first-person 3D WebGL web game set in Taehwagang National Garden for the 2028 Ulsan International Garden Expo, where players color a flower, explore the garden, and save a souvenir photo.
+  - [Demo](https://blog.withgoru.com/ulsan-bloom/)
+- **Special Palm Tree** - A self-hosted RSS reader and read-it-later web app that delivers new posts and saved URLs to Discord via webhooks, built with Python, SvelteKit, and SQLite.
+  - [Demo](https://feed.withgoru.com/)
 
 ---
 
